@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cannonball Real&nbsp;Time Tracker Project</title>
+<style>
+:root{--gold:#F2D5A0;--muted:#c9c9c9;--line:#222;--panel:#0b0b0b}
+*,*::before,*::after{box-sizing:border-box}
+/* The frame around this page has a fixed height, set by hand. Nothing here scrolls,
+   every line box is a whole number of pixels so browsers agree on the height,
+   and body text uses Helvetica or Arial, which share their letter widths. */
+html{background:#000;color-scheme:dark;overflow:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:#000;color:#fff;font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:26px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-wrap:break-word}
+h1,h2,h3,p,figure,ol,ul{margin:0}
+h1,h2,h3,.headline,.btn,.steps li::before{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+h1,h2,h3{font-weight:700;text-wrap:balance}
+img{display:block;max-width:100%}
+a{color:var(--gold);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:#fff}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.88em;line-height:1;color:#fff;background:#262626;border-radius:4px;padding:1px 4px;white-space:nowrap}
+strong{color:#fff;font-weight:700}
+.nw{white-space:nowrap}
+
+/* The bottom padding is a buffer: if a phone wraps a few lines more than measured, it is this empty space that gets cut. */
+.wrap{max-width:980px;margin:0 auto;padding:48px 40px 120px}
+
+/* Hero */
+.hero h1{font-size:48px;line-height:52px;letter-spacing:-.02em;max-width:800px}
+.sub{margin-top:16px;font-size:20px;line-height:29px;color:var(--gold);text-wrap:balance}
+.headline{margin-top:40px;font-size:30px;line-height:38px;font-weight:500;letter-spacing:-.01em;max-width:760px;text-wrap:balance}
+.lead{margin-top:18px;font-size:18px;line-height:30px;color:var(--muted);max-width:740px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-block;padding:13px 22px;border:1px solid #fff;border-radius:2px;color:#fff;font-size:15px;line-height:20px;font-weight:500;letter-spacing:.02em;text-decoration:none;transition:background-color .15s,color .15s,border-color .15s}
+.btn:hover{background:#fff;color:#000}
+.btn.primary{background:var(--gold);border-color:var(--gold);color:#000}
+.btn.primary:hover{background:#fff;border-color:#fff}
+.hero .shot{margin-top:48px}
+
+/* Screenshots: each box keeps its own shape, so the height never depends on the image file. */
+.shot img{width:100%;height:auto;object-fit:cover;object-position:50% 0;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.shot.phone img{border-radius:20px}
+.shot figcaption{margin-top:12px;font-size:14px;line-height:21px;color:var(--muted);text-wrap:balance}
+.r-wide{aspect-ratio:1800/1125}
+.r-live{aspect-ratio:500/1053}
+.r-done{aspect-ratio:780/1414}
+.r-op{aspect-ratio:1200/1077}
+.r-alerts{aspect-ratio:736/1049}
+.r-trip{aspect-ratio:736/1049}
+
+/* Sections */
+.sec{margin-top:96px}
+main > .sec:first-child{margin-top:0}
+.sec::before{content:"";display:block;height:1px;margin-bottom:56px;background:linear-gradient(90deg,var(--gold) 0,var(--gold) 48px,var(--line) 48px)}
+.sec h2{font-size:32px;line-height:38px;letter-spacing:-.01em}
+.intro{margin-top:16px;font-size:18px;line-height:29px;color:var(--muted);max-width:740px}
+.item{padding-top:18px;border-top:1px solid var(--line)}
+.item h3,.steps h3{font-size:18px;line-height:24px}
+.item p,.steps p{margin-top:8px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 48px;margin-top:48px}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 40px}
+.after{margin-top:40px}
+.cards .item{padding:24px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.note{margin-top:44px;padding:18px 22px;border:1px solid var(--line);border-left:2px solid var(--gold);border-radius:0 10px 10px 0;font-size:15px;line-height:24px;color:var(--muted);max-width:780px}
+.credit{margin-top:16px;font-size:13px;line-height:20px;color:var(--muted);max-width:780px}
+.credit a{color:var(--muted)}
+.credit a:hover{color:#fff}
+
+/* Text beside a screenshot */
+.media{display:grid;grid-template-columns:300px minmax(0,1fr);gap:64px;align-items:center;margin-top:56px}
+.media > .shot{grid-column:1;grid-row:1}
+.media > .stack{grid-column:2;grid-row:1}
+.media.flip{grid-template-columns:minmax(0,1fr) 300px}
+.media.flip > .shot{grid-column:2}
+.media.flip > .stack{grid-column:1}
+/* The operator page is wide: its picture takes the full width, with its three features under it. */
+.media.op{grid-template-columns:minmax(0,1fr);gap:40px;align-items:start}
+.media.op > .stack{grid-column:1;grid-row:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 40px}
+.media.op > .stack > * + *{margin-top:0}
+.stack > * + *{margin-top:28px}
+
+/* The app: two screens side by side, each with its features under it */
+.app{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;row-gap:28px;margin-top:52px}
+.app > .shot{grid-row:1;align-self:end;max-width:272px;margin-bottom:20px}
+.c1{grid-column:1}.c2{grid-column:2}
+.r2{grid-row:2}.r3{grid-row:3}.r4{grid-row:4}.r5{grid-row:5}.r6{grid-row:6}
+
+/* Steps */
+.steps{list-style:none;padding:0;margin-top:48px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 48px;counter-reset:step}
+.steps li{counter-increment:step;position:relative;padding:18px 0 0 52px;border-top:1px solid var(--line)}
+.steps li::before{content:counter(step);position:absolute;left:0;top:15px;font-size:30px;line-height:30px;font-weight:700;color:var(--gold)}
+.doc{display:inline-block;margin-top:10px;font-size:14px;line-height:22px}
+
+/* Footer */
+.foot{margin-top:96px;padding-top:40px;border-top:1px solid var(--line)}
+.links{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,auto);grid-auto-flow:column;gap:10px 24px;font-size:15px;line-height:22px}
+.links a{color:#fff;text-decoration:none}
+.links a:hover{color:var(--gold);text-decoration:underline}
+.disclaimer{margin-top:32px;font-size:14px;line-height:22px;color:var(--muted);max-width:780px}
+
+/* Narrow frame: one column */
+@media (max-width:700px){
+  body{font-size:15px;line-height:23px}
+  .wrap{padding:32px 16px 180px}
+  .hero h1{font-size:30px;line-height:33px;letter-spacing:-.015em}
+  .sub{margin-top:12px;font-size:17px;line-height:25px}
+  .headline{margin-top:28px;font-size:22px;line-height:29px}
+  .lead{margin-top:14px;font-size:16px;line-height:25px}
+  .ctas{flex-direction:column;gap:10px;margin-top:26px}
+  .btn{display:block;text-align:center}
+  .hero .shot{margin-top:32px}
+  .shot figcaption{font-size:13px;line-height:19px}
+  .sec{margin-top:60px}
+  .sec::before{margin-bottom:36px}
+  .sec h2{font-size:25px;line-height:30px}
+  .intro{font-size:16px;line-height:25px}
+  .item h3,.steps h3{font-size:16px;line-height:22px}
+  .grid,.grid.three{grid-template-columns:minmax(0,1fr);gap:24px;margin-top:30px}
+  .after{margin-top:24px}
+  .cards .item{padding:18px}
+  .note{margin-top:32px;padding:14px 16px;font-size:14px;line-height:22px}
+  .media,.media.flip,.media.op{grid-template-columns:minmax(0,1fr);gap:0;margin-top:36px}
+  .media > .shot,.media > .stack,.media.flip > .shot,.media.flip > .stack{grid-column:auto;grid-row:auto}
+  .media > .stack{margin-top:28px}
+  .stack > * + *{margin-top:24px}
+  .media.op > .stack{grid-template-columns:minmax(0,1fr);gap:24px}
+  .app{grid-template-columns:minmax(0,1fr);row-gap:24px;margin-top:36px}
+  .app > *{grid-column:auto;grid-row:auto}
+  .app > .shot{grid-row:auto;align-self:auto;margin:12px auto 4px}
+  .app > .shot:first-child{margin-top:0}
+  .shot.phone{width:220px;max-width:100%;margin-left:auto;margin-right:auto}
+  .shot.phone figcaption{text-align:center}
+  .steps{grid-template-columns:minmax(0,1fr);gap:24px;margin-top:30px}
+  .steps li{padding-left:42px}
+  .steps li::before{top:16px;font-size:24px;line-height:24px}
+  .doc{line-height:21px}
+  .foot{margin-top:60px;padding-top:32px}
+  .links{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(6,auto);gap:8px 16px;font-size:14px;line-height:21px}
+  .disclaimer{margin-top:26px;font-size:13px;line-height:20px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<main>
+
+<header class="hero">
+  <h1>Cannonball Real&nbsp;Time Tracker Project</h1>
+  <p class="sub">Open-source live tracking for teams that drive New&nbsp;York to Los&nbsp;Angeles.</p>
+  <p class="headline">Follow the car live. Your team decides what the public sees.</p>
+  <p class="lead">Phones in the car send their position to a server your team runs, and a public page shows the car on a map with its progress, its next stop and its projected finish. Route&nbsp;Manager, the project&rsquo;s phone app, gives the crew a flight map, driving aids and a trip panel.</p>
+  <div class="ctas">
+    <a class="btn primary" href="https://track.dumbideafactory.com/" target="_blank" rel="noopener">See our tracker</a>
+    <a class="btn" href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/quick-start.md" target="_blank" rel="noopener">Try the demo</a>
+    <a class="btn" href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo" target="_blank" rel="noopener">Get the code on GitHub</a>
+  </div>
+  <figure class="shot">
+    <img class="r-wide" src="images/tracker-live-desktop.jpg" width="1800" height="1125" decoding="async" fetchpriority="high" alt="The public tracker page during a run, with sample data: a dark map of the United States with three routes from New York to Los Angeles and the car past Columbus, Ohio. Beside the map: the LIVE status, the projected finish, an average-speed dial, time elapsed and time to go, the driver at the wheel and the next stop.">
+    <figcaption>The public page during a run, in the wide layout. Sample data, with the speed figures left out.</figcaption>
+  </figure>
+</header>
+
+<section class="sec" aria-labelledby="what-it-is">
+  <h2 id="what-it-is">What it is</h2>
+  <p class="intro">A live trip tracker for the drive from New&nbsp;York to Los&nbsp;Angeles, made so that any team can run its own and help build it.</p>
+  <div class="grid three cards">
+    <div class="item">
+      <h3>A phone app for the crew</h3>
+      <p>Route&nbsp;Manager shows live aircraft and the road ahead, times the drive by driver, and puts the car on your team&rsquo;s live page.</p>
+    </div>
+    <div class="item">
+      <h3>A tracker your team runs</h3>
+      <p>Your own server takes the phones&rsquo; positions and serves a public live page, with an operator page and tools to run the day.</p>
+    </div>
+    <div class="item">
+      <h3>Open source</h3>
+      <p>The code is on <a href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo" target="_blank" rel="noopener">GitHub</a> under the MIT License. You host it yourself, and the run is stored on your own server.</p>
+    </div>
+  </div>
+  <p class="note">See it in use at <a href="https://track.dumbideafactory.com/" target="_blank" rel="noopener">track.dumbideafactory.com</a>, our own tracker.</p>
+</section>
+
+<section class="sec" aria-labelledby="app">
+  <h2 id="app">Route&nbsp;Manager, the phone app</h2>
+  <p class="intro">Route&nbsp;Manager is the project&rsquo;s own phone app, for the people in the car. It shows what is around the car, measures the trip and, with Share live on, sends the car&rsquo;s position to your server during a run.</p>
+  <div class="app">
+    <figure class="shot phone c1">
+      <img class="r-alerts" src="images/app-alerts.jpg" width="736" height="1049" loading="lazy" decoding="async" alt="Route Manager&rsquo;s alert settings: the alert distance, the alert mode, the sound, and a switch that reads out the road conditions ahead.">
+      <figcaption>Alert settings: the distance, the mode, the sound and spoken road conditions.</figcaption>
+    </figure>
+    <div class="item c1 r2">
+      <h3>Live aircraft around you</h3>
+      <p>See live aircraft on a map and in a list, within a radius you set around the phone. Military, government and other notable aircraft are marked.</p>
+    </div>
+    <div class="item c1 r3">
+      <h3>Details at a tap</h3>
+      <p>Tap any aircraft for its altitude, speed, type and a photo where there is one, plus its route and airline when it broadcasts a call sign.</p>
+    </div>
+    <div class="item c1 r4">
+      <h3>Alerts you choose</h3>
+      <p>Pick which kinds of aircraft trigger an alert and how close they must come. Choose a chime, a voice or both, and keep alerts coming with the app closed.</p>
+    </div>
+    <div class="item c1 r5">
+      <h3>Your route and the road ahead</h3>
+      <p>Set a destination to draw the driving route, with traffic, accidents, road work and weather reports along it. The app can read out the road conditions coming up.</p>
+    </div>
+    <div class="item c1 r6">
+      <h3>Fuel on the way</h3>
+      <p>Show gas stations along your route, filtered to the brands you prefer.</p>
+    </div>
+    <figure class="shot phone c2">
+      <img class="r-trip" src="images/app-trip.jpg" width="736" height="1049" loading="lazy" decoding="async" alt="Route Manager&rsquo;s trip panel before a run: miles traveled, average speed, current pace and elapsed time, a chip for each driver, the Share live switch, and the three routes, not yet built, where their arrival times will show. The driver names are samples, and the phone&rsquo;s status lines are left out.">
+      <figcaption>The trip panel: the numbers, who is driving, Share live and the routes. Sample names; the phone&rsquo;s code is left out.</figcaption>
+    </figure>
+    <div class="item c2 r2">
+      <h3>The trip panel</h3>
+      <p>Press Start as you leave, and the panel counts miles, elapsed time and average speed. Once the three routes are built, it shows an arrival time on each, and grays out a route once the car has left it behind.</p>
+    </div>
+    <div class="item c2 r3">
+      <h3>Driver changes</h3>
+      <p>Add the crew by first name and tap who is driving. A change during a run asks first. Each driver&rsquo;s miles, time and average speed are kept, overall and for their last leg.</p>
+    </div>
+    <div class="item c2 r4">
+      <h3>Time and fuel planner</h3>
+      <p>Enter your expected average, tank size and fuel economy. For each route you have built, the planner works out the fuel stops and predicts the finish, and it marks the fastest.</p>
+    </div>
+    <div class="item c2 r5">
+      <h3>Share live</h3>
+      <p>With Share live on, the phone sends the car&rsquo;s position to your team&rsquo;s server during a run, screen off included. With no signal it keeps about 8&nbsp;hours of positions and sends them when it can.</p>
+    </div>
+  </div>
+  <p class="note">The flight map and the road information come from outside data services, most of them paid, through your server and your own accounts. The live tracker needs none of them. <strong>Let a passenger handle the phone: nobody should work the app while driving.</strong></p>
+</section>
+
+<section class="sec" aria-labelledby="live-page">
+  <h2 id="live-page">The live tracker page</h2>
+  <p class="intro">Your server works out the run from the phones&rsquo; positions and serves this page. Followers need only a browser, and the page refreshes itself every few seconds.</p>
+  <div class="media">
+    <figure class="shot phone">
+      <img class="r-live" src="images/tracker-live-phone.jpg" width="780" height="1642" loading="lazy" decoding="async" alt="The public page on a phone, with sample data: the map and the route bar, then the LIVE status, the projected finish, the average-speed dial and the times.">
+      <figcaption>During a run. Sample data, speed figures left out.</figcaption>
+    </figure>
+    <div class="stack">
+      <div class="item">
+        <h3>The car on the map</h3>
+        <p>A map shows the three routes, the car and the road it has driven. Followers can see the whole route or keep the car in view.</p>
+      </div>
+      <div class="item">
+        <h3>Status at a glance</h3>
+        <p>A word or two, such as LIVE, STOPPED or FINISHED, says what is happening, with how fresh the last position is and the town the car is near.</p>
+      </div>
+      <div class="item">
+        <h3>Progress along the route</h3>
+        <p>A route bar shows miles done and miles to go, with the planned stops and the towns along the way.</p>
+      </div>
+      <div class="item">
+        <h3>Projected finish</h3>
+        <p>The page shows when the car should arrive, in Pacific time, and how far it is ahead of or behind the plan. The time elapsed and the time to go are shown too.</p>
+      </div>
+    </div>
+  </div>
+  <div class="media flip">
+    <figure class="shot phone">
+      <img class="r-done" src="images/tracker-finished-phone.jpg" width="780" height="1414" loading="lazy" decoding="async" alt="The finished page on a phone, with sample data: the final time, the whole route on the map, and a table with each driver&rsquo;s miles, share of the miles, time at the wheel, turns and longest turn.">
+      <figcaption>After the finish. Sample data, with the speed rows left out.</figcaption>
+    </figure>
+    <div class="stack">
+      <div class="item">
+        <h3>At the wheel, and the next stop</h3>
+        <p>Followers see the driver&rsquo;s first name and since when, and the next planned stop with how far away it is.</p>
+      </div>
+      <div class="item">
+        <h3>Day or night at the car</h3>
+        <p>The page gives the local time where the car is, with a sun or a moon to show day or night there.</p>
+      </div>
+      <div class="item">
+        <h3>The result</h3>
+        <p>After the finish, the page shows the final time and a table of how each driver did, with miles, time at the wheel and average speed. Top speeds appear only as an order.</p>
+      </div>
+      <div class="item">
+        <h3>Made for your website</h3>
+        <p>The page is made to sit in a frame on your team&rsquo;s site, in a wide or a narrow layout, and offers followers a Full screen link.</p>
+      </div>
+    </div>
+  </div>
+  <p class="note">See every state of the page on your own computer with <code>npm run demo:page</code> in the server folder, or see our own tracker at <a href="https://track.dumbideafactory.com/" target="_blank" rel="noopener">track.dumbideafactory.com</a>.</p>
+  <p class="credit">Maps in the screenshots: <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a>, <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">&copy;&nbsp;OpenMapTiles</a>, <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">&copy;&nbsp;OpenStreetMap contributors</a>.</p>
+</section>
+
+<section class="sec" aria-labelledby="operator">
+  <h2 id="operator">The operator&rsquo;s tools</h2>
+  <p class="intro">The operator is the person who runs the tracker on the day. A web page and a set of command-line tools cover the weeks before, the run itself and what comes after.</p>
+  <div class="media op">
+    <figure class="shot">
+      <img class="r-op" src="images/tracker-operator.jpg" width="1200" height="1077" loading="lazy" decoding="async" alt="The operator page, with sample data: Hide, Show and Refresh buttons, a box for the operator key, and a status list with the public window, start, finish, driver shown, current speed, delay, projected finish and banner.">
+      <figcaption>The operator page: Hide and Show, and the tracker&rsquo;s status. Sample data.</figcaption>
+    </figure>
+    <div class="stack">
+      <div class="item">
+        <h3>The operator page</h3>
+        <p>Approve phones, name the driver, set or confirm the start, set the finish, hide the car and put up a banner, from a phone or a computer. Changes reach the public page within a few seconds.</p>
+      </div>
+      <div class="item">
+        <h3>A dry run of your plan</h3>
+        <p>Before you save a setting, the <span class="nw">track-plan</span> tool prints the plan it makes in words, every stop with its time, or lists every problem at once. It changes nothing.</p>
+      </div>
+      <div class="item">
+        <h3>Preflight checks</h3>
+        <p>A read-only check for each phase, from the first deploy to the start, ends with GO, <span class="nw">NO-GO</span> or could not tell. Each <span class="nw">NO-GO</span> comes with the command or step that puts it right.</p>
+      </div>
+    </div>
+  </div>
+  <div class="grid three after">
+    <div class="item">
+      <h3>A watcher during the run</h3>
+      <p>It reads the feed every 20&nbsp;seconds and the phones&rsquo; health every minute, and warns of a silent phone, a car stopped too long or a server restart. Alerts can ring, speak and notify on a Mac, go out as iMessages from a Mac, or post to a chat channel.</p>
+    </div>
+    <div class="item">
+      <h3>Private preview links</h3>
+      <p>A preview link shows what the server holds, outside the public window and past a hide, so the team can watch a rehearsal. It lasts 12&nbsp;hours by default, and every link can be ended at once.</p>
+    </div>
+    <div class="item">
+      <h3>Keep the record</h3>
+      <p>After the finish, export the stored log and turn it into GPX, CSV and a timeline. Those three name the phones by their codes only. The exported log keeps the full phone ids, so keep it private.</p>
+    </div>
+  </div>
+  <p class="note">The operator page needs the operator key, and so does every tool that changes the server or reads its phones. Each tool explains itself with <code>--help</code>.</p>
+</section>
+
+<section class="sec" aria-labelledby="privacy">
+  <h2 id="privacy">Privacy and control</h2>
+  <p class="intro">The page shows less than it could, on purpose. Every field it publishes is listed in the code and checked by tests. Some of the rules below are fixed, and the rest are your team&rsquo;s choice.</p>
+  <div class="grid">
+    <div class="item">
+      <h3>You approve every phone</h3>
+      <p>The server keeps no position from a phone until your operator approves it. Unknown phones wait on a short list, and the operator can clear it.</p>
+    </div>
+    <div class="item">
+      <h3>You set the window</h3>
+      <p>By default the page follows a run from 3&nbsp;hours before your planned departure to 72&nbsp;hours after it, and only from the start to the finish. The operator can also run the page up to 6&nbsp;hours behind the car.</p>
+    </div>
+    <div class="item">
+      <h3>Hide the car</h3>
+      <p>During a run, the operator&rsquo;s Hide, or Share live switched off on any approved phone, pauses the page, and a paused page carries no position. To keep a stretch off the map for good, every phone in the car must stop sending: Share live off in the app, tracking off in a GPS app.</p>
+    </div>
+    <div class="item">
+      <h3>Quiet by default</h3>
+      <p>By default nothing on the page tells when the car leaves or where it plans to stop before the run begins, and the current speed stays hidden. Your team can choose to show more, one setting at a time.</p>
+    </div>
+    <div class="item">
+      <h3>First names only</h3>
+      <p>Drivers appear by first name only, and a phone&rsquo;s id is never published. After the finish, top speeds appear only as an order, never as numbers.</p>
+    </div>
+    <div class="item">
+      <h3>Your server, your data</h3>
+      <p>The run is stored on your own server until you delete it. The app has no analytics, advertising or crash reporting, and the public page sets no cookie.</p>
+    </div>
+  </div>
+  <p class="note">Whoever runs a server is responsible for what its page shows and for the consent of everyone on it. Ask each person first, and take them off the page when they ask.</p>
+</section>
+
+<section class="sec" aria-labelledby="gps-apps">
+  <h2 id="gps-apps">Phones without the app</h2>
+  <p class="intro">No app build yet? Two free GPS apps can put the car on the map instead.</p>
+  <div class="grid">
+    <div class="item">
+      <h3>Two free apps</h3>
+      <p>OwnTracks and Traccar Client are free GPS apps for iPhone and Android, ready in the app stores. Either one can report the car&rsquo;s position instead of Route&nbsp;Manager.</p>
+    </div>
+    <div class="item">
+      <h3>The same rules as the app</h3>
+      <p>The server turns their reports into the same upload as the app&rsquo;s, with the same checks, storage and approval. One link sets up OwnTracks, and one QR code sets up Traccar Client.</p>
+    </div>
+    <div class="item">
+      <h3>The operator fills the gaps</h3>
+      <p>These apps have no Start button, driver choice or Share live switch. The operator sets the start and each change of driver on the operator page, and can hide the car there. The finish needs no press.</p>
+    </div>
+    <div class="item">
+      <h3>Mix them, and know what was tried</h3>
+      <p>You can mix them, for example the app on one phone and Traccar Client on a spare. OwnTracks on an iPhone has been tried against a server set up from the docs. Traccar Client has so far been tried only by the tests.</p>
+    </div>
+  </div>
+  <p class="note">Both apps use the server&rsquo;s upload key, which opens uploads and nothing else.</p>
+</section>
+
+<section class="sec" aria-labelledby="how-to">
+  <h2 id="how-to">How a team uses it</h2>
+  <p class="intro">The usual order for a team, from a first look on your own computer to the finish. Each step names the page of the docs to read.</p>
+  <ol class="steps" role="list">
+    <li>
+      <h3>Try the demo</h3>
+      <p>Clone the repository, then run <code>npm ci</code> and <code>npm run demo</code> in its server folder. The real server starts on your computer and gets a simulated drive of about 20&nbsp;minutes, with no keys or accounts.</p>
+      <a class="doc" href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/quick-start.md" target="_blank" rel="noopener">Docs: Quick start</a>
+    </li>
+    <li>
+      <h3>Put your server online</h3>
+      <p>Create one Render web service with a persistent disk from the example in the repository. The disk keeps the run through restarts and deploys, and it needs a paid instance type.</p>
+      <a class="doc" href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/hosting.md" target="_blank" rel="noopener">Docs: Hosting</a>
+    </li>
+    <li>
+      <h3>Set your run</h3>
+      <p>Give your departure, route, plan time and stops, and choose what the page shows before the start. Try the values first: a dry run prints the plan in words, or every problem.</p>
+      <a class="doc" href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/settings.md" target="_blank" rel="noopener">Docs: Settings</a>
+    </li>
+    <li>
+      <h3>Put the phones on the map</h3>
+      <p>Install your build of Route&nbsp;Manager, or OwnTracks or Traccar Client, on each phone in the car. The operator approves each phone once. The first one approved leads. The others stand in as spares.</p>
+      <a class="doc" href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/phones.md" target="_blank" rel="noopener">Docs: Phones</a>
+    </li>
+    <li>
+      <h3>Put the page on your website</h3>
+      <p>Show the public page in a frame on your team&rsquo;s site: 980&nbsp;by&nbsp;700&nbsp;pixels for the wide layout, or 320&nbsp;by&nbsp;1,160 for a narrow column.</p>
+      <a class="doc" href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/embedding.md" target="_blank" rel="noopener">Docs: Embedding</a>
+    </li>
+    <li>
+      <h3>Rehearse</h3>
+      <p>Drive once with the real phones under a test banner, or send a made-up drive, and watch it through a private preview link. Then clean up. The preflight check tells you when nothing is left over.</p>
+      <a class="doc" href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/runbook.md#days-before-a-rehearsal-under-a-test-banner" target="_blank" rel="noopener">Docs: Runbook, the rehearsal</a>
+    </li>
+    <li>
+      <h3>Run day</h3>
+      <p>Run the preflight check as the public window opens, start the watcher, and press Start as the car leaves. Driver changes take a tap and a confirmation, and the finish records itself.</p>
+      <a class="doc" href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/runbook.md" target="_blank" rel="noopener">Docs: Runbook</a>
+    </li>
+    <li>
+      <h3>After the finish</h3>
+      <p>The page stays on the finished run. Lock the finish, keep a copy of the log, and take the page down or delete the data when you choose.</p>
+      <a class="doc" href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/runbook.md#after-the-finish" target="_blank" rel="noopener">Docs: Runbook, after the finish</a>
+    </li>
+  </ol>
+  <p class="note"><strong>Nobody stands by for your run.</strong> Rehearse every step before the day, with the people who will do it.</p>
+</section>
+
+<section class="sec" aria-labelledby="limits">
+  <h2 id="limits">What it is not</h2>
+  <p class="intro">Read these before you plan your run around it.</p>
+  <div class="grid three">
+    <div class="item">
+      <h3>Not for any route</h3>
+      <p>This release knows one drive, New&nbsp;York to Los&nbsp;Angeles, on three routes: central, northern and southern.</p>
+    </div>
+    <div class="item">
+      <h3>Not for several cars</h3>
+      <p>One server follows one car. A second car needs a second server.</p>
+    </div>
+    <div class="item">
+      <h3>Not a service</h3>
+      <p>You host the server yourself and pay your host for an instance that runs all the time and a disk. Nobody runs one for you.</p>
+    </div>
+    <div class="item">
+      <h3>Not supported on the day</h3>
+      <p>Nobody is on call during your run. The docs and the tools are what there is, so rehearse before it.</p>
+    </div>
+    <div class="item">
+      <h3>Not finished on the phone side</h3>
+      <p>Building Route&nbsp;Manager for a new team has not been tested end to end, and installing it through TestFlight or an internal build needs a paid Apple Developer Program membership. The Android app has never been built.</p>
+    </div>
+    <div class="item">
+      <h3>Not affiliated</h3>
+      <p>The project is independent, and not affiliated with, endorsed by or sponsored by any event, film or data provider.</p>
+    </div>
+  </div>
+  <p class="note">The software comes with no warranty. Positions, times, aircraft, weather and road reports can be wrong, late or missing, so <strong>do not rely on them for anyone&rsquo;s safety.</strong></p>
+</section>
+
+<section class="sec" aria-labelledby="get-involved">
+  <h2 id="get-involved">Get involved</h2>
+  <p class="intro">Every team that runs it can help build it. Issues, discussions and pull requests go to the <a href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo" target="_blank" rel="noopener">GitHub repository</a>.</p>
+  <div class="grid three">
+    <div class="item">
+      <h3>Contribute</h3>
+      <p>Read the <a href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">contributing guide</a> before your first pull request. Everyone who takes part follows the <a href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener">Code of Conduct</a>. If you build the app for your team, expect to fix things on the way, and tell the project what you found.</p>
+    </div>
+    <div class="item">
+      <h3>Report a security problem</h3>
+      <p>Report it through GitHub&rsquo;s private vulnerability reporting, as <a href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/SECURITY.md" target="_blank" rel="noopener">SECURITY.md</a> says, never in a public issue. Never post keys, logs, status output or preview links in public.</p>
+    </div>
+    <div class="item">
+      <h3>License</h3>
+      <p>The code is under the MIT License. Some data keeps its own license: the aircraft lists and the OpenStreetMap route lines are under the ODbL 1.0.</p>
+    </div>
+  </div>
+  <div class="ctas">
+    <a class="btn primary" href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo" target="_blank" rel="noopener">Get the code on GitHub</a>
+    <a class="btn" href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/quick-start.md" target="_blank" rel="noopener">Try the demo</a>
+    <a class="btn" href="https://track.dumbideafactory.com/" target="_blank" rel="noopener">See our tracker</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <nav aria-label="Project links">
+    <ul class="links">
+      <li><a href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo" target="_blank" rel="noopener">GitHub repository</a></li>
+      <li><a href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/releases" target="_blank" rel="noopener">Releases</a></li>
+      <li><a href="https://track.dumbideafactory.com/" target="_blank" rel="noopener">Our tracker</a></li>
+      <li><a href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/quick-start.md" target="_blank" rel="noopener">Quick start</a></li>
+      <li><a href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/hosting.md" target="_blank" rel="noopener">Hosting</a></li>
+      <li><a href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/phones.md" target="_blank" rel="noopener">Phones</a></li>
+      <li><a href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/runbook.md" target="_blank" rel="noopener">Run day</a></li>
+      <li><a href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/embedding.md" target="_blank" rel="noopener">Embedding</a></li>
+      <li><a href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/published.md" target="_blank" rel="noopener">What the page publishes</a></li>
+      <li><a href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/SECURITY.md" target="_blank" rel="noopener">Security</a></li>
+      <li><a href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener">Code of Conduct</a></li>
+      <li><a href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/DISCLAIMER.md" target="_blank" rel="noopener">Disclaimer</a></li>
+    </ul>
+  </nav>
+  <p class="disclaimer">An independent, open-source project, not affiliated with, endorsed by or sponsored by any event, film or data provider. Drivers obey every traffic law, all the way. Whoever runs a server is responsible for what its page shows and for the consent of everyone it shows. The software comes with no warranty.</p>
+</footer>
+</div>
+</body>
+</html>
