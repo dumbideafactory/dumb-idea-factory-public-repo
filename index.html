@@ -7,10 +7,15 @@
 <style>
 :root{--gold:#F2D5A0;--muted:#c9c9c9;--line:#222;--panel:#0b0b0b}
 *,*::before,*::after{box-sizing:border-box}
-/* The frame around this page has a fixed height, set by hand. Nothing here scrolls,
-   every line box is a whole number of pixels so browsers agree on the height,
-   and body text uses Helvetica or Arial, which share their letter widths. */
-html{background:#000;color-scheme:dark;overflow:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* The page is shown on its own and in a frame on the team's site. On its own it scrolls as
+   usual. In a frame, the script in the head measures it: if the frame shows everything down to
+   the footer, the page stays still and the frame may cut some of the empty space under the
+   footer; if the frame is lower than that, the page scrolls inside it and a link at its top
+   opens it at full length. Every line box is a whole number of pixels, and body text uses
+   Helvetica or Arial, which share their letter widths, so browsers lay it out alike. */
+html{background:#000;color-scheme:dark;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html.framed{overflow-y:hidden}
+html.framed.cut{overflow-y:auto}
 body{margin:0;background:#000;color:#fff;font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:26px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-wrap:break-word}
 h1,h2,h3,p,figure,ol,ul{margin:0}
 h1,h2,h3,.headline,.btn,.steps li::before{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
@@ -23,8 +28,12 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",mo
 strong{color:#fff;font-weight:700}
 .nw{white-space:nowrap}
 
-/* The bottom padding is a buffer: if a phone wraps a few lines more than measured, it is this empty space that gets cut. */
+/* The bottom padding is a buffer: if a phone wraps a few lines more than measured, it is this empty space that a frame cuts. */
 .wrap{max-width:980px;margin:0 auto;padding:48px 40px 120px}
+/* The link to the page at full length, shown only in a frame lower than the page. */
+.full{display:none;margin:-24px 0 24px;text-align:right;font-size:14px;line-height:20px}
+html.framed.cut .full{display:block}
+.full a{text-decoration:none}
 
 /* Hero */
 .hero h1{font-size:48px;line-height:52px;letter-spacing:-.02em;max-width:800px}
@@ -82,7 +91,8 @@ main > .sec:first-child{margin-top:0}
 
 /* The app: two screens side by side, each with its features under it */
 .app{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;row-gap:28px;margin-top:52px}
-.app > .shot{grid-row:1;align-self:end;max-width:272px;margin-bottom:20px}
+/* Both pictures are the same size: line them up at the top, so their captions start level. */
+.app > .shot{grid-row:1;align-self:start;max-width:272px;margin-bottom:20px}
 .c1{grid-column:1}.c2{grid-column:2}
 .r2{grid-row:2}.r3{grid-row:3}.r4{grid-row:4}.r5{grid-row:5}.r6{grid-row:6}
 
@@ -140,9 +150,31 @@ main > .sec:first-child{margin-top:0}
   .disclaimer{margin-top:26px;font-size:13px;line-height:20px}
 }
 </style>
+<script>
+// In a frame, keep the page still if the frame shows it down to the footer; otherwise let it
+// scroll inside the frame and show the link to the full page (see the style above). Measured
+// without the scroll bar and the link, so that neither of them changes the answer.
+(function () {
+  var root = document.documentElement, framed = true;
+  try { framed = window.self !== window.top; } catch (e) {}
+  if (!framed) return;
+  root.classList.add('framed');
+  function check() {
+    var foot = document.querySelector('.foot');
+    if (!foot) return;
+    root.classList.remove('cut');
+    var bottom = foot.getBoundingClientRect().bottom + root.scrollTop;
+    if (bottom > window.innerHeight) root.classList.add('cut');
+  }
+  document.addEventListener('DOMContentLoaded', check);
+  window.addEventListener('load', check);
+  window.addEventListener('resize', check);
+})();
+</script>
 </head>
 <body>
 <div class="wrap">
+<p class="full"><a href="https://dumbideafactory.github.io/dumb-idea-factory-public-repo/" target="_blank" rel="noopener">Open the full page&nbsp;&#8599;</a></p>
 <main>
 
 <header class="hero">
