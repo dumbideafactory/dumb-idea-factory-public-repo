@@ -10,9 +10,11 @@
 /* The page is shown on its own and in a frame on the team's site. On its own it scrolls as
    usual. In a frame, the script in the head measures it: if the frame shows everything down to
    the footer, the page stays still and the frame may cut some of the empty space under the
-   footer; if the frame is lower than that, the page scrolls inside it and a link at its top
-   opens it at full length. Every line box is a whole number of pixels, and body text uses
-   Helvetica or Arial, which share their letter widths, so browsers lay it out alike. */
+   footer. If the frame is a little lower than that, the space between sections shrinks until
+   it fits (html.tight). If even that does not fit, the page scrolls inside the frame and a
+   link at its top opens it at full length. Every line box is a whole number of pixels, and
+   body text uses Helvetica or Arial, which share their letter widths, so browsers lay it out
+   alike. */
 html{background:#000;color-scheme:dark;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html.framed{overflow-y:hidden}
 html.framed.cut{overflow-y:auto}
@@ -104,6 +106,10 @@ main > .sec:first-child{margin-top:0}
 
 /* Footer */
 .foot{margin-top:96px;padding-top:40px;border-top:1px solid var(--line)}
+/* A frame a little lower than the page: less space between the sections (about 350 px less). */
+html.tight .sec{margin-top:72px}
+html.tight .sec::before{margin-bottom:44px}
+html.tight .foot{margin-top:72px}
 .links{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,auto);grid-auto-flow:column;gap:10px 24px;font-size:15px;line-height:22px}
 .links a{color:#fff;text-decoration:none}
 .links a:hover{color:var(--gold);text-decoration:underline}
@@ -148,23 +154,34 @@ main > .sec:first-child{margin-top:0}
   .foot{margin-top:60px;padding-top:32px}
   .links{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(6,auto);gap:8px 16px;font-size:14px;line-height:21px}
   .disclaimer{margin-top:26px;font-size:13px;line-height:20px}
+  /* A frame a little lower than the page, on a phone: about 230 px less. */
+  html.tight .sec{margin-top:44px}
+  html.tight .sec::before{margin-bottom:28px}
+  html.tight .foot{margin-top:44px}
 }
 </style>
 <script>
-// In a frame, keep the page still if the frame shows it down to the footer; otherwise let it
-// scroll inside the frame and show the link to the full page (see the style above). Measured
-// without the scroll bar and the link, so that neither of them changes the answer.
+// In a frame, keep the page still if the frame shows it down to the footer, with the normal
+// spacing or else the tighter one; otherwise let it scroll inside the frame and show the link to
+// the full page (see the style above). Measured without the scroll bar and the link, so that
+// neither of them changes the answer.
 (function () {
   var root = document.documentElement, framed = true;
   try { framed = window.self !== window.top; } catch (e) {}
   if (!framed) return;
   root.classList.add('framed');
+  function fits(foot) {
+    return foot.getBoundingClientRect().bottom + root.scrollTop <= window.innerHeight;
+  }
   function check() {
     var foot = document.querySelector('.foot');
     if (!foot) return;
-    root.classList.remove('cut');
-    var bottom = foot.getBoundingClientRect().bottom + root.scrollTop;
-    if (bottom > window.innerHeight) root.classList.add('cut');
+    root.classList.remove('cut', 'tight');
+    if (fits(foot)) return;
+    root.classList.add('tight');
+    if (fits(foot)) return;
+    root.classList.remove('tight');
+    root.classList.add('cut');
   }
   document.addEventListener('DOMContentLoaded', check);
   window.addEventListener('load', check);
