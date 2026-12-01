@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en" class="tracker">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live trip tracker</title>
+<meta name="description" content="Follow the car live: where it is, how fast it is going, how long it has been on the road and when it should arrive.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Live trip tracker">
+<meta property="og:description" content="Follow the car live: where it is, how fast it is going, how long it has been on the road and when it should arrive.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%23F2D5A0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="track.css">
+</head>
+<body>
+<div class="app" id="app" data-state="init">
+
+  <header class="result" id="result" hidden>
+    <div class="res-main">
+      <p class="res-lbl lbl">Final time</p>
+      <p class="res-time num"><span class="sr-only" id="res-time-sr"></span><span aria-hidden="true" id="res-clock">&ndash;</span></p>
+      <p class="res-ranks" id="res-ranks" hidden><span class="res-rank num" id="res-overall"></span> <span class="res-rank num" id="res-class" hidden></span> <span class="res-src" id="res-src"></span></p>
+    </div>
+    <p class="res-facts"><span class="res-route" id="res-route"></span> <span class="num" id="res-nums"></span> <span class="delta" id="res-ahead" hidden><i aria-hidden="true"></i><span class="num" id="res-ahead-text"></span></span></p>
+  </header>
+
+  <section class="map" id="map-wrap" aria-label="Map of the route and the car">
+    <div id="map" class="map-canvas"></div>
+    <div class="map-btns" role="group" aria-label="Map view">
+      <button type="button" class="mbtn" id="btn-whole" aria-pressed="true">Whole route</button>
+      <button type="button" class="mbtn" id="btn-follow" aria-pressed="false" disabled>Follow car</button>
+    </div>
+    <p class="map-note" id="map-note" hidden>Map tiles unavailable<span class="map-credit" id="map-credit" hidden></span></p>
+    <button type="button" class="photo-card" id="photo-card" hidden><img id="photo-card-img" alt=""><span class="pc-count num" id="photo-card-count"></span></button>
+
+    <div class="ribbon" id="ribbon" role="group" aria-label="Route progress">
+      <p class="rb-head">
+        <span class="rb-l"><b class="num" id="rb-done">&ndash;</b> <span class="num" id="rb-of"></span></span>
+        <span class="rb-r num" id="rb-left"></span>
+      </p>
+      <div class="rb-bar" id="rb-bar"></div>
+      <p class="legs" id="legs" hidden></p>
+    </div>
+  </section>
+
+  <div class="panel" id="panel">
+
+    <p class="st-row" id="status">
+      <span class="lamp" aria-hidden="true"></span>
+      <span class="st-live" id="st-live" aria-live="polite" aria-atomic="true"><span class="sr-only">Status: </span><strong class="st-word" id="st-word">CONNECTING</strong></span>
+      <span class="st-tick num" id="st-tick"></span>
+      <span class="st-right">
+        <span class="st-ago num" id="st-ago"></span>
+        <span class="st-net" id="st-net" hidden>Reconnecting</span>
+      </span>
+    </p>
+
+    <p class="where" id="where" hidden><span id="where-text"></span> <span class="tag" id="off-route" hidden>Off route</span> <span class="tag" id="sample-plan" hidden>Sample plan</span></p>
+
+    <p class="local" id="local" hidden>
+      <span class="lc-ico" id="local-sun"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="4" fill="#fab219"/><g stroke="#fab219" stroke-width="1.7" stroke-linecap="round"><path d="M10 1.5v2.3M10 16.2v2.3M1.5 10h2.3M16.2 10h2.3M4 4l1.6 1.6M14.4 14.4L16 16M4 16l1.6-1.6M14.4 5.6L16 4"/></g></svg></span>
+      <span class="lc-ico" id="local-moon" hidden><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M17.5 10.66A7.5 7.5 0 1 1 9.34 2.5a5.83 5.83 0 0 0 8.16 8.16z" fill="#cdd6ea"/></svg></span>
+      <span class="lc-text"><b class="num" id="local-time"></b><span class="num" id="local-rest"></span></span>
+    </p>
+
+    <p class="st-note" id="st-note" hidden></p>
+
+    <div class="card drivers" id="drivers" hidden>
+      <div class="lbl">Drivers</div>
+      <div class="drv-wrap">
+        <table class="drv num">
+          <caption class="sr-only">How each driver did</caption>
+          <thead><tr id="drv-head"></tr></thead>
+          <tbody id="drv-body"></tbody>
+        </table>
+      </div>
+      <p class="drv-note" id="drv-note" hidden></p>
+    </div>
+
+    <div class="card finish">
+      <div class="fin-head">
+        <div class="lbl" id="eta-label">Projected finish</div>
+        <div class="delta" id="ahead" hidden><i aria-hidden="true"></i><span class="num" id="ahead-text"></span></div>
+      </div>
+      <div class="big num"><span id="eta">&ndash;</span><small id="eta-zone" hidden>PT</small></div>
+      <div class="sub num" id="eta-sub" hidden></div>
+    </div>
+
+    <div class="dialrow" id="dial-row">
+      <div class="stat" id="stat-now"><div class="lbl">Now</div><div class="v num" id="speed-now">&ndash;</div><div class="u">MPH</div><div class="key key-now"></div></div>
+      <div class="dial-box" id="dial"></div>
+      <div class="stat" id="stat-plan"><div class="lbl">Plan</div><div class="v num" id="speed-plan">&ndash;</div><div class="u">MPH</div><div class="key key-plan"></div></div>
+    </div>
+
+    <div class="card times">
+      <div class="tm"><div class="lbl">Time elapsed</div><div class="t num" id="elapsed">&ndash;</div><div class="p num" id="elapsed-pct"></div></div>
+      <div class="tm r"><div class="lbl">Time to go</div><div class="t num" id="togo">&ndash;</div><div class="p num" id="togo-pct"></div></div>
+      <div class="split" id="time-bar" role="img" aria-label="Journey progress"><span id="time-done"></span></div>
+    </div>
+
+    <div class="pair">
+      <div class="card who">
+        <div class="avatar" id="avatar" aria-hidden="true">&ndash;</div>
+        <div class="who-t"><div class="lbl">At the wheel</div><div class="n" id="driver">&ndash;</div><div class="s num" id="driver-since"></div></div>
+      </div>
+      <div class="card who">
+        <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F2D5A0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M3 21h12"/><path d="M6.5 7h5v4h-5z"/><path d="M14 9h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg></div>
+        <div class="who-t"><div class="lbl">Next stop</div><div class="n n-next" id="next">&ndash;</div><div class="s num" id="next-in"></div></div>
+      </div>
+    </div>
+
+    <div class="foot">
+      <span class="num" id="start"></span>
+      <a class="fs" id="fs" href="./" target="_blank" rel="noopener" hidden>Full screen<svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true" focusable="false"><path d="M4.5 1.5h6v6M10.5 1.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+
+    <p class="fine">An independent, open-source trip tracker. Not affiliated with any event, film or data provider. Whoever runs this page is responsible for what it shows.</p>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photos from the finish" hidden>
+    <figure class="lb-fig"><img id="lb-img" alt=""><figcaption class="lb-cap" id="lb-cap"></figcaption></figure>
+    <button type="button" class="lb-btn lb-prev" id="lb-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" class="lb-btn lb-next" id="lb-next" aria-label="Next photo"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" class="lb-close" id="lb-close" aria-label="Close photos"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+  </div>
+
+</div>
+<noscript><p class="noscript">The live tracker needs JavaScript.</p></noscript>
+<script src="track-lib.js"></script>
+<script src="track.js"></script>
+</body>
+</html>

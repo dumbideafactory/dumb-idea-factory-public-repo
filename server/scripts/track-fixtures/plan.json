@@ -1,0 +1,732 @@
+{
+ "_comment": "SYNTHETIC plan for the tracker page dev server (scripts/track-page-dev.mjs). Coarse lines through waypoint cities; used only when server/data/track-plan.json is absent. Same shape as GET /track/plan.json, plus a \"places\" list per route: the dev server sends the plan route's list as plan.json's top-level places: [{ name, mi }], which is where the real plan file keeps it.",
+ "rev": "synthetic-fixture",
+ "depart": 1795676400000,
+ "totalS": 128081,
+ "start": {
+  "name": "Red Ball Garage, Manhattan",
+  "lat": 40.7447,
+  "lon": -73.9819
+ },
+ "finish": {
+  "name": "Portofino Hotel, Redondo Beach",
+  "lat": 33.8455,
+  "lon": -118.3967
+ },
+ "routes": [
+  {
+   "id": "central",
+   "name": "Central (I-70 / I-40)",
+   "color": "#5B9BFF",
+   "miles": 2817,
+   "line": [
+    [-73.9819, 40.7447],
+    [-74.044, 40.7282],
+    [-74.17, 40.71],
+    [-74.9099, 40.6368],
+    [-75.2, 40.67],
+    [-75.52, 40.58],
+    [-76.43, 40.44],
+    [-76.8867, 40.2732],
+    [-77.189, 40.201],
+    [-78.24, 39.999],
+    [-79.0781, 40.0084],
+    [-79.609, 40.219],
+    [-80.2462, 40.174],
+    [-80.7209, 40.064],
+    [-82.0132, 39.9403],
+    [-82.9988, 39.9612],
+    [-83.8088, 39.9242],
+    [-84.2, 39.865],
+    [-84.8902, 39.8289],
+    [-86.1581, 39.7684],
+    [-87.4139, 39.4667],
+    [-88.5434, 39.12],
+    [-90.1994, 38.627],
+    [-91.7713, 37.9514],
+    [-92.6638, 37.6806],
+    [-93.2923, 37.209],
+    [-94.5133, 37.0842],
+    [-95.9928, 36.154],
+    [-97.5164, 35.4676],
+    [-99.4043, 35.412],
+    [-100.249, 35.2142],
+    [-101.8313, 35.222],
+    [-103.725, 35.1717],
+    [-104.6825, 34.9387],
+    [-106.6504, 35.0844],
+    [-108.7426, 35.5281],
+    [-110.1582, 34.9022],
+    [-110.6974, 35.0242],
+    [-111.6513, 35.1983],
+    [-114.053, 35.1894],
+    [-114.6141, 34.848],
+    [-116.16, 34.7211],
+    [-117.0173, 34.8958],
+    [-117.2928, 34.5362],
+    [-117.2898, 34.1083],
+    [-117.6509, 34.0633],
+    [-117.939, 34.0686],
+    [-118.2437, 34.0522],
+    [-118.29, 33.87],
+    [-118.3967, 33.8455]
+   ],
+   "stops": [
+    {
+     "mi": 470,
+     "dwellS": 744,
+     "name": "Driver change + fuel near Zanesville, OH",
+     "lat": 39.94047,
+     "lon": -82.02127
+    },
+    {
+     "mi": 956,
+     "dwellS": 744,
+     "name": "Driver change + fuel near St. Louis, MO",
+     "lat": 38.61493,
+     "lon": -90.22747
+    },
+    {
+     "mi": 1440,
+     "dwellS": 744,
+     "name": "Driver change + fuel near Oklahoma City, OK",
+     "lat": 35.56928,
+     "lon": -97.29069
+    },
+    {
+     "mi": 1900,
+     "dwellS": 744,
+     "name": "Driver change + fuel near Santa Rosa, NM",
+     "lat": 34.94496,
+     "lon": -104.76708
+    },
+    {
+     "mi": 2375,
+     "dwellS": 744,
+     "name": "Driver change + fuel near Williams, AZ",
+     "lat": 35.19599,
+     "lon": -112.27539
+    }
+   ],
+   "places": [
+    {
+     "name": "Newark, NJ",
+     "mi": 11
+    },
+    {
+     "name": "Allentown, PA",
+     "mi": 89
+    },
+    {
+     "name": "Harrisburg, PA",
+     "mi": 170
+    },
+    {
+     "name": "Carlisle, PA",
+     "mi": 188
+    },
+    {
+     "name": "Breezewood, PA",
+     "mi": 249
+    },
+    {
+     "name": "Somerset, PA",
+     "mi": 297
+    },
+    {
+     "name": "Washington, PA",
+     "mi": 367
+    },
+    {
+     "name": "Wheeling, WV",
+     "mi": 395
+    },
+    {
+     "name": "Zanesville, OH",
+     "mi": 470
+    },
+    {
+     "name": "Columbus, OH",
+     "mi": 526
+    },
+    {
+     "name": "Springfield, OH",
+     "mi": 572
+    },
+    {
+     "name": "Dayton, OH",
+     "mi": 595
+    },
+    {
+     "name": "Richmond, IN",
+     "mi": 634
+    },
+    {
+     "name": "Indianapolis, IN",
+     "mi": 707
+    },
+    {
+     "name": "Terre Haute, IN",
+     "mi": 782
+    },
+    {
+     "name": "Effingham, IL",
+     "mi": 852
+    },
+    {
+     "name": "St. Louis, MO",
+     "mi": 954
+    },
+    {
+     "name": "Rolla, MO",
+     "mi": 1059
+    },
+    {
+     "name": "Lebanon, MO",
+     "mi": 1115
+    },
+    {
+     "name": "Springfield, MO",
+     "mi": 1166
+    },
+    {
+     "name": "Joplin, MO",
+     "mi": 1239
+    },
+    {
+     "name": "Tulsa, OK",
+     "mi": 1351
+    },
+    {
+     "name": "Oklahoma City, OK",
+     "mi": 1456
+    },
+    {
+     "name": "Elk City, OK",
+     "mi": 1570
+    },
+    {
+     "name": "Shamrock, TX",
+     "mi": 1623
+    },
+    {
+     "name": "Amarillo, TX",
+     "mi": 1719
+    },
+    {
+     "name": "Tucumcari, NM",
+     "mi": 1834
+    },
+    {
+     "name": "Santa Rosa, NM",
+     "mi": 1895
+    },
+    {
+     "name": "Albuquerque, NM",
+     "mi": 2015
+    },
+    {
+     "name": "Gallup, NM",
+     "mi": 2146
+    },
+    {
+     "name": "Holbrook, AZ",
+     "mi": 2244
+    },
+    {
+     "name": "Winslow, AZ",
+     "mi": 2278
+    },
+    {
+     "name": "Flagstaff, AZ",
+     "mi": 2337
+    },
+    {
+     "name": "Kingman, AZ",
+     "mi": 2483
+    },
+    {
+     "name": "Needles, CA",
+     "mi": 2525
+    },
+    {
+     "name": "Ludlow, CA",
+     "mi": 2620
+    },
+    {
+     "name": "Barstow, CA",
+     "mi": 2674
+    },
+    {
+     "name": "Victorville, CA",
+     "mi": 2706
+    },
+    {
+     "name": "San Bernardino, CA",
+     "mi": 2737
+    },
+    {
+     "name": "Ontario, CA",
+     "mi": 2760
+    },
+    {
+     "name": "Los Angeles, CA",
+     "mi": 2796
+    }
+   ]
+  },
+  {
+   "id": "northern",
+   "name": "Northern (I-80)",
+   "color": "#4CC38A",
+   "miles": 2857,
+   "line": [
+    [-73.9819, 40.7447],
+    [-74.044, 40.7282],
+    [-74.1718, 40.9168],
+    [-75.1949, 40.9868],
+    [-76.4549, 41.0037],
+    [-77.7869, 40.9434],
+    [-78.76, 41.1192],
+    [-79.3853, 41.2148],
+    [-80.66, 41.17],
+    [-81.6944, 41.4993],
+    [-83.5379, 41.6528],
+    [-86.25, 41.73],
+    [-87.3464, 41.5934],
+    [-88.0817, 41.525],
+    [-90.5776, 41.5236],
+    [-91.5302, 41.6611],
+    [-93.625, 41.5868],
+    [-95.9345, 41.2565],
+    [-96.7026, 40.8136],
+    [-99.0817, 40.6994],
+    [-100.7654, 41.1239],
+    [-103.2077, 40.6255],
+    [-104.9903, 39.7392],
+    [-106.3742, 39.6403],
+    [-107.3248, 39.5505],
+    [-108.5506, 39.0639],
+    [-110.1596, 38.9953],
+    [-111.8599, 38.9577],
+    [-112.5826, 38.6008],
+    [-113.0619, 37.6775],
+    [-113.5684, 37.0965],
+    [-115.1398, 36.1699],
+    [-116.0747, 35.265],
+    [-117.0173, 34.8958],
+    [-117.2928, 34.5362],
+    [-117.2898, 34.1083],
+    [-117.6509, 34.0633],
+    [-117.939, 34.0686],
+    [-118.2437, 34.0522],
+    [-118.29, 33.87],
+    [-118.3967, 33.8455]
+   ],
+   "stops": [
+    {
+     "mi": 476,
+     "dwellS": 744,
+     "name": "Driver change + fuel near Cleveland, OH",
+     "lat": 41.52313,
+     "lon": -81.98064
+    },
+    {
+     "mi": 952,
+     "dwellS": 744,
+     "name": "Driver change + fuel near Davenport, IA",
+     "lat": 41.52375,
+     "lon": -90.30861
+    },
+    {
+     "mi": 1428,
+     "dwellS": 744,
+     "name": "Driver change + fuel near Kearney, NE",
+     "lat": 40.73366,
+     "lon": -98.36789
+    },
+    {
+     "mi": 1905,
+     "dwellS": 744,
+     "name": "Driver change + fuel near Vail, CO",
+     "lat": 39.66122,
+     "lon": -106.0814
+    },
+    {
+     "mi": 2381,
+     "dwellS": 744,
+     "name": "Driver change + fuel near Cedar City, UT",
+     "lat": 37.694,
+     "lon": -113.05334
+    }
+   ],
+   "places": [
+    {
+     "name": "Paterson, NJ",
+     "mi": 20
+    },
+    {
+     "name": "Stroudsburg, PA",
+     "mi": 79
+    },
+    {
+     "name": "Bloomsburg, PA",
+     "mi": 151
+    },
+    {
+     "name": "Bellefonte, PA",
+     "mi": 228
+    },
+    {
+     "name": "DuBois, PA",
+     "mi": 286
+    },
+    {
+     "name": "Clarion, PA",
+     "mi": 322
+    },
+    {
+     "name": "Youngstown, OH",
+     "mi": 395
+    },
+    {
+     "name": "Cleveland, OH",
+     "mi": 460
+    },
+    {
+     "name": "Toledo, OH",
+     "mi": 565
+    },
+    {
+     "name": "South Bend, IN",
+     "mi": 720
+    },
+    {
+     "name": "Gary, IN",
+     "mi": 783
+    },
+    {
+     "name": "Joliet, IL",
+     "mi": 825
+    },
+    {
+     "name": "Davenport, IA",
+     "mi": 967
+    },
+    {
+     "name": "Iowa City, IA",
+     "mi": 1023
+    },
+    {
+     "name": "Des Moines, IA",
+     "mi": 1142
+    },
+    {
+     "name": "Omaha, NE",
+     "mi": 1276
+    },
+    {
+     "name": "Lincoln, NE",
+     "mi": 1332
+    },
+    {
+     "name": "Kearney, NE",
+     "mi": 1469
+    },
+    {
+     "name": "North Platte, NE",
+     "mi": 1571
+    },
+    {
+     "name": "Sterling, CO",
+     "mi": 1717
+    },
+    {
+     "name": "Denver, CO",
+     "mi": 1841
+    },
+    {
+     "name": "Vail, CO",
+     "mi": 1922
+    },
+    {
+     "name": "Glenwood Springs, CO",
+     "mi": 1978
+    },
+    {
+     "name": "Grand Junction, CO",
+     "mi": 2060
+    },
+    {
+     "name": "Green River, UT",
+     "mi": 2155
+    },
+    {
+     "name": "Salina, UT",
+     "mi": 2256
+    },
+    {
+     "name": "Cedar City, UT",
+     "mi": 2382
+    },
+    {
+     "name": "St. George, UT",
+     "mi": 2436
+    },
+    {
+     "name": "Las Vegas, NV",
+     "mi": 2555
+    },
+    {
+     "name": "Baker, CA",
+     "mi": 2645
+    },
+    {
+     "name": "Barstow, CA",
+     "mi": 2710
+    },
+    {
+     "name": "Victorville, CA",
+     "mi": 2743
+    },
+    {
+     "name": "San Bernardino, CA",
+     "mi": 2775
+    },
+    {
+     "name": "Ontario, CA",
+     "mi": 2798
+    },
+    {
+     "name": "Los Angeles, CA",
+     "mi": 2836
+    }
+   ]
+  },
+  {
+   "id": "southern",
+   "name": "Southern (I-81 / I-40 / I-10)",
+   "color": "#F0923B",
+   "miles": 3030,
+   "line": [
+    [-73.9819, 40.7447],
+    [-74.044, 40.7282],
+    [-74.17, 40.71],
+    [-74.9099, 40.6368],
+    [-75.2, 40.67],
+    [-75.52, 40.58],
+    [-76.43, 40.44],
+    [-76.8867, 40.2732],
+    [-77.72, 39.6418],
+    [-78.1633, 39.1857],
+    [-79.0717, 38.1496],
+    [-79.9414, 37.271],
+    [-81.0848, 36.9485],
+    [-82.1887, 36.5951],
+    [-83.9207, 35.9606],
+    [-85.5016, 36.1628],
+    [-86.7816, 36.1627],
+    [-88.8139, 35.6145],
+    [-90.049, 35.1495],
+    [-92.2896, 34.7465],
+    [-94.0377, 33.4418],
+    [-96.797, 32.7767],
+    [-99.7331, 32.4487],
+    [-102.0779, 31.9973],
+    [-103.4932, 31.4229],
+    [-104.8307, 31.0399],
+    [-106.485, 31.7619],
+    [-106.7637, 32.3199],
+    [-107.7586, 32.2687],
+    [-108.7087, 32.3504],
+    [-110.9747, 32.2226],
+    [-111.7574, 32.8795],
+    [-112.074, 33.4484],
+    [-114.23, 33.6639],
+    [-114.5964, 33.6103],
+    [-116.2156, 33.7206],
+    [-116.8764, 33.9256],
+    [-117.6509, 34.0633],
+    [-117.939, 34.0686],
+    [-118.2437, 34.0522],
+    [-118.29, 33.87],
+    [-118.3967, 33.8455]
+   ],
+   "stops": [
+    {
+     "mi": 505,
+     "dwellS": 744,
+     "name": "Driver change + fuel near Wytheville, VA",
+     "lat": 37.04317,
+     "lon": -80.74916
+    },
+    {
+     "mi": 1010,
+     "dwellS": 744,
+     "name": "Driver change + fuel near Jackson, TN",
+     "lat": 35.62165,
+     "lon": -88.78737
+    },
+    {
+     "mi": 1515,
+     "dwellS": 744,
+     "name": "Driver change + fuel near Dallas, TX",
+     "lat": 32.93047,
+     "lon": -96.15905
+    },
+    {
+     "mi": 2020,
+     "dwellS": 744,
+     "name": "Driver change + fuel near Pecos, TX",
+     "lat": 31.29886,
+     "lon": -103.92637
+    },
+    {
+     "mi": 2525,
+     "dwellS": 744,
+     "name": "Driver change + fuel near Tucson, AZ",
+     "lat": 32.38688,
+     "lon": -111.17044
+    }
+   ],
+   "places": [
+    {
+     "name": "Newark, NJ",
+     "mi": 11
+    },
+    {
+     "name": "Allentown, PA",
+     "mi": 89
+    },
+    {
+     "name": "Harrisburg, PA",
+     "mi": 170
+    },
+    {
+     "name": "Hagerstown, MD",
+     "mi": 236
+    },
+    {
+     "name": "Winchester, VA",
+     "mi": 278
+    },
+    {
+     "name": "Staunton, VA",
+     "mi": 372
+    },
+    {
+     "name": "Roanoke, VA",
+     "mi": 454
+    },
+    {
+     "name": "Wytheville, VA",
+     "mi": 526
+    },
+    {
+     "name": "Bristol, TN",
+     "mi": 597
+    },
+    {
+     "name": "Knoxville, TN",
+     "mi": 710
+    },
+    {
+     "name": "Cookeville, TN",
+     "mi": 806
+    },
+    {
+     "name": "Nashville, TN",
+     "mi": 883
+    },
+    {
+     "name": "Jackson, TN",
+     "mi": 1012
+    },
+    {
+     "name": "Memphis, TN",
+     "mi": 1094
+    },
+    {
+     "name": "Little Rock, AR",
+     "mi": 1233
+    },
+    {
+     "name": "Texarkana, TX",
+     "mi": 1378
+    },
+    {
+     "name": "Dallas, TX",
+     "mi": 1556
+    },
+    {
+     "name": "Abilene, TX",
+     "mi": 1741
+    },
+    {
+     "name": "Midland, TX",
+     "mi": 1892
+    },
+    {
+     "name": "Pecos, TX",
+     "mi": 1991
+    },
+    {
+     "name": "Van Horn, TX",
+     "mi": 2080
+    },
+    {
+     "name": "El Paso, TX",
+     "mi": 2198
+    },
+    {
+     "name": "Las Cruces, NM",
+     "mi": 2243
+    },
+    {
+     "name": "Deming, NM",
+     "mi": 2306
+    },
+    {
+     "name": "Lordsburg, NM",
+     "mi": 2365
+    },
+    {
+     "name": "Tucson, AZ",
+     "mi": 2508
+    },
+    {
+     "name": "Casa Grande, AZ",
+     "mi": 2577
+    },
+    {
+     "name": "Phoenix, AZ",
+     "mi": 2623
+    },
+    {
+     "name": "Quartzsite, AZ",
+     "mi": 2758
+    },
+    {
+     "name": "Blythe, CA",
+     "mi": 2780
+    },
+    {
+     "name": "Indio, CA",
+     "mi": 2881
+    },
+    {
+     "name": "Banning, CA",
+     "mi": 2924
+    },
+    {
+     "name": "Ontario, CA",
+     "mi": 2973
+    },
+    {
+     "name": "Los Angeles, CA",
+     "mi": 3009
+    }
+   ]
+  }
+ ]
+}

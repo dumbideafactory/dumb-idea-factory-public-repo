@@ -1,0 +1,42 @@
+{
+  "v": 1,
+  "page": "dev-1",
+  "now": 1795676640000,
+  "pollSec": 10,
+  "state": "overdue",
+  "plan": {
+    "depart": 1795676400000,
+    "totalS": 128081,
+    "route": "central",
+    "rev": "synthetic-fixture"
+  },
+  "start": null,
+  "finish": null,
+  "pos": null,
+  "heard": null,
+  "route": null,
+  "mi": null,
+  "speed": {
+    "avg": null,
+    "now": null,
+    "plan": 79,
+    "show": true
+  },
+  "time": null,
+  "driver": {
+    "name": "Scott",
+    "since": 1795674900000
+  },
+  "next": null,
+  "stopsDone": 0,
+  "near": null,
+  "path": {
+    "epoch": 1,
+    "n": 0,
+    "tail": []
+  },
+  "note": null,
+  "_dev": {
+    "about": "Planned departure passed, car still in the garage. The driver is known but has no stretch yet."
+  }
+}

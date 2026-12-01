@@ -1,0 +1,143 @@
+{
+  "v": 1,
+  "page": "dev-1",
+  "now": 1795804620000,
+  "pollSec": 10,
+  "state": "finished",
+  "plan": {
+    "depart": 1795676400000,
+    "totalS": 128081,
+    "route": "central",
+    "rev": "synthetic-fixture"
+  },
+  "start": 1795676400000,
+  "finish": 1795803120000,
+  "pos": {
+    "lat": 33.8455,
+    "lon": -118.3967,
+    "hdg": null,
+    "t": 1795803120000
+  },
+  "heard": 1795803180000,
+  "route": {
+    "id": "central",
+    "totalMi": 2817,
+    "offRoute": false,
+    "dim": [
+      "northern",
+      "southern"
+    ]
+  },
+  "mi": {
+    "done": 2817,
+    "left": 0
+  },
+  "speed": {
+    "avg": 80,
+    "now": 0,
+    "plan": 79,
+    "show": true
+  },
+  "time": {
+    "elapsedS": 126720,
+    "toGoS": 0,
+    "elapsedPct": 100,
+    "toGoPct": 0,
+    "eta": 1795803120000,
+    "aheadS": 1361,
+    "mode": "paced"
+  },
+  "driver": {
+    "name": "Alex",
+    "since": 1795785600000
+  },
+  "next": null,
+  "stopsDone": 5,
+  "near": "near Portofino Hotel, Redondo Beach",
+  "path": {
+    "epoch": 1,
+    "n": 0,
+    "tail": []
+  },
+  "note": null,
+  "legs": [
+    {
+      "name": "Scott",
+      "fromMi": 0,
+      "toMi": 472,
+      "since": 1795676400000
+    },
+    {
+      "name": "Joe",
+      "fromMi": 472,
+      "toMi": 957,
+      "since": 1795698120000
+    },
+    {
+      "name": "Alex",
+      "fromMi": 957,
+      "toMi": 1441,
+      "since": 1795719870000
+    },
+    {
+      "name": "Scott",
+      "fromMi": 1441,
+      "toMi": 1927,
+      "since": 1795741800000
+    },
+    {
+      "name": "Joe",
+      "fromMi": 1927,
+      "toMi": 2412,
+      "since": 1795763700000
+    },
+    {
+      "name": "Alex",
+      "fromMi": 2412,
+      "toMi": 2817,
+      "since": 1795785600000
+    }
+  ],
+  "local": {
+    "offsetMin": -480,
+    "abbr": "PT",
+    "daylight": true,
+    "nextSun": 1795826700000
+  },
+  "result": {
+    "drivers": [
+      {
+        "name": "Scott",
+        "movingS": 39540,
+        "avgMph": 86.2,
+        "topRank": 2
+      },
+      {
+        "name": "Joe",
+        "movingS": 39180,
+        "avgMph": 89.1,
+        "topRank": 1
+      },
+      {
+        "name": "Alex",
+        "movingS": 37020,
+        "avgMph": 86.4,
+        "topRank": 3
+      }
+    ]
+  },
+  "_dev": {
+    "about": "Finished; the marker is frozen on the hotel.",
+    "atMi": 2817,
+    "inferredMi": [
+      [
+        402,
+        431
+      ],
+      [
+        1980,
+        2040
+      ]
+    ]
+  }
+}

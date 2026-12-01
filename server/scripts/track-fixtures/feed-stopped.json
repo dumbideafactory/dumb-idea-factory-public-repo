@@ -1,0 +1,108 @@
+{
+  "v": 1,
+  "page": "dev-1",
+  "now": 1795720020000,
+  "pollSec": 10,
+  "state": "stopped",
+  "plan": {
+    "depart": 1795676400000,
+    "totalS": 128081,
+    "route": "central",
+    "rev": "synthetic-fixture"
+  },
+  "start": 1795676400000,
+  "finish": null,
+  "pos": {
+    "lat": 38.59571,
+    "lon": -90.32539,
+    "hdg": 243,
+    "t": 1795719770000
+  },
+  "heard": 1795720012000,
+  "route": {
+    "id": "central",
+    "totalMi": 2817,
+    "offRoute": false,
+    "dim": [
+      "northern",
+      "southern"
+    ]
+  },
+  "mi": {
+    "done": 957,
+    "left": 1860
+  },
+  "speed": {
+    "avg": 79,
+    "now": 0,
+    "plan": 79,
+    "show": true
+  },
+  "time": {
+    "elapsedS": 43620,
+    "toGoS": 84180,
+    "elapsedPct": 34,
+    "toGoPct": 66,
+    "eta": 1795804200000,
+    "aheadS": 281,
+    "mode": "paced"
+  },
+  "driver": {
+    "name": "Alex",
+    "since": 1795719870000
+  },
+  "next": {
+    "name": "Driver change + fuel near Oklahoma City",
+    "mi": 1441,
+    "inMi": 484
+  },
+  "stopsDone": 2,
+  "near": "9 mi past St. Louis, MO",
+  "path": {
+    "epoch": 1,
+    "n": 0,
+    "tail": []
+  },
+  "note": null,
+  "legs": [
+    {
+      "name": "Scott",
+      "fromMi": 0,
+      "toMi": 472,
+      "since": 1795676400000
+    },
+    {
+      "name": "Joe",
+      "fromMi": 472,
+      "toMi": 957,
+      "since": 1795698120000
+    },
+    {
+      "name": "Alex",
+      "fromMi": 957,
+      "toMi": 957,
+      "since": 1795719870000
+    }
+  ],
+  "local": {
+    "offsetMin": -360,
+    "abbr": "CT",
+    "daylight": true,
+    "nextSun": 1795732920000
+  },
+  "stateSince": 1795719770000,
+  "_dev": {
+    "about": "Stopped at a planned stop; heartbeats continue (heard follows now) and a parked phone still sends the odd fix (pos.t follows now too), but stateSince stays where the car came to rest. The new driver's stretch is still zero miles long.",
+    "atMi": 956.72,
+    "inferredMi": [
+      [
+        402,
+        431
+      ]
+    ],
+    "follow": {
+      "heard": -8000,
+      "pos.t": -20000
+    }
+  }
+}

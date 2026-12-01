@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "Your App Name",
+    "slug": "your-app",
+    "scheme": "yourapp",
+    "ios": {
+      "bundleIdentifier": "com.yourteam.yourapp"
+    },
+    "android": {
+      "package": "com.yourteam.yourapp"
+    }
+  }
+}

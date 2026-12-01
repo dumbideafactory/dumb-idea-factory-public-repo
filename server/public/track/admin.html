@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tracker operator</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%23F2D5A0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="track.css">
+<style>
+  /* The colours and the body are in track.css as well. Repeated here, because without them (one
+     request lost on a bad connection) Hide would be black on black. */
+  :root { --gold: #F2D5A0; --bg: #000; --fg: #fff; --soft: #d6d6d6; --dim: #a2a2a2; --label: #8a8a8a; --line: #1f1f1f; }
+  body { margin: 0; background: #000; color: #fff; font: 14px/1.3 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+  /* Used one-handed on a phone: every tap target is at least 44 px, and every field has 16 px
+     text, below which iOS zooms the page in when the field is tapped. */
+  html { scroll-padding-top: 220px; } /* a field given the focus is not left under the bar */
+  .adm { max-width: 860px; margin: 0 auto; padding: 0 16px 64px; font-size: 14px; line-height: 1.45; }
+  .bar {
+    position: sticky; top: 0; z-index: 2; margin: 0 -16px 16px; padding: 10px 16px;
+    border-bottom: 1px solid var(--gold); background: #000;
+  }
+  .bar-btns { display: flex; gap: 10px; }
+  .bar-btns button { flex: 1 1 0; min-height: 52px; font-weight: 700; }
+  /* Room for two lines of state and three of message, used or not: were the bar to change its
+     height, the buttons below it would move under the thumb. */
+  .bar-line { margin: 8px 0 0; min-height: 44px; font-size: 13px; line-height: 20px; }
+  .bar-line b { color: #fff; }
+  .age { color: var(--dim); font-size: 13px; }
+  .age.old { color: #fff; font-weight: 700; }
+  .adm p.age { margin: 0 0 10px; min-height: 60px; line-height: 20px; } /* the same, three lines, above the phones' buttons */
+  .bar .msg { margin: 4px 0 0; min-height: 60px; max-height: 100px; overflow: auto; font-size: 13px; line-height: 20px; }
+  .adm h1 { margin: 0 0 4px; font-size: 20px; letter-spacing: 0.04em; color: var(--gold); }
+  .adm .lead { margin: 0 0 16px; color: var(--dim); font-size: 13px; }
+  .adm h2 { margin: 0 0 10px; font-size: 11px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: var(--label); }
+  .adm h3 { margin: 14px 0 6px; font-size: 13px; font-weight: 700; color: var(--fg); }
+  .adm h3:first-of-type { margin-top: 0; }
+  .box { margin: 0 0 14px; padding: 14px; border: 1px solid var(--line); border-radius: 6px; background: #070707; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 0; }
+  .row > label { color: var(--dim); }
+  .grow { flex: 1 1 220px; min-width: 0; }
+  .adm input[type='text'],
+  .adm input[type='password'],
+  .adm input[type='number'],
+  .adm input[type='datetime-local'] {
+    min-width: 0; max-width: 100%; min-height: 44px; padding: 9px 10px; border: 1px solid #3d3d3d; border-radius: 4px;
+    background: #111; color: #fff; font: inherit; font-size: 16px; color-scheme: dark;
+  }
+  /* iOS gives a date field a width of its own, wider than the box, unless it is told not to. */
+  .adm input[type='datetime-local'] { -webkit-appearance: none; appearance: none; width: 270px; }
+  .adm input[type='checkbox'] { width: 22px; height: 22px; margin: 0; }
+  .adm input[type='number'] { width: 110px; }
+  .adm input:focus-visible, .adm button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .adm button {
+    min-height: 44px; padding: 9px 14px; border: 1px solid var(--gold); border-radius: 4px;
+    background: var(--gold); color: #000; font: inherit; font-size: 16px; cursor: pointer;
+    touch-action: manipulation; /* no double-tap zoom on a second press */
+  }
+  .adm button.ghost { background: transparent; color: var(--gold); }
+  .adm button.plain { border-color: #6a6a6a; background: transparent; color: #fff; }
+  .adm button:disabled { opacity: 0.45; cursor: default; }
+  .adm[data-acting] button[data-do]:not([data-always]),
+  .adm[data-acting] button[data-device] { opacity: 0.45; } /* they wait for the change being sent */
+  .chk { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--soft); }
+  .lead a { display: inline-block; padding: 13px 0; margin: -13px 0; color: var(--gold); }
+  .now { margin: 14px 0 0; padding: 12px; border: 1px dashed #6a6a6a; border-radius: 4px; }
+  .now p { margin: 0 0 8px; color: var(--soft); }
+  .now button + p { margin-top: 18px; }
+  .hint { margin: 6px 0 0; font-size: 12px; color: var(--dim); }
+  .echo { margin: 6px 0 0; font-size: 13px; color: var(--gold); min-height: 1.45em; }
+  .msg { margin: 10px 0 0; min-height: 1.45em; color: var(--soft); overflow-wrap: anywhere; }
+  .msg.ok { color: var(--gold); }
+  .msg.err, .msg.warn { color: #fff; font-weight: 700; }
+  .msg.err::before { content: 'Problem: '; }
+  .kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 5px 16px; margin: 0; }
+  .kv dt { color: var(--label); }
+  .kv dd { margin: 0; overflow-wrap: anywhere; }
+  .badge { display: inline-block; margin: 0 6px 2px 0; padding: 0 8px; border: 1px solid #5a5a5a; border-radius: 999px; font-size: 12px; color: var(--soft); white-space: nowrap; }
+  .badge.on { border-color: var(--gold); color: var(--gold); }
+  .badge.alert { border-color: #fff; background: #fff; color: #000; font-weight: 700; }
+  .dev { padding: 12px 0; border-top: 1px solid var(--line); }
+  .dev:first-child { padding-top: 0; border-top: 0; }
+  .dev-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 6px; }
+  .code { font: 700 17px/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.1em; color: #fff; }
+  .dev-id { font: 12px/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--label); overflow-wrap: anywhere; }
+  .dev-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+  .dev p { margin: 2px 0; color: var(--soft); }
+  .dev p b { font-weight: 400; color: var(--label); }
+  .empty { margin: 0; color: var(--dim); }
+  .adm pre {
+    margin: 0; padding: 10px; max-height: 340px; overflow: auto; border: 1px solid var(--line); border-radius: 4px;
+    background: #050505; color: var(--soft); font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    white-space: pre-wrap; overflow-wrap: anywhere;
+  }
+  .link-out { flex: 1 1 320px; min-width: 0; }
+  @media (max-width: 520px) {
+    .row { gap: 10px; }
+    .row > button, .dev-acts > button, .now > button { flex: 1 1 auto; }
+    .row > input[type='datetime-local'], .now > button { width: 100%; }
+    .dev-acts { width: 100%; }
+    .kv { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .kv dd { margin: 0 0 8px; }
+    .dev-acts { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+<main class="adm" id="adm">
+  <div class="bar">
+    <div class="bar-btns">
+      <button type="button" data-do="hide" data-always>Hide</button>
+      <button type="button" class="ghost" data-do="show" data-always>Show</button>
+      <button type="button" class="plain" data-do="refresh" data-always>Refresh</button>
+    </div>
+    <p class="bar-line"><b id="bar-state">No status yet.</b> <span class="age" id="bar-age"></span></p>
+    <p class="msg" id="msg" role="status">The buttons have not loaded yet. If this line stays, reload the page.</p>
+  </div>
+
+  <h1>Tracker operator</h1>
+  <p class="lead">Corrections for the live tracker. Nothing here is public; changes take effect on the <a href="./" target="_blank" rel="noopener">public page</a> within a few seconds.</p>
+
+  <section class="box" aria-labelledby="h-key">
+    <h2 id="h-key">Admin key</h2>
+    <form id="key-form" autocomplete="off">
+      <div class="row">
+        <label for="key" class="sr-only">Admin key</label>
+        <input type="password" id="key" class="grow" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Admin key">
+        <button type="submit">Refresh</button>
+        <button type="button" class="plain" id="btn-forget">Forget key</button>
+      </div>
+      <div class="row">
+        <label class="chk"><input type="checkbox" id="remember"> Remember on this device</label>
+        <label class="chk"><input type="checkbox" id="auto"> Refresh every 10 s</label>
+      </div>
+    </form>
+  </section>
+
+  <section class="box" aria-labelledby="h-status">
+    <h2 id="h-status">Status</h2>
+    <p class="age" id="status-age"></p>
+    <p class="empty" id="status-empty">Enter the key and press Refresh.</p>
+    <dl class="kv" id="summary" hidden></dl>
+  </section>
+
+  <section class="box" aria-labelledby="h-devices">
+    <h2 id="h-devices">Phones</h2>
+    <p class="empty" id="devices-empty">No status yet.</p>
+    <div id="devices"></div>
+  </section>
+
+  <section class="box" aria-labelledby="h-run">
+    <h2 id="h-run">Driver and start</h2>
+
+    <h3>Who is driving</h3>
+    <div class="row">
+      <label for="driver" class="sr-only">Driver's first name</label>
+      <input type="text" id="driver" maxlength="16" list="driver-names" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="First name">
+      <datalist id="driver-names"></datalist>
+      <button type="button" data-do="driver">Set driver</button>
+      <button type="button" class="ghost" data-do="driver-clear">Use the phone's driver</button>
+    </div>
+    <p class="hint">First name only, letters, up to 16. The page shows it at once and it stays until you hand the choice back to the phone. With OwnTracks or Traccar Client as the phone, this is also how a change of driver is recorded: the new driver's stretch begins when you press Set driver.</p>
+
+    <h3>Start time</h3>
+    <p class="echo" id="start-detected"></p>
+    <p class="echo" id="start-plain" hidden></p>
+    <div class="row">
+      <button type="button" data-do="start-confirm" id="btn-start-confirm" disabled>Confirm detected start</button>
+    </div>
+    <div class="row">
+      <label for="start-at" class="sr-only">Start time on this device's clock</label>
+      <input type="datetime-local" id="start-at" step="1">
+      <button type="button" class="ghost" data-do="start">Set start</button>
+      <button type="button" class="plain" data-do="start-clear">Back to automatic</button>
+    </div>
+    <p class="echo" id="start-echo" aria-live="polite"></p>
+    <div class="now">
+      <p>Not the detected start: sets it to this very moment instead.</p>
+      <button type="button" class="plain" data-do="start-now">Start now</button>
+    </div>
+    <p class="hint">The time you enter is read on this device's clock; the Eastern time it means is shown above before anything is sent. "Confirm detected start" locks the start the server has worked out at that moment (not the one on the screen, if that is older), so nothing later can move it. A start set before the public window opens shows when it opens, not sooner; a start time after the window has closed never shows. While a start is set, the server ignores Start presses; "Back to automatic" takes it back.</p>
+
+    <h3>Finish</h3>
+    <div class="row">
+      <button type="button" data-do="finish-now">Finish now</button>
+      <button type="button" class="ghost" data-do="unfinish">Unfinish</button>
+    </div>
+    <div class="row">
+      <label for="finish-at" class="sr-only">Finish time on this device's clock</label>
+      <input type="datetime-local" id="finish-at" step="1">
+      <button type="button" class="ghost" data-do="finish">Set finish</button>
+    </div>
+    <p class="echo" id="finish-echo" aria-live="polite"></p>
+    <p class="hint">Set finish: the minute the car stopped at the hotel, on this device's clock. Everything recorded after it leaves the public map.</p>
+    <div class="now" id="finish-back" hidden></div>
+  </section>
+
+  <section class="box" aria-labelledby="h-page">
+    <h2 id="h-page">Public page</h2>
+
+    <h3>The whole tracker</h3>
+    <div class="row">
+      <button type="button" class="plain" data-do="disable">Disable</button>
+      <button type="button" class="plain" data-do="enable">Enable</button>
+    </div>
+    <p class="hint">Hide (at the top of the screen) pauses the public page: no car, no path and no pins while it is on. Show puts everything back, including the road driven meanwhile. Disable switches the whole tracker off, uploads included.</p>
+
+    <h3>Current speed</h3>
+    <div class="row">
+      <button type="button" data-do="speed-on">Show speed</button>
+      <button type="button" class="ghost" data-do="speed-off">Hide speed</button>
+    </div>
+
+    <h3>Delay</h3>
+    <div class="row">
+      <label for="delay">Seconds behind live</label>
+      <input type="number" id="delay" min="0" max="21600" step="1" inputmode="numeric" value="0">
+      <button type="button" data-do="delay">Set delay</button>
+    </div>
+
+    <h3>Projected finish</h3>
+    <div class="row">
+      <button type="button" data-do="eta-plan">Plan mode</button>
+      <button type="button" class="ghost" data-do="eta-paced">Paced mode</button>
+    </div>
+
+    <h3>Banner</h3>
+    <div class="row">
+      <label for="note" class="sr-only">Banner text</label>
+      <input type="text" id="note" class="grow" maxlength="140" autocomplete="off" placeholder="Banner text, up to 140 characters">
+      <button type="button" data-do="note">Set banner</button>
+      <button type="button" class="ghost" data-do="note-clear">Clear banner</button>
+    </div>
+    <p class="hint num" id="note-count">0 / 140</p>
+  </section>
+
+  <section class="box" aria-labelledby="h-preview">
+    <h2 id="h-preview">Preview link</h2>
+    <div class="row">
+      <label for="pv-hours">Valid for (hours)</label>
+      <input type="number" id="pv-hours" min="1" max="72" step="1" inputmode="numeric" value="12">
+      <label class="chk"><input type="checkbox" id="pv-latest"> Follow the latest data (replays)</label>
+      <button type="button" data-do="preview">Mint preview link</button>
+      <button type="button" class="plain" data-do="preview-revoke">Revoke all preview links</button>
+    </div>
+    <div class="row" id="pv-out" hidden>
+      <label for="pv-url" class="sr-only">Preview link</label>
+      <input type="text" id="pv-url" class="link-out" readonly>
+      <button type="button" class="ghost" id="pv-copy">Copy</button>
+    </div>
+    <p class="hint" id="pv-hint">A preview link shows rehearsal drives that the public page hides. Share it only with the team, and never put it in the website embed.</p>
+  </section>
+
+  <section class="box" aria-labelledby="h-store">
+    <h2 id="h-store">Server and storage</h2>
+    <p class="empty" id="store-empty">No status yet.</p>
+    <dl class="kv" id="store" hidden></dl>
+  </section>
+
+  <section class="box" aria-labelledby="h-reply">
+    <h2 id="h-reply">Last reply</h2>
+    <pre id="reply" tabindex="0">Nothing sent yet.</pre>
+  </section>
+</main>
+<script src="admin.js"></script>
+</body>
+</html>

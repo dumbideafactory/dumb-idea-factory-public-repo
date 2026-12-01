@@ -1,0 +1,193 @@
+{
+  "_dev": {
+    "about": "Mock AdminStatus in the shape the server sends (AdminStatus plus overrides, cfg, health, sinceBoot). The dev server shifts every timestamp so \"now\" is the real clock."
+  },
+  "ok": true,
+  "now": 1795704138000,
+  "enabled": true,
+  "hidden": false,
+  "liveFrom": 1795665600000,
+  "liveUntil": 1795935600000,
+  "start": 1795676400000,
+  "finish": null,
+  "devices": [
+    {
+      "id": "k3Jx0aQ9mT2vLw8ZrB5nYc7d",
+      "code": "6C5AE2",
+      "approved": true,
+      "primary": true,
+      "firstSeen": 1795568400000,
+      "lastSeen": 1795704134000,
+      "share": true,
+      "app": "1.3.4",
+      "run": {
+        "id": 1795676520000,
+        "active": true
+      },
+      "driver": "Joe",
+      "st": {
+        "fg": true,
+        "q": 0,
+        "bg": "always",
+        "awake": true,
+        "lastFixT": 1795704133000
+      },
+      "points": 5521,
+      "lastFixT": 1795704133000,
+      "maxGapS": 41
+    },
+    {
+      "id": "Qp7Rz2Lm9Xc4Vb6Nh1Ty8Wd3",
+      "code": "F5691E",
+      "approved": true,
+      "primary": false,
+      "firstSeen": 1795572000000,
+      "lastSeen": 1795704116000,
+      "share": true,
+      "app": "1.3.4",
+      "run": {
+        "id": 1795676550000,
+        "active": true
+      },
+      "driver": "Joe",
+      "st": {
+        "fg": false,
+        "q": 12,
+        "bg": "always",
+        "awake": false,
+        "lastFixT": 1795704107000
+      },
+      "points": 5310,
+      "lastFixT": 1795704107000,
+      "maxGapS": 188
+    },
+    {
+      "id": "ot-van-rear-phone-34386fc5ed31277ea7cbf00d03b70c01",
+      "code": "7536F0",
+      "approved": true,
+      "primary": false,
+      "firstSeen": 1795575600000,
+      "lastSeen": 1795704131000,
+      "share": true,
+      "app": "owntracks",
+      "run": null,
+      "driver": null,
+      "points": 4870,
+      "lastFixT": 1795704131000,
+      "maxGapS": 63
+    },
+    {
+      "id": "Zt5Hn8Kd2Sg6Vq1Mx9Lb4Rw7",
+      "code": "011702",
+      "approved": false,
+      "primary": false,
+      "firstSeen": 1795700538000,
+      "lastSeen": 1795702338000,
+      "share": true,
+      "app": "1.3.4",
+      "run": null,
+      "driver": null,
+      "st": {
+        "fg": true,
+        "q": 0,
+        "bg": "wheninuse",
+        "awake": false,
+        "lastFixT": null
+      },
+      "points": 0,
+      "lastFixT": null,
+      "maxGapS": 0
+    }
+  ],
+  "store": {
+    "dir": "/var/data/track",
+    "points": 15701,
+    "bytes": 1482211,
+    "lastAppend": 1795704134000,
+    "lastError": null,
+    "replayMs": 212,
+    "foldMs": 38
+  },
+  "plan": {
+    "rev": "synthetic-fixture",
+    "depart": 1795676400000,
+    "route": "central",
+    "totalS": 128081
+  },
+  "overrides": {
+    "hidden": false,
+    "liveFrom": null,
+    "liveUntil": null,
+    "start": null,
+    "finish": null,
+    "driver": null,
+    "showSpeed": true,
+    "delayS": 0,
+    "etaMode": "paced",
+    "note": null
+  },
+  "serverVersion": "1.0.4",
+  "host": "track.example.test",
+  "uploads": {
+    "gate": "key",
+    "appKey": true,
+    "ingestKey": true
+  },
+  "bridge": {
+    "on": true,
+    "urlSafe": true,
+    "owntracks": {
+      "requests": 4911,
+      "positions": 4870,
+      "beats": 41,
+      "ignored": 0,
+      "encrypted": 0,
+      "unapproved": 0,
+      "held": 0,
+      "unauthorized": 0,
+      "lastAt": 1795704131000
+    },
+    "traccar": {
+      "requests": 0,
+      "positions": 0,
+      "beats": 0,
+      "ignored": 0,
+      "encrypted": 0,
+      "unapproved": 0,
+      "held": 0,
+      "unauthorized": 0,
+      "lastAt": null
+    }
+  },
+  "planLoaded": true,
+  "cfg": {
+    "sampleS": 5,
+    "flushS": 10,
+    "hbS": 30
+  },
+  "previewEpoch": 1,
+  "health": {
+    "ok": true,
+    "bootFailed": false,
+    "badLines": 0,
+    "lastErrorAt": null,
+    "engineError": null,
+    "liveSilentS": 4
+  },
+  "sinceBoot": {
+    "ingest": 10523,
+    "points": 15701,
+    "duplicates": 14,
+    "droppedPoints": 3,
+    "futurePoints": 0,
+    "overCap": 0,
+    "events": 9,
+    "droppedEvents": 0,
+    "badFields": 0,
+    "rejected": 0,
+    "unauthorized": 2,
+    "ingestBusy": 0,
+    "storeFailed": 0,
+    "publicShed": 0
+  }
+}

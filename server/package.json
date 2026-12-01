@@ -1,0 +1,31 @@
+{
+  "name": "cannonballtracker-server",
+  "version": "1.0.18",
+  "private": true,
+  "type": "module",
+  "description": "Local proxy that holds flight-API keys and serves normalized aircraft data to the CannonballTracker app.",
+  "scripts": {
+    "dev": "NODE_ENV=development tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "test": "tsx --test src/*.test.ts",
+    "demo": "tsx scripts/demo.mjs",
+    "demo:page": "node scripts/track-page-dev.mjs"
+  },
+  "engines": {
+    "node": "26.13.1"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.4.1",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "tsx": "^4.19.2"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/jsonwebtoken": "^9.0.7",
+    "@types/node": "^22.10.5",
+    "typescript": "^5.7.3"
+  }
+}

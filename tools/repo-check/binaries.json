@@ -1,0 +1,20 @@
+{
+  "about": "Every binary file the repository may hold, with its SHA-256. A binary file that is not listed here, or that differs from its hash, fails the tree check, and so does every version of it that the commits of a pull request add. Add or update an entry only after looking at the file, and after checking that it holds no metadata (the check reads PNG, JPEG, GIF and WebP; a PNG may hold only the chunks of the picture). Say what the file is and where it comes from.",
+  "files": [
+    {
+      "path": "app/assets/icon.png",
+      "sha256": "ef00401f39604eeb0a3dee93224b9a837cff90b85ffba85ecaedff677fe4081e",
+      "what": "The app icon (iOS, and the fallback everywhere), 1024 x 1024. Drawn from tools/app-icons/mark.svg by tools/app-icons/make-app-icons.mjs, which keeps only the picture's own PNG chunks."
+    },
+    {
+      "path": "app/assets/android-icon-foreground.png",
+      "sha256": "75bf80cf55b31179c7fe6ed2d6f28e6d23a1ab57826b86935ddd21ef022eacf5",
+      "what": "The Android adaptive icon's foreground, 1024 x 1024. Drawn from tools/app-icons/mark.svg by tools/app-icons/make-app-icons.mjs."
+    },
+    {
+      "path": "app/assets/android-icon-monochrome.png",
+      "sha256": "67dda3c73df80e9b741ac87c87394a125e662790c623891b775099b4bfca74ea",
+      "what": "The Android themed (monochrome) icon, 432 x 432. Drawn from tools/app-icons/mark.svg by tools/app-icons/make-app-icons.mjs."
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- The tracker page's tab icon, 64 times larger: a dark rounded square with a pale dot. -->
+  <rect id="ground" width="1024" height="1024" rx="192" fill="#000000"/>
+  <circle id="dot" cx="512" cy="512" r="256" fill="#F2D5A0"/>
+</svg>

@@ -1,0 +1,39 @@
+{
+  "v": 1,
+  "page": "dev-1",
+  "now": 1795475928000,
+  "pollSec": 10,
+  "state": "pre",
+  "plan": {
+    "depart": 1795676400000,
+    "totalS": 128081,
+    "route": "central",
+    "rev": "synthetic-fixture"
+  },
+  "start": null,
+  "finish": null,
+  "pos": null,
+  "heard": null,
+  "route": null,
+  "mi": null,
+  "speed": {
+    "avg": null,
+    "now": null,
+    "plan": 79,
+    "show": true
+  },
+  "time": null,
+  "driver": null,
+  "next": null,
+  "stopsDone": 0,
+  "near": null,
+  "path": {
+    "epoch": 1,
+    "n": 0,
+    "tail": []
+  },
+  "note": null,
+  "_dev": {
+    "about": "Before the planned departure. The dev server only advances \"now\". No legs and no local: both exist only once there is a position."
+  }
+}

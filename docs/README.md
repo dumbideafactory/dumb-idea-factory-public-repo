@@ -1,0 +1,60 @@
+# Documentation
+
+These pages explain how to run a tracker of your own, and how it works. Start with the
+[quick start](quick-start.md): it runs a demo on your own computer in about ten minutes. The demo
+needs no keys of yours: it makes its own for the session.
+
+## Setting up a tracker
+
+Read them in this order.
+
+| Page | What it covers |
+| --- | --- |
+| [quick-start.md](quick-start.md) | From a fresh copy of the code to the demo on your own computer. What to look at. Running the server and the app while you work on them. |
+| [hosting.md](hosting.md) | Your own server on Render, with a persistent disk: the keys, the health check, an address of the page's own, deploys, and what it costs. What any other host must give. |
+| [settings.md](settings.md) | Every setting of your run: the keys, the departure, route, plan time and stops, what the page shows, hosts and proxies. What happens when one is wrong. |
+| [phones.md](phones.md) | The three ways to put a phone on the map: OwnTracks, Traccar Client and the project's own app. Building the app. Approving a phone. What a phone keeps when it cannot reach the server. |
+| [embedding.md](embedding.md) | Putting the page on your website in a frame: the addresses, the sizes that work, the "Full screen" link, the CORS header, and what a host page must not do. |
+| [runbook.md](runbook.md) | Run day: the weeks and days before, the day itself, and after. What can go wrong, each as symptom, cause and fix. |
+
+## Reference
+
+| Page | What it covers |
+| --- | --- |
+| [providers.md](providers.md) | The data services the server can use: their accounts, keys and terms, and how to delete what they left. |
+| [published.md](published.md) | What the tracker publishes: every field of `feed.json`, `plan.json`, `path.json` and `/track/health`, and what keeps each one back. |
+| [privacy.md](privacy.md) | What the code collects, where it goes and how long it stays. A privacy notice to adapt, how to delete the data, and answers for Apple's App Store privacy questions. A template, not legal advice. |
+| [protocol.md](protocol.md) | How a phone reports: the frozen upload format, the server's answers, and the doors for OwnTracks and Traccar Client. |
+| [ARCHITECTURE.md](../ARCHITECTURE.md) | How the app, the proxy and the tracker are built, and why. |
+
+## Elsewhere in the repository
+
+| File | What it covers |
+| --- | --- |
+| [README.md](../README.md) | What the project is, and what it is not. |
+| [CONTRIBUTING.md](../CONTRIBUTING.md) | How to set up, test and send a change, and the rules every change keeps. |
+| [AGENTS.md](../AGENTS.md) | The same rules, with a map of the code, for people and coding agents alike. |
+| [SECURITY.md](../SECURITY.md) | How to report a security problem privately. |
+| [DISCLAIMER.md](../DISCLAIMER.md) | Obey the law. Whoever runs a server is responsible for what its page shows. |
+| [NOTICE.md](../NOTICE.md) | The data and third-party files that keep licences of their own, and the credit each needs. |
+| [`server/.env.example`](../server/.env.example) | The server's main settings, each with a note on what it does. |
+| [`deploy/render.example.yaml`](../deploy/render.example.yaml) | The example host setup that [hosting.md](hosting.md) uses. |
+| [`app/.env.example`](../app/.env.example) | The app's settings while you develop it. |
+| [`app/credentials/README.md`](../app/credentials/README.md) | The key files that send builds to the App Store and Google Play. |
+
+## The tools explain themselves
+
+Every Node tool in `server/scripts/`, the files that end in `.mjs`, prints its own help. From the
+repository's root folder:
+
+```
+node server/scripts/track-admin.mjs --help
+```
+
+The same works for `track-plan.mjs`, `track-preflight.mjs`, `track-watch.mjs`,
+`replay-track.mjs`, `track-log.mjs`, `track-page-dev.mjs` and `route-geometry.mjs`.
+[quick-start.md](quick-start.md) says what each one is for.
+
+The one shell script there, `update-plane-alert.sh`, has no help and takes no options. As soon as
+it runs, it downloads new aircraft lists over the ones in `server/data/`
+([providers.md](providers.md#the-aircraft-lists-plane-alert-db)).

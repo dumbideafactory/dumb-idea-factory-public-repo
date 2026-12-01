@@ -1,0 +1,98 @@
+{
+  "v": 1,
+  "page": "dev-1",
+  "now": 1795704555000,
+  "pollSec": 10,
+  "state": "lost",
+  "plan": {
+    "depart": 1795676400000,
+    "totalS": 128081,
+    "route": "central",
+    "rev": "synthetic-fixture"
+  },
+  "start": 1795676400000,
+  "finish": null,
+  "pos": {
+    "lat": 39.9516,
+    "lon": -83.21,
+    "hdg": 267,
+    "t": 1795704130000
+  },
+  "heard": 1795704132000,
+  "route": {
+    "id": "central",
+    "totalMi": 2817,
+    "offRoute": false,
+    "dim": [
+      "northern",
+      "southern"
+    ]
+  },
+  "mi": {
+    "done": 530,
+    "left": 2287
+  },
+  "speed": {
+    "avg": 68.8,
+    "now": null,
+    "plan": 79,
+    "show": true
+  },
+  "time": {
+    "elapsedS": 28155,
+    "toGoS": 103845,
+    "elapsedPct": 21,
+    "toGoPct": 79,
+    "eta": 1795808400000,
+    "aheadS": -3919,
+    "mode": "paced"
+  },
+  "driver": {
+    "name": "Joe",
+    "since": 1795698120000
+  },
+  "next": {
+    "name": "Driver change + fuel near St. Louis",
+    "mi": 957,
+    "inMi": 427
+  },
+  "stopsDone": 1,
+  "near": "near Columbus, OH",
+  "path": {
+    "epoch": 1,
+    "n": 0,
+    "tail": []
+  },
+  "note": null,
+  "legs": [
+    {
+      "name": "Scott",
+      "fromMi": 0,
+      "toMi": 472,
+      "since": 1795676400000
+    },
+    {
+      "name": "Joe",
+      "fromMi": 472,
+      "toMi": 530,
+      "since": 1795698120000
+    }
+  ],
+  "local": {
+    "offsetMin": -300,
+    "abbr": "ET",
+    "daylight": true,
+    "nextSun": 1795730880000
+  },
+  "stateSince": 1795704132000,
+  "_dev": {
+    "about": "Signal lost: heard, pos.t and stateSince stay put, so the silence grows as the dev clock runs.",
+    "atMi": 530,
+    "inferredMi": [
+      [
+        402,
+        431
+      ]
+    ]
+  }
+}

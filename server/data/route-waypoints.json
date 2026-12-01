@@ -1,0 +1,90 @@
+{
+ "about": "Via points of the three planned routes, read by server/scripts/route-geometry.mjs (its header says how the lines are drawn and how to redraw a variant). A route line is drawn by asking an OSRM server (OpenStreetMap data, Open Database License) for the road from each point to the next and joining the answers. start and finish belong to every route and are not repeated in the lists. A via with shape: true only holds the line to a road; the others are the city centres of app/src/routePresets.ts. A via with mi is a pin: its place on the road keeps that plan mile, and between two pins the road distance is scaled evenly. Where the router reaches a city by a road and leaves it by the same road, the line turns where the two meet, and the pin stands there. detail names the two vias between which the line is thinned; before untilVia and after fromVia the streets are kept. Every shape point, and start and finish, is an answer of the router's nearest service, so it lies on an OpenStreetMap road.",
+ "start": {"name":"East 31st Street, New York, NY","lat":40.744127,"lon":-73.980208},
+ "finish": {"name":"Portofino Way, Redondo Beach, CA","lat":33.844882,"lon":-118.395369},
+ "routes": [
+  {
+   "id": "central",
+   "miles": 2817,
+   "detail": {"untilVia":"I-78 at Clinton, NJ","fromVia":"I-15 at Main Street, Hesperia, CA"},
+   "vias": [
+    {"name":"Lexington Avenue at East 26th Street, New York, NY","lat":40.741393,"lon":-73.983384,"shape":true},
+    {"name":"Holland Tunnel (westbound tube)","lat":40.72758,"lon":-74.020976,"shape":true},
+    {"name":"I-78 at Clinton, NJ","lat":40.633752,"lon":-74.908267,"mi":53.12,"shape":true},
+    {"name":"Harrisburg, PA","lat":40.2732,"lon":-76.8867,"mi":168.41},
+    {"name":"Columbus, OH","lat":39.9612,"lon":-82.9988,"mi":528.09},
+    {"name":"Indianapolis, IN","lat":39.7684,"lon":-86.1581,"mi":705.27},
+    {"name":"St. Louis, MO","lat":38.627,"lon":-90.1994,"mi":948.58},
+    {"name":"US 65 at Division Street, Springfield, MO","lat":37.225478,"lon":-93.225356,"shape":true},
+    {"name":"Springfield, MO","lat":37.209,"lon":-93.2923,"mi":1163.13},
+    {"name":"Tulsa, OK","lat":36.154,"lon":-95.9928,"mi":1345.75},
+    {"name":"Oklahoma City, OK","lat":35.4676,"lon":-97.5164,"mi":1452.54},
+    {"name":"I-40 at Grand Street, Amarillo, TX","lat":35.193228,"lon":-101.795865,"shape":true},
+    {"name":"Amarillo, TX","lat":35.222,"lon":-101.8313,"mi":1712.44},
+    {"name":"Albuquerque, NM","lat":35.0844,"lon":-106.6504,"mi":2002.92},
+    {"name":"Flagstaff, AZ","lat":35.1983,"lon":-111.6513,"mi":2329.18},
+    {"name":"Barstow, CA","lat":34.8958,"lon":-117.0173,"mi":2683.81},
+    {"name":"I-15 at Main Street, Hesperia, CA","lat":34.423708,"lon":-117.382916,"mi":2724.46,"shape":true},
+    {"name":"I-210 at Azusa Avenue, Azusa, CA","lat":34.120692,"lon":-117.906995,"shape":true},
+    {"name":"I-105 at Lakewood Boulevard, Downey, CA","lat":33.913247,"lon":-118.142002,"shape":true},
+    {"name":"SR 91 at Wilmington Avenue, Compton, CA","lat":33.873546,"lon":-118.244985,"mi":2806.21,"shape":true},
+    {"name":"I-405 at Western Avenue, Torrance, CA","lat":33.859911,"lon":-118.305,"shape":true}
+   ]
+  },
+  {
+   "id": "northern",
+   "miles": 2857,
+   "detail": {"untilVia":"I-80 at Hope, NJ","fromVia":"I-15 at Main Street, Hesperia, CA"},
+   "vias": [
+    {"name":"I-80 at Montville, NJ","lat":40.886025,"lon":-74.321299,"shape":true},
+    {"name":"I-80 at Hope, NJ","lat":40.925978,"lon":-74.962802,"mi":61.83,"shape":true},
+    {"name":"Foxtown Hill Road (PA 611), north of Stroudsburg, PA","lat":40.976199,"lon":-75.171701,"shape":true},
+    {"name":"Stroudsburg, PA","lat":40.9868,"lon":-75.1949},
+    {"name":"Warren Outer Belt (OH 82), Warren, OH","lat":41.276455,"lon":-80.849984,"shape":true},
+    {"name":"Jennings Freeway (OH 176), Cleveland, OH","lat":41.445108,"lon":-81.687476,"shape":true},
+    {"name":"Cleveland, OH","lat":41.4993,"lon":-81.6944,"mi":456.9},
+    {"name":"I-480 by Cleveland Hopkins Airport, OH","lat":41.424686,"lon":-81.86794,"shape":true},
+    {"name":"Ohio Turnpike exit 64 link road, towards I-75 (Perrysburg, OH)","lat":41.569592,"lon":-83.577804,"shape":true},
+    {"name":"Toledo, OH","lat":41.6528,"lon":-83.5379},
+    {"name":"Ohio Turnpike exit 64 link road, towards the Turnpike (Perrysburg, OH)","lat":41.569321,"lon":-83.57749,"shape":true},
+    {"name":"Joliet, IL","lat":41.525,"lon":-88.0817,"mi":823.12},
+    {"name":"I-80 at Bettendorf, IA","lat":41.597587,"lon":-90.4421,"shape":true},
+    {"name":"Des Moines, IA","lat":41.5868,"lon":-93.625,"mi":1136.16},
+    {"name":"Omaha, NE","lat":41.2565,"lon":-95.9345,"mi":1271.54},
+    {"name":"North Platte, NE","lat":41.1239,"lon":-100.7654,"mi":1556.2},
+    {"name":"Denver, CO","lat":39.7392,"lon":-104.9903,"mi":1823.22},
+    {"name":"Grand Junction, CO","lat":39.0639,"lon":-108.5506},
+    {"name":"Las Vegas, NV","lat":36.1699,"lon":-115.1398,"mi":2564.79},
+    {"name":"I-15 at Main Street, Hesperia, CA","lat":34.423708,"lon":-117.382916,"mi":2764.45,"shape":true},
+    {"name":"I-210 at Azusa Avenue, Azusa, CA","lat":34.120692,"lon":-117.906995,"shape":true},
+    {"name":"I-105 at Lakewood Boulevard, Downey, CA","lat":33.913247,"lon":-118.142002,"shape":true},
+    {"name":"SR 91 at Wilmington Avenue, Compton, CA","lat":33.873546,"lon":-118.244985,"mi":2846.21,"shape":true},
+    {"name":"I-405 at Western Avenue, Torrance, CA","lat":33.859911,"lon":-118.305,"shape":true}
+   ]
+  },
+  {
+   "id": "southern",
+   "miles": 3030,
+   "detail": {"untilVia":"I-78 at Clinton, NJ","fromVia":"I-10 at Calimesa, CA"},
+   "vias": [
+    {"name":"Lexington Avenue at East 26th Street, New York, NY","lat":40.741393,"lon":-73.983384,"shape":true},
+    {"name":"Holland Tunnel (westbound tube)","lat":40.72758,"lon":-74.020976,"shape":true},
+    {"name":"I-78 at Clinton, NJ","lat":40.633752,"lon":-74.908267,"mi":53.12,"shape":true},
+    {"name":"Harrisburg, PA","lat":40.2732,"lon":-76.8867,"mi":167.77},
+    {"name":"Roanoke, VA","lat":37.271,"lon":-79.9414,"mi":461.14},
+    {"name":"Knoxville, TN","lat":35.9606,"lon":-83.9207,"mi":719.6},
+    {"name":"Nashville, TN","lat":36.1627,"lon":-86.7816,"mi":895.6},
+    {"name":"Memphis, TN","lat":35.1495,"lon":-90.049,"mi":1106.47},
+    {"name":"Little Rock, AR","lat":34.7465,"lon":-92.2896,"mi":1241.96},
+    {"name":"Dallas, TX","lat":32.7767,"lon":-96.797,"mi":1562.7},
+    {"name":"El Paso, TX","lat":31.7619,"lon":-106.485,"mi":2203.33},
+    {"name":"Tucson, AZ","lat":32.2226,"lon":-110.9747,"mi":2523.62},
+    {"name":"Phoenix, AZ","lat":33.4484,"lon":-112.074,"mi":2637.01},
+    {"name":"I-10 at Calimesa, CA","lat":33.989934,"lon":-117.05614,"mi":2940.79,"shape":true},
+    {"name":"SR 91 in Riverside, CA","lat":33.978411,"lon":-117.371355,"shape":true},
+    {"name":"SR 91 at Wilmington Avenue, Compton, CA","lat":33.873546,"lon":-118.244985,"mi":3019.21,"shape":true},
+    {"name":"I-405 at Western Avenue, Torrance, CA","lat":33.859911,"lon":-118.305,"shape":true}
+   ]
+  }
+ ]
+}

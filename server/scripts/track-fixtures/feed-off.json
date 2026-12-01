@@ -1,0 +1,38 @@
+{
+  "v": 1,
+  "page": "dev-1",
+  "now": 1795590000000,
+  "pollSec": 60,
+  "state": "off",
+  "plan": {
+    "depart": 1795676400000,
+    "totalS": 128081,
+    "route": "central",
+    "rev": "synthetic-fixture"
+  },
+  "start": null,
+  "finish": null,
+  "pos": null,
+  "heard": null,
+  "route": null,
+  "mi": null,
+  "speed": {
+    "avg": null,
+    "now": null,
+    "plan": 79,
+    "show": true
+  },
+  "time": null,
+  "driver": null,
+  "next": null,
+  "near": null,
+  "path": {
+    "epoch": 0,
+    "n": 0,
+    "tail": []
+  },
+  "note": null,
+  "_dev": {
+    "about": "Tracker module disabled on the server: a blank feed, and plan.json without routes, pins or places, as when hidden."
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "v": 1,
+  "page": "dev-1",
+  "now": 1795704138000,
+  "pollSec": 10,
+  "state": "live",
+  "plan": {
+    "depart": 1795676400000,
+    "totalS": 128081,
+    "route": "central",
+    "rev": "synthetic-fixture"
+  },
+  "start": 1795676400000,
+  "finish": null,
+  "pos": {
+    "lat": 39.851,
+    "lon": -84.466,
+    "hdg": 266,
+    "t": 1795704131000
+  },
+  "heard": 1795704132000,
+  "route": {
+    "id": "central",
+    "totalMi": 2817,
+    "offRoute": false,
+    "dim": [
+      "northern",
+      "southern"
+    ]
+  },
+  "mi": {
+    "done": 624,
+    "left": 2193
+  },
+  "speed": {
+    "avg": 81,
+    "now": 84,
+    "plan": 79,
+    "show": true
+  },
+  "time": {
+    "elapsedS": 27738,
+    "toGoS": 99762,
+    "elapsedPct": 22,
+    "toGoPct": 78,
+    "eta": 1795803900000,
+    "aheadS": 581,
+    "mode": "paced"
+  },
+  "driver": {
+    "name": "Joe",
+    "since": 1795698120000
+  },
+  "next": {
+    "name": "Driver change + fuel near St. Louis",
+    "mi": 957,
+    "inMi": 333
+  },
+  "near": "96 mi past Columbus, OH",
+  "path": {
+    "epoch": 1,
+    "n": 0,
+    "tail": []
+  },
+  "note": null,
+  "_dev": {
+    "about": "As live, from an older server: no legs, no local, no stopsDone.",
+    "atMi": 624,
+    "inferredMi": [
+      [
+        402,
+        431
+      ]
+    ],
+    "follow": {
+      "heard": -6000,
+      "pos.t": -7000
+    }
+  }
+}

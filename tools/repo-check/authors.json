@@ -1,0 +1,13 @@
+{
+  "about": "E-mail addresses that may appear in the commits of a pull request besides GitHub no-reply addresses (12345+name@users.noreply.github.com). The commit check reads the author, the committer, and every address in a commit message or a pull request's text. Add an address only when its owner wants it public, in a pull request of their own. Never add someone else's address.",
+  "addresses": [
+    {
+      "email": "noreply@anthropic.com",
+      "reason": "The no-reply address that commits made with Claude Code carry. It is no one's mailbox and says nothing about a person."
+    },
+    {
+      "email": "conduct@dumbideafactory.com",
+      "reason": "The project's own address (Dumb Idea Factory), also the code of conduct's contact. The first public commit carries it as its author, so that no person's address is on it."
+    }
+  ]
+}

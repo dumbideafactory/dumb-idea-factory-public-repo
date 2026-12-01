@@ -1,0 +1,7 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security problem privately
+    url: https://github.com/dumbideafactory/dumb-idea-factory-public-repo/security/advisories/new
+    about: >-
+      Open this repository's Security tab and choose "Report a vulnerability".
+      Never post keys, logs, status output or preview links in a public issue.

@@ -1,0 +1,142 @@
+# AN EXAMPLE TO COPY, NOT A BLUEPRINT THIS REPOSITORY APPLIES.
+#
+# Render reads a file called render.yaml at the root of a repository. This file is neither,
+# so nothing in it takes effect here. To use it, copy it to the root of your own copy of the
+# code as render.yaml, read every line, and change what you need.
+#
+# What it sets up: one web service that runs the server from the server/ folder, and a
+# persistent disk for the server's files (the tracker's log and settings, the heat map, the
+# saved routes). Without the disk, every deploy and every restart loses them.
+#
+# A disk needs a paid instance type. A service with a disk runs as one instance, so a deploy
+# stops the old server before the new one starts: the phones keep their queue meanwhile and
+# send it afterwards. Turn off auto-deploy in the dashboard before a run if you do not want a
+# push to restart the server on the day.
+#
+# Render takes the Node version from "engines" in server/package.json.
+#
+# Keys and anything else of yours go in Render's dashboard, never in this file. An entry with
+# "sync: false" holds no value: Render asks for it when the Blueprint is first created. Leave
+# one empty if you do not use that service: the server reads an empty key as no key.
+# server/.env.example explains the main settings, every entry below with "sync: false" among
+# them.
+
+services:
+  - type: web
+    name: cannonballtracker-server
+    runtime: node
+    plan: starter
+    rootDir: server
+    buildCommand: npm ci
+    startCommand: npm start
+    # The plain health route: it answers 200 while the server runs. Never point this at a
+    # tracker path. The tracker's own health route answers 503 when a run goes quiet, and
+    # Render would then restart the only server in the middle of the run.
+    healthCheckPath: /api/health
+    disk:
+      name: data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      # A hosted server: with no key set, the API and the uploads stay shut (503).
+      - key: NODE_ENV
+        value: production
+      # Where the server keeps its files: the disk above. The two paths must be the same.
+      - key: DATA_DIR
+        value: /var/data
+
+      # --- Keys for the app, the phones and the operator ---
+      - key: API_ACCESS_KEY
+        sync: false
+      - key: TRACK_ADMIN_KEY
+        sync: false
+      - key: TRACK_INGEST_KEY
+        sync: false
+
+      # --- Keys for the data services you use ---
+      - key: RAPIDAPI_KEY
+        sync: false
+      - key: AEROAPI_KEY
+        sync: false
+      - key: APPLE_MAPS_KEY_ID
+        sync: false
+      - key: APPLE_MAPS_TEAM_ID
+        sync: false
+      - key: APPLE_MAPS_PRIVATE_KEY
+        sync: false
+      - key: TOMTOM_KEY
+        sync: false
+      - key: TOMTOM_TRAFFIC_KEY
+        sync: false
+      - key: TOMTOM_SEARCH_KEY
+        sync: false
+      - key: HERE_API_KEY
+        sync: false
+      - key: VISUAL_CROSSING_KEY
+        sync: false
+      - key: GOOGLE_ROUTES_KEY
+        sync: false
+      - key: WAZE_API_KEY
+        sync: false
+      - key: PROVIDER_CONTACT
+        sync: false
+
+      # --- The tracker and your run ---
+      - key: TRACK_HOST
+        sync: false
+      - key: TRACK_DEPART
+        sync: false
+      - key: TRACK_PLAN_ROUTE
+        sync: false
+      - key: TRACK_PLAN_HOURS
+        sync: false
+      - key: TRACK_STOPS
+        sync: false
+
+      # Every other setting the server reads has a default in the code. Add one here (or in
+      # the dashboard) only to change it, and always with a value: never add one empty, as
+      # some of them read an empty value as 0. They are listed by name only.
+      #
+      # Server: PORT (Render sets it itself), TRUST_PROXY.
+      # Tracker: TRACK_ENABLED, TRACK_PLAN_FILE, TRACK_SHOW_DEPARTURE, TRACK_SHOW_STOPS,
+      #   TRACK_STOP_DETAIL, TRACK_SHOW_SPEED.
+      # Data services: RAPIDAPI_HOST, WAZE_ENABLED, WAZE_WRAPPER_URL, WEATHER_ENABLED.
+      # Hourly and monthly caps: ADSBX_HOURLY_CAP, AEROAPI_HOURLY_CAP, APPLE_HOURLY_CAP,
+      #   TOMTOM_HOURLY_CAP, TOMTOM_FLOW_CAP, TOMTOM_FUEL_CAP, HERE_HOURLY_CAP,
+      #   WAZE_HOURLY_CAP, WAZE_MONTHLY_CAP, WAZE_MONTHLY_RESERVE_FRACTION, WEATHER_HOURLY_CAP,
+      #   WEATHER_FORECAST_HOURLY_CAP, GOOGLE_ROUTES_HOURLY_CAP, PLANESPOTTERS_HOURLY_CAP,
+      #   DIAG_CHECKS_PER_HOUR.
+      # Caches: ADSBX_TTL_MS, ADSBX_STALE_GRACE_MS, APPLE_ETA_TTL_MS.
+      # Fuel stations: TOMTOM_FUEL_LIMIT, TOMTOM_FUEL_MAX_DETOUR_S, TOMTOM_FUEL_ROUTE_POINTS.
+      # Weather: WEATHER_CLIMO_YEARS, WEATHER_BUILD_PER_CALL, WEATHER_BACKFILL_PER_CALL,
+      #   WEATHER_FORECAST_HORIZON_DAYS, WEATHER_FORECAST_PER_CALL,
+      #   WEATHER_FORECAST_CONCURRENCY, WEATHER_FORECAST_REFRESH_HOURS,
+      #   WEATHER_FORECAST_MAX_AGE_HOURS, WEATHER_FORECAST_CACHE_CELLS.
+      # Heat map: HEAT_RATE_RED_PER_DAY, HEAT_RATE_YELLOW_PER_DAY, HEAT_VIEWPORT_MAX_SPAN_DEG,
+      #   HEAT_VIEWPORT_WAZE, HEAT_VIEWPORT_WAZE_COOLDOWN_MS, HEAT_VIEWPORT_WAZE_MIN_GAP_MS,
+      #   HEAT_WAZE_DEDUP_MIN, HEAT_WAZE_HALFLIFE_DAYS.
+      # Route monitor: ROUTE_MONITOR_ENABLED, ROUTE_MONITOR_TICK_MS,
+      #   ROUTE_MONITOR_RESERVE_FRACTION, ROUTE_SAMPLE_CELL_DEG, ROUTE_WAZE_SAMPLE_EVERY,
+      #   ROUTE_GROUND_SAMPLE_EVERY, ROUTE_TRAFFIC_SAMPLE_EVERY,
+      #   ROUTE_EXTERNAL_ETA_SAMPLE_EVERY, ROUTE_EXTERNAL_WARM_TTL_MS,
+      #   ROUTE_EXTERNAL_WARM_TTL_FWD_MS, ROUTE_CORRIDOR_NM, ROUTE_PATROL_WEIGHT,
+      #   ROUTE_PATROL_CORRIDOR_NM, ROUTE_PATROL_MIN_SECONDS.
+      # Route scores: ROUTE_RISK_PRIOR_MEAN, ROUTE_RISK_PRIOR_STRENGTH,
+      #   ROUTE_RISK_TARGET_SAMPLES, ROUTE_TRAFFIC_PRIOR_MEAN, ROUTE_WEATHER_PRIOR,
+      #   ROUTE_TRAFFIC_JAM_RATIO, ROUTE_WEIGHT_PROFILE, ROUTE_W_POLICE, ROUTE_W_ACCIDENT,
+      #   ROUTE_W_CONSTRUCTION, ROUTE_W_TRAFFIC, ROUTE_W_WEATHER,
+      #   ROUTE_TRAFFIC_MEDIATION_LAMBDA, ROUTE_FUSION_POWER, ROUTE_DECAY_HALFLIFE_DAYS,
+      #   ROUTE_BUCKET_MIN_SAMPLES, ROUTE_AVG_SPEED_MPS, ROUTE_TRIP_PROXY_MAX,
+      #   ROUTE_TRIP_JAM_INFLATION.
+      # Arrival times: ROUTE_ETA_CAL_MIN_SAMPLES, ROUTE_ETA_CAL_RIDGE, ROUTE_ETA_CONF_FULL,
+      #   ROUTE_ETA_DEV_ALERT, ROUTE_ETA_DEV_WARN, ROUTE_ETA_HORIZON_DAYS,
+      #   ROUTE_ETA_WEATHER_INFLATION, GOOGLE_FORWARD_HORIZON_DAYS.
+      # Traffic jams: ROUTE_FLOW_TTI_CEILING, ROUTE_OBS_TTI_MAX, ROUTE_OBS_TTI_MIN,
+      #   ROUTE_INCIDENT_DELAY_CAP_S, ROUTE_JAM_CRITICAL_DELAY_S, ROUTE_JAM_MAJOR_DELAY_S,
+      #   ROUTE_JAM_MINOR_DELAY_S, ROUTE_JAM_MIN_DELAY_S, ROUTE_JAM_DEBUG.
+      # The trip planner's reference figures: CB_ROUTE_MILES, CB_DRIVING_MPH, CB_OVERALL_MPH,
+      #   CB_OVERALL_MPH_MIN, CB_OVERALL_MPH_MAX, CB_ELAPSED_H, CB_ELAPSED_H_MIN,
+      #   CB_ELAPSED_H_MAX, CB_RECORD_H, CB_FUEL_STOPS, CB_FUEL_STOPS_MIN, CB_FUEL_STOPS_MAX.
+      #
+      # No longer used: REQUIRE_API_KEY. The server only warns when it is set.
+      # Not for the server: TRACK_BASE, which the operator's tools read on your own computer.

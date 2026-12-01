@@ -1,0 +1,11 @@
+{
+  "about": "Made-up values that have the shape of a real key, and that a test needs as they are. The tree and commit checks skip a key-shaped string only when its file, its kind and the SHA-256 of the value all match an entry here. The value itself is never written here. Prefer a fake that does not look like a real key at all; list one only when the test is about that shape.",
+  "fakes": [
+    {
+      "path": "server/src/apiHardening.test.ts",
+      "kind": "JSON Web Token",
+      "sha256": "21c2766e8c7bc9aa390b7fb0fe4d4130ca5b1cdd33f7f4358e84b7dccab47a69",
+      "reason": "The test of redactSecrets needs a token of this shape. It is made up: its header is {\"alg\":\"HS256\"}, its payload {\"sub\":\"1234567890\"}, and its signature is random letters that sign nothing."
+    }
+  ]
+}

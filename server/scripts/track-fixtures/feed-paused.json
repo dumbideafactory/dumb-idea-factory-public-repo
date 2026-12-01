@@ -1,0 +1,38 @@
+{
+  "v": 1,
+  "page": "dev-1",
+  "now": 1795730400000,
+  "pollSec": 10,
+  "state": "paused",
+  "plan": {
+    "depart": 1795676400000,
+    "totalS": 128081,
+    "route": "central",
+    "rev": "synthetic-fixture"
+  },
+  "start": null,
+  "finish": null,
+  "pos": null,
+  "heard": null,
+  "route": null,
+  "mi": null,
+  "speed": {
+    "avg": null,
+    "now": null,
+    "plan": 79,
+    "show": true
+  },
+  "time": null,
+  "driver": null,
+  "next": null,
+  "near": null,
+  "path": {
+    "epoch": 3,
+    "n": 0,
+    "tail": []
+  },
+  "note": null,
+  "_dev": {
+    "about": "Hidden: a blank feed, as the server sends (blankFeed). plan.json then carries no routes, no pins and no places."
+  }
+}

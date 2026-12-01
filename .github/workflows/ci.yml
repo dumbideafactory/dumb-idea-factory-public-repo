@@ -1,0 +1,179 @@
+name: CI
+
+# Every push to main and every pull request: the repository checks, typecheck and tests for
+# the server and the app, the demo, the tracker's pages in a browser, and a notice when a pull
+# request needs a new app build. No job needs a secret, no job may write to the repository,
+# and each has a time limit.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  repo-check:
+    name: repository check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The commit check reads the pull request's commits, so it needs the history.
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Tests of the tools
+        run: node --test "tools/**/*.test.mjs"
+      - name: Files (keys, logs, binaries, image metadata, key-shaped strings, session links)
+        run: node tools/repo-check/check.mjs tree
+      - name: Licences of the packages in both lockfiles
+        run: node tools/repo-check/check.mjs licences
+      # The pull request's own commits, its title and its text. The texts reach the check
+      # through the environment, never through the command line. Only for pull requests into
+      # the default branch: those are the ones whose history this repository publishes.
+      - name: Commits of this pull request (messages, e-mail addresses and the files they add)
+        if: github.event_name == 'pull_request' && github.base_ref == github.event.repository.default_branch
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: node tools/repo-check/check.mjs commits --range "$BASE_SHA..$HEAD_SHA" --text-env PR_TITLE --text-env PR_BODY
+
+  native-build:
+    name: new app build needed?
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      # Prints a notice on the pull request when it changes what the installed app is built
+      # from, or what its build fingerprint reads: the dependencies, scripts and expo settings
+      # in app/package.json, the app's packages in app/package-lock.json, app.config.ts,
+      # app.example.json, eas.json, .easignore, .gitignore, the icons, native plugins, package
+      # patches and the fingerprint's settings. It informs only: it never fails the run.
+      - name: Native setup of the app
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: node tools/repo-check/native-build.mjs --base "$BASE_SHA" --head "$HEAD_SHA"
+
+  server:
+    name: server — typecheck + tests (Node ${{ matrix.label }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # One run on the Node version pinned in server/package.json ("engines"), the one
+    # production is expected to run. It is read from that file, so the two cannot drift apart.
+    # One run on Node 24, which the server is also developed and tested on.
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: engines pin
+            version_file: server/package.json
+          - label: "24"
+            version: "24"
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.version }}
+          node-version-file: ${{ matrix.version_file }}
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npm test
+
+  app:
+    name: app — typecheck + tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+      - run: npx tsc --noEmit
+      # Invoked as `npx jest` (not `npm test`): a "test" package.json script is an
+      # EAS fingerprint input and would orphan OTA updates (see app/jest.config.js).
+      - run: npx jest
+
+  # The demo (npm run demo): the real server on the runner, on the Node version production runs
+  # (server/package.json, "engines"), with a made-up drive across the country in about a minute,
+  # once through the app's upload route and once through the OwnTracks door. Each run ends with
+  # exit code 0 only when the public feed says "finished" after the whole route, with the drivers
+  # in the order they drove; the demo gives up by itself after five minutes.
+  demo:
+    name: demo — a made-up drive through the real server
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: server/package.json
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - run: npm ci
+      - name: A drive through the app's upload route
+        run: npm run demo -- --ci
+      - name: A drive through the OwnTracks door
+        run: npm run demo -- --ci --bridge
+
+  # The tracker's pages in a headless Chromium (server/scripts/page-check.mjs): every state the
+  # page dev server serves from its fixtures, and the operator page. A page fails on any console
+  # error, page error, error the page caught and reported itself (a warning that begins
+  # "[tracker]"), failed request to the dev server, or Content-Security-Policy violation.
+  # Playwright is installed for this job only, in a folder outside the checkout: nothing goes into
+  # a package.json or a lockfile. Its version is pinned here and in page-check.mjs.
+  page:
+    name: page — every state in a headless browser
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PLAYWRIGHT_VERSION: "1.63.0"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Playwright and Chromium, outside the checkout
+        run: |
+          npm install --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/playwright" "playwright@$PLAYWRIGHT_VERSION"
+          "$RUNNER_TEMP/playwright/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Every state of the page
+        working-directory: server
+        env:
+          NODE_PATH: ${{ runner.temp }}/playwright/node_modules
+        run: node scripts/page-check.mjs

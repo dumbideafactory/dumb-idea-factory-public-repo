@@ -1,0 +1,107 @@
+{
+  "v": 1,
+  "page": "dev-1",
+  "now": 1795735658000,
+  "pollSec": 10,
+  "state": "live",
+  "plan": {
+    "depart": 1795676400000,
+    "totalS": 128081,
+    "route": "central",
+    "rev": "synthetic-fixture"
+  },
+  "start": 1795676400000,
+  "finish": null,
+  "pos": {
+    "lat": 36.6,
+    "lon": -95.2,
+    "hdg": 235,
+    "t": 1795735651000
+  },
+  "heard": 1795735652000,
+  "route": {
+    "id": "central",
+    "totalMi": 2817,
+    "offRoute": false,
+    "dim": [
+      "northern",
+      "southern"
+    ]
+  },
+  "mi": {
+    "done": 1300,
+    "left": 1517
+  },
+  "speed": {
+    "avg": 79,
+    "now": 82,
+    "plan": 79,
+    "show": true
+  },
+  "time": {
+    "elapsedS": 59258,
+    "toGoS": 68242,
+    "elapsedPct": 46,
+    "toGoPct": 54,
+    "eta": 1795803900000,
+    "aheadS": 581,
+    "mode": "paced"
+  },
+  "driver": {
+    "name": "Alex",
+    "since": 1795719870000
+  },
+  "next": {
+    "name": "Driver change + fuel near Oklahoma City",
+    "mi": 1441,
+    "inMi": 141
+  },
+  "stopsDone": 2,
+  "near": "66 mi past Joplin, MO",
+  "path": {
+    "epoch": 1,
+    "n": 0,
+    "tail": []
+  },
+  "note": null,
+  "legs": [
+    {
+      "name": "Scott",
+      "fromMi": 0,
+      "toMi": 472,
+      "since": 1795676400000
+    },
+    {
+      "name": "Joe",
+      "fromMi": 472,
+      "toMi": 957,
+      "since": 1795698120000
+    },
+    {
+      "name": "Alex",
+      "fromMi": 957,
+      "toMi": 1300,
+      "since": 1795719870000
+    }
+  ],
+  "local": {
+    "offsetMin": -360,
+    "abbr": "CT",
+    "daylight": false,
+    "nextSun": 1795785120000
+  },
+  "_dev": {
+    "about": "After dark in Central time: local.daylight is false and nextSun is the next sunrise.",
+    "atMi": 1300,
+    "inferredMi": [
+      [
+        402,
+        431
+      ]
+    ],
+    "follow": {
+      "heard": -6000,
+      "pos.t": -7000
+    }
+  }
+}

@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Secrets — never commit API keys
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+# Live-tracker logs downloaded by "track-admin.mjs export": positions and device ids, never versioned
+track-export-*/
+
+# macOS
+.DS_Store
+
+# Expo / Metro / builds
+.expo/
+dist/
+web-build/
+*.tsbuildinfo
+
+# Local tooling
+.claude/

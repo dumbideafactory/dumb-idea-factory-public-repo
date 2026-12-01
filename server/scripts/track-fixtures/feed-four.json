@@ -1,0 +1,131 @@
+{
+  "v": 1,
+  "page": "dev-1",
+  "now": 1795794600000,
+  "pollSec": 10,
+  "state": "live",
+  "plan": {
+    "depart": 1795676400000,
+    "totalS": 128081,
+    "route": "central",
+    "rev": "synthetic-fixture"
+  },
+  "start": 1795676400000,
+  "finish": null,
+  "pos": {
+    "lat": 34.75,
+    "lon": -115.6,
+    "hdg": 250,
+    "t": 1795794595000
+  },
+  "heard": 1795794596000,
+  "route": {
+    "id": "central",
+    "totalMi": 2817,
+    "offRoute": false,
+    "dim": [
+      "northern",
+      "southern"
+    ]
+  },
+  "mi": {
+    "done": 2600,
+    "left": 217
+  },
+  "speed": {
+    "avg": 79.2,
+    "now": 81,
+    "plan": 79,
+    "show": true
+  },
+  "time": {
+    "elapsedS": 118200,
+    "toGoS": 9600,
+    "elapsedPct": 92,
+    "toGoPct": 8,
+    "eta": 1795804200000,
+    "aheadS": 281,
+    "mode": "paced"
+  },
+  "driver": {
+    "name": "Sam",
+    "since": 1795785600000
+  },
+  "next": null,
+  "stopsDone": 5,
+  "near": "61 mi past Needles, CA",
+  "path": {
+    "epoch": 1,
+    "n": 0,
+    "tail": []
+  },
+  "note": null,
+  "legs": [
+    {
+      "name": "Scott",
+      "fromMi": 0,
+      "toMi": 472,
+      "since": 1795676400000
+    },
+    {
+      "name": "Joe",
+      "fromMi": 472,
+      "toMi": 957,
+      "since": 1795698120000
+    },
+    {
+      "name": "Alex",
+      "fromMi": 957,
+      "toMi": 1441,
+      "since": 1795719870000
+    },
+    {
+      "name": "Sam",
+      "fromMi": 1441,
+      "toMi": 1520,
+      "since": 1795741800000
+    },
+    {
+      "name": "Scott",
+      "fromMi": 1520,
+      "toMi": 1927,
+      "since": 1795745520000
+    },
+    {
+      "name": "Joe",
+      "fromMi": 1927,
+      "toMi": 2412,
+      "since": 1795763700000
+    },
+    {
+      "name": "Sam",
+      "fromMi": 2412,
+      "toMi": 2600,
+      "since": 1795785600000
+    }
+  ],
+  "local": {
+    "offsetMin": -480,
+    "abbr": "PT",
+    "daylight": true,
+    "nextSun": 1795826280000
+  },
+  "_dev": {
+    "about": "Late in the run: four drivers, seven stretches (one of them short), all five planned stops used, so there is no next stop.",
+    "atMi": 2600,
+    "inferredMi": [
+      [
+        402,
+        431
+      ],
+      [
+        1980,
+        2040
+      ]
+    ],
+    "follow": {
+      "heard": -4000,
+      "pos.t": -5000
+    }
+  }
+}

@@ -1,0 +1,36 @@
+name: Feature request
+description: Suggest a change or something new.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This page is public. Never paste status output, logs, preview links or keys here,
+        and nothing that shows where someone is or was.**
+  - type: textarea
+    id: problem
+    attributes:
+      label: What you are trying to do
+      description: The problem, in a few sentences. Why the project as it is does not do it.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: >-
+        How it could work. Say if it touches the phone-to-server format, the tracker's
+        privacy rules or the route lines (see CONTRIBUTING.md).
+    validations:
+      required: true
+  - type: textarea
+    id: other
+    attributes:
+      label: Other ways you thought of
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Nothing private
+      options:
+        - label: I have not pasted status output, logs, preview links, keys, or anyone's position or name.
+          required: true

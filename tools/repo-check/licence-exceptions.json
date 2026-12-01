@@ -1,0 +1,41 @@
+{
+  "about": "Packages in a lockfile whose licence is not on the allow-list in check.mjs (ALLOWED_LICENCES), each reviewed, with the reason it may stay. An entry matches a package by its lockfile, its name (a name may end in *) and what the lockfile says its licence is (null when it says nothing). If that licence changes, the entry stops matching and the package needs a new review. Remove an entry when the check says it matches nothing.",
+  "exceptions": [
+    {
+      "lockfile": "app/package-lock.json",
+      "package": "lightningcss",
+      "lockfileLicence": "MPL-2.0",
+      "reason": "A CSS compiler that @expo/metro-config brings in. It runs only on the computer that builds the app and is not part of the app (app/src/licences.json does not list it). MPL-2.0 binds only its own files, which this project does not change."
+    },
+    {
+      "lockfile": "app/package-lock.json",
+      "package": "lightningcss-*",
+      "lockfileLicence": "MPL-2.0",
+      "reason": "The prebuilt binaries of lightningcss, one for each kind of computer (see the entry above). npm installs only the one that fits. Same licence, same reason."
+    },
+    {
+      "lockfile": "app/package-lock.json",
+      "package": "caniuse-lite",
+      "lockfileLicence": "CC-BY-4.0",
+      "reason": "Browser support data that browserslist reads for @expo/metro-config while the app is built. It is data, not code, and it is not part of the app. CC-BY-4.0 asks for credit, which the package's own files give."
+    },
+    {
+      "lockfile": "app/package-lock.json",
+      "package": "exit",
+      "lockfileLicence": null,
+      "reason": "Jest uses it in the tests only. The lockfile gives no licence because the package names it in the old \"licenses\" field. That field says MIT, and the package's LICENSE-MIT file is the MIT licence."
+    },
+    {
+      "lockfile": "app/package-lock.json",
+      "package": "qrcode-terminal",
+      "lockfileLicence": null,
+      "reason": "Expo's command-line tool (@expo/cli) uses it to print a QR code. The lockfile gives no licence because the package names it in the old \"licenses\" field. That field says Apache 2.0, and the package's LICENSE file is the Apache License 2.0."
+    },
+    {
+      "lockfile": "app/package-lock.json",
+      "package": "requireg",
+      "lockfileLicence": null,
+      "reason": "Expo's command-line tool (@expo/cli) uses it. The lockfile gives no licence because the package names it in the old \"licenses\" field. That field says MIT, and the package's LICENSE file is the MIT licence text."
+    }
+  ]
+}
