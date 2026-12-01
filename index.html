@@ -36,6 +36,7 @@ strong{color:#fff;font-weight:700}
 .full{display:none;margin:-24px 0 24px;text-align:right;font-size:14px;line-height:20px}
 html.framed.cut .full{display:block}
 .full a{text-decoration:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
 /* Hero */
 .hero h1{font-size:48px;line-height:52px;letter-spacing:-.02em;max-width:800px}
@@ -174,14 +175,23 @@ html.tight .foot{margin-top:72px}
     return foot.getBoundingClientRect().bottom + root.scrollTop <= window.innerHeight;
   }
   function check() {
-    var foot = document.querySelector('.foot');
-    if (!foot) return;
+    // Without the footer (a page cut in two) the main part stands in; without either, it scrolls.
+    var foot = document.querySelector('.foot') || document.querySelector('main');
     root.classList.remove('cut', 'tight');
-    if (fits(foot)) return;
-    root.classList.add('tight');
-    if (fits(foot)) return;
-    root.classList.remove('tight');
-    root.classList.add('cut');
+    if (!foot) {
+      root.classList.add('cut');
+      return;
+    }
+    if (!fits(foot)) {
+      root.classList.add('tight');
+      if (!fits(foot)) {
+        root.classList.remove('tight');
+        root.classList.add('cut');
+        return;
+      }
+    }
+    // The page stays still: back to the top, in case a frame that grew had been scrolled.
+    if (root.scrollTop) root.scrollTop = 0;
   }
   document.addEventListener('DOMContentLoaded', check);
   window.addEventListener('load', check);
@@ -191,7 +201,7 @@ html.tight .foot{margin-top:72px}
 </head>
 <body>
 <div class="wrap">
-<p class="full"><a href="https://dumbideafactory.github.io/dumb-idea-factory-public-repo/" target="_blank" rel="noopener">Open the full page&nbsp;&#8599;</a></p>
+<p class="full"><a href="https://dumbideafactory.github.io/dumb-idea-factory-public-repo/" target="_blank" rel="noopener">Open the full page<span aria-hidden="true">&nbsp;&#8599;</span><span class="sr-only"> (opens in a new tab)</span></a></p>
 <main>
 
 <header class="hero">
@@ -411,15 +421,15 @@ html.tight .foot{margin-top:72px}
 
 <section class="sec" aria-labelledby="gps-apps">
   <h2 id="gps-apps">Phones without the app</h2>
-  <p class="intro">No app build yet? Two free GPS apps can put the car on the map instead.</p>
+  <p class="intro">No app build yet, or an Android phone? Two free GPS apps can put the car on the map instead.</p>
   <div class="grid">
     <div class="item">
       <h3>Two free apps</h3>
-      <p>OwnTracks and Traccar Client are free GPS apps for iPhone and Android, ready in the app stores. Either one can report the car&rsquo;s position instead of Route&nbsp;Manager.</p>
+      <p>OwnTracks and Traccar Client are free GPS apps for iPhone and Android, ready in the app stores. Either one can report the car&rsquo;s position instead of Route&nbsp;Manager, which has no Android build.</p>
     </div>
     <div class="item">
       <h3>The same rules as the app</h3>
-      <p>The server turns their reports into the same upload as the app&rsquo;s, with the same checks, storage and approval. One link sets up OwnTracks, and one QR code sets up Traccar Client.</p>
+      <p>The server turns their reports into the same upload as the app&rsquo;s, with the same checks, storage and approval. The operator page draws a QR code that sets either app up.</p>
     </div>
     <div class="item">
       <h3>The operator fills the gaps</h3>
@@ -427,7 +437,7 @@ html.tight .foot{margin-top:72px}
     </div>
     <div class="item">
       <h3>Mix them, and know what was tried</h3>
-      <p>You can mix them, for example the app on one phone and Traccar Client on a spare. OwnTracks on an iPhone has been tried against a server set up from the docs. Traccar Client has so far been tried only by the tests.</p>
+      <p>You can mix them, for example the app on one phone and Traccar Client on a spare. OwnTracks on an iPhone has been tried against a server set up from the docs. Traccar Client and Android phones have so far been tried only by the tests.</p>
     </div>
   </div>
   <p class="note">Both apps use the server&rsquo;s upload key, which opens uploads and nothing else.</p>
@@ -454,7 +464,7 @@ html.tight .foot{margin-top:72px}
     </li>
     <li>
       <h3>Put the phones on the map</h3>
-      <p>Install your build of Route&nbsp;Manager, or OwnTracks or Traccar Client, on each phone in the car. The operator approves each phone once. The first one approved leads. The others stand in as spares.</p>
+      <p>Install your build of Route&nbsp;Manager, or OwnTracks or Traccar Client, on each phone in the car; on Android, one of the two apps. The operator approves each phone once. The first one approved leads. The others stand in as spares.</p>
       <a class="doc" href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/phones.md" target="_blank" rel="noopener">Docs: Phones</a>
     </li>
     <li>
