@@ -76,6 +76,19 @@ describe("OwnTracks messages", () => {
     assert.deepEqual([r.tid, r.topicDevice, r.beats, r.ignored, r.encrypted], ["JJ", "iphone", 0, 0, 0]);
   });
 
+  test("a location as OwnTracks for Android 2.6 sends it: the same fields read, the Android-only ones dropped, the time from tst", () => {
+    // Made-up values in the shape of MessageLocation.kt: an automatic fix leaves out t, and adds
+    // _id, bs, conn, created_at, m, source and vac. created_at is when the message was made, not the fix.
+    const android =
+      '{"_type":"location","_id":"3c9e1f2a","acc":9,"alt":41,"batt":76,"bs":2,"cog":184,"conn":"m","created_at":1700000042,"lat":40.7128,"lon":-74.006,"m":2,"source":"fused","tid":"VF","tst":1700000040,"vac":4,"vel":97}';
+    const r = readOwnTracks(buf(android));
+    assert.equal(r.pts.length, 1);
+    const [t, lat, lon, spd, acc, hdg, flags] = r.pts[0];
+    assert.deepEqual([t, lat, lon, acc, hdg, flags], [1700000040000, 40.7128, -74.006, 9, 184, 0]);
+    near(spd, 97 / 3.6);
+    assert.deepEqual([r.tid, r.topicDevice, r.beats, r.ignored, r.encrypted], ["VF", null, 0, 0, 0]);
+  });
+
   test("the documents' test message (no vel, acc or cog): those are not said", () => {
     // tech/http.md: _type=location t=u batt=11 lat=48.856826 lon=2.292713 tid=JJ tst=... topic=owntracks/$user/$device
     const r = readOwnTracks(buf('{"_type":"location","t":"u","batt":11,"lat":48.856826,"lon":2.292713,"tid":"JJ","tst":1700000000,"topic":"owntracks/jane/phone"}'));
@@ -210,11 +223,15 @@ describe("Traccar Client messages", () => {
   });
 
   test("no position: a heartbeat, the notification token; and nothing at all", () => {
-    for (const form of ["id=12345678&timestamp=1700000000&batt=87", "id=12345678&notificationToken=abc"]) {
+    // Traccar Client 10 sends its heartbeat with battery fields and no place.
+    for (const form of ["id=12345678&timestamp=1700000000&batt=87", "id=12345678&timestamp=1700000000&batt=81.0&charge=true", "id=12345678&notificationToken=abc"]) {
       const r = readTraccar("application/x-www-form-urlencoded", buf(form), "");
       assert.deepEqual([r.id, r.pts.length, r.beats, r.ignored], ["12345678", 0, 1, 0], form);
     }
     assert.deepEqual([readTraccar(undefined, Buffer.alloc(0), "").ignored, readTraccar(undefined, buf("lat=1&lon=2"), "").ignored], [1, 1]);
+    // An alarm rides on a position, which stays a position.
+    const sos = readTraccar("application/x-www-form-urlencoded", buf(`${FORM}&alarm=sos`), "");
+    assert.deepEqual([sos.id, sos.pts.length, sos.beats], ["12345678", 1, 0]);
     // A place without a time is not a fix, nor is one at a time that cannot be read.
     for (const form of ["id=1&lat=1&lon=2", "id=1&lat=1&lon=2&timestamp=yesterday", "id=1&lat=1&lon=2&timestamp=2023-11-14%2022:13:20"]) {
       assert.deepEqual([readTraccar(undefined, buf(form), "").ignored, readTraccar(undefined, buf(form), "").pts.length], [1, 0], form);
@@ -792,7 +809,7 @@ describe("what becomes of a message", () => {
     const s = await site();
     const t = s.now();
     // The settings query of the QR address in liveBridge.ts. Its accuracy is a level, not metres.
-    const query = "id=van-rear&accuracy=highest&interval=10&distance=0&stop_detection=false&buffer=true";
+    const query = "id=van-rear&accuracy=highest&interval=10&distance=0&angle=0&heartbeat=0&stop_detection=false&buffer=true&wakelock=true";
     // An indoor cell fix 1500 m wide, from an app whose own device identifier is 12345678.
     const indoor = (tMs: number): string => form("12345678", tMs).replace("accuracy=8.0", "accuracy=1500.0");
     assert.equal((await s.tc(indoor(t - 5000), { query })).status, 200);
@@ -831,6 +848,82 @@ describe("what becomes of a message", () => {
     for (const l of said) {
       for (const secret of [UPLOAD_KEY, "secret-user", "secret-device", "secret-id", "wrong-key-in-the-address", "/api/track/"]) assert.ok(!l.includes(secret), `${secret} in ${l}`);
     }
+  });
+});
+
+// ───────────────────────────── Android phones ─────────────────────────────
+
+describe("Android phones, set up as the operator page sets them up", () => {
+  // OwnTracks: the user name is the phone's name and the device is "phone", as the page's
+  // configuration sets them. Traccar Client: its own scanner makes the name the phone's id and
+  // keeps only the address, so the form names the phone and no query comes with it.
+  const androidLoc = (tMs: number, more: Record<string, unknown> = {}): Record<string, unknown> => ({
+    _type: "location",
+    _id: "3c9e1f2a",
+    acc: 9,
+    alt: 41,
+    batt: 76,
+    bs: 2,
+    cog: 184,
+    conn: "m",
+    created_at: Math.round(tMs / 1000) + 2,
+    lat: PLAN.start.lat,
+    lon: PLAN.start.lon,
+    m: 2,
+    source: "fused",
+    tid: "VF",
+    tst: Math.round(tMs / 1000),
+    vac: 4,
+    vel: 0,
+    ...more,
+  });
+  const OT_ANDROID = bridgeDeviceId(UPLOAD_KEY, "owntracks", "van-front\nphone");
+  const TC_ANDROID = bridgeDeviceId(UPLOAD_KEY, "traccar", "van-rear");
+
+  test("the ids begin with the phone's name, so the operator can find them", () => {
+    assert.match(OT_ANDROID, /^ot-van-front-phone-[0-9a-f]{32}$/);
+    assert.match(TC_ANDROID, /^tc-van-rear-[0-9a-f]{32}$/);
+  });
+
+  test("OwnTracks for Android: unapproved, then stored once approved; the same message again is heard", async () => {
+    const s = await site({ at: WINDOW_OPENS - 2 * H });
+    const t = s.now();
+    const send = (tMs: number) => s.ot(androidLoc(tMs), { user: "van-front", device: "phone", headers: { "user-agent": "Owntracks-Android/420600" } });
+    const first = await send(t - 5000);
+    assert.deepEqual([first.status, first.text, first.headers.get("x-track-result")], [200, "[]", "unapproved"]);
+    assert.deepEqual((await s.status()).devices.map((d: any) => [d.id, d.app]), [[OT_ANDROID, "owntracks"]]);
+    assert.equal((await s.admin({ action: "approve", id: OT_ANDROID })).status, 200);
+    const stored = await send(t - 4000);
+    assert.deepEqual([stored.status, stored.headers.get("x-track-result")], [200, "stored"]);
+    assert.equal((await send(t - 4000)).headers.get("x-track-result"), "heard");
+  });
+
+  test("Traccar Client 10: its form at the scanned address, stored once approved; its heartbeat is heard", async () => {
+    const s = await site({ at: WINDOW_OPENS - 2 * H });
+    const t = s.now();
+    const tcForm = (tMs: number): string => `${form("van-rear", tMs)}&altitude=12.0&charge=true`;
+    assert.equal((await s.tc(tcForm(t - 5000))).headers.get("x-track-result"), "unapproved");
+    assert.deepEqual((await s.status()).devices.map((d: any) => [d.id, d.app]), [[TC_ANDROID, "traccar"]]);
+    assert.equal((await s.admin({ action: "approve", id: TC_ANDROID })).status, 200);
+    const stored = await s.tc(tcForm(t - 4000));
+    assert.deepEqual([stored.status, stored.json, stored.headers.get("x-track-result")], [200, { ok: true }, "stored"]);
+    const beat = await s.tc(`id=van-rear&timestamp=${Math.round(t / 1000)}&batt=81.0&charge=true`);
+    assert.deepEqual([beat.status, beat.headers.get("x-track-result")], [200, "heard"]);
+  });
+
+  test("approved late inside the public window: the phone is told to keep its positions (503), and all of them are stored once it is approved", async () => {
+    const s = await site({ at: WINDOW_OPENS + 10 * MIN });
+    const t = s.now();
+    const times = [t - 30 * SEC, t - 20 * SEC, t - 10 * SEC];
+    for (const tMs of times) {
+      const r = await s.ot(androidLoc(tMs), { user: "van-front", device: "phone" });
+      assert.deepEqual([r.status, r.json, r.headers.get("retry-after")], [503, { ok: false, error: "not approved" }, "30"]);
+    }
+    assert.equal((await s.admin({ action: "approve", id: OT_ANDROID, force: true })).status, 200);
+    // The app sends what it kept, oldest first.
+    for (const tMs of times) assert.equal((await s.ot(androidLoc(tMs), { user: "van-front", device: "phone" })).headers.get("x-track-result"), "stored");
+    const st = await s.status();
+    assert.equal(st.devices.find((d: any) => d.id === OT_ANDROID).points, 3);
   });
 });
 
@@ -1079,6 +1172,9 @@ describe("the operator page", () => {
     let page = await operatorPage(await s.status());
     assert.match(page.devices, /OwnTracks/);
     assert.match(page.devices, /Traccar Client/);
+    // Each with the name it was set up with, taken from its id.
+    assert.match(page.devices, /OwnTracks "van-phone"/);
+    assert.match(page.devices, /Traccar Client "12345678"/);
     assert.doesNotMatch(page.devices, /app owntracks|app traccar/);
     assert.match(page.devices, /Run started and finished from this page \(this app has no Start button\)/);
     assert.match(page.devices, /Phone positions only: no health report, no Start button, no Share live switch · its driver is the one set on this page/);
