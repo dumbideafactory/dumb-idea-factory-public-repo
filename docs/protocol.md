@@ -313,6 +313,9 @@ The door converts each app's units into the frozen format's.
 
 - A speed in km/h is divided by 3.6. A speed in knots is multiplied by 1852/3600.
 - OwnTracks leaves out `vel`, `cog` and `acc` when they are zero. A missing value means "not said".
+- OwnTracks for Android also sends `_id`, `bs`, `conn`, `created_at`, `m`, `source` and `vac`.
+  The door ignores them. The time is `tst`, when the fix was taken; `created_at` is when the
+  message was made, and is not used.
 - Traccar Client's time may also be milliseconds, or an ISO 8601 text with its zone (`Z` or an
   offset). A time without a zone is not used.
 - Traccar Client's position is `lat` and `lon`, or `location=<lat>,<lon>`. Its fields may come in
@@ -361,8 +364,8 @@ Start button.
 
 ### Setting up a phone
 
-[phones.md](phones.md) gives each app's settings, a link or a QR code that sets them all at once,
-and a `curl` command that tries a door without a phone. `X-Track-Result` in the answer says what
+[phones.md](phones.md) gives each app's settings, a link or a QR code that sets them all at once
+(the operator page makes both), and a `curl` command that tries a door without a phone. `X-Track-Result` in the answer says what
 became of the message.
 
 A phone that is not approved gets `503 not approved` while the public window is open, and `200`

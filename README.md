@@ -20,9 +20,11 @@ The project's phone app is called Route Manager.
 - **Not supported on the day.** Nobody is on call during your run. Rehearse before it.
 - **Not finished on the phone side.** Building the project's own phone app for a new team has
   not been tested from start to finish in this release. The Android app has never been built.
-  Two free GPS apps, OwnTracks and Traccar Client, can report instead
-  ([docs/phones.md](docs/phones.md)). OwnTracks on an iPhone has been tried against a server set
-  up from these docs; Traccar Client has been tried only by the tests.
+  Two free GPS apps, OwnTracks and Traccar Client, can report instead, on iPhone and Android
+  ([docs/phones.md](docs/phones.md)). The operator page makes a QR code that sets either one up.
+  OwnTracks on an iPhone, set up by hand, has been tried against a server set up from these docs.
+  Traccar Client, the setup links and QR codes, and every Android phone have been tried only by
+  the tests.
 - **Not affiliated** with any event, film or data provider ([DISCLAIMER.md](DISCLAIMER.md)).
 
 ## Try it in ten minutes
@@ -116,6 +118,7 @@ each one needs:
 - the route lines of the plan, drawn from OpenStreetMap data, © OpenStreetMap contributors,
   under the ODbL 1.0;
 - MapLibre GL JS, the map library of the page, under BSD-3-Clause;
+- the QR Code generator library of the operator page, under MIT;
 - two icons of the page, under MIT.
 
 [DISCLAIMER.md](DISCLAIMER.md) matters as much. Drivers obey every traffic law, all the way.

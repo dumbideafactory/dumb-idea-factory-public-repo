@@ -130,6 +130,7 @@ public page, `/track/`. Then look at:
 | Finish | Sets or takes back the finish. |
 | Public page | Hides the car (**Hide** at the top), switches the tracker off, shows or hides the current speed, delays the page, and sets a banner. |
 | Preview link | Makes a private link that shows drives the public page hides, such as a rehearsal. |
+| Set up a phone | Makes the QR code and the link that set up OwnTracks or Traccar Client on a phone. In the demo the link points at this computer, which a phone cannot reach. |
 | Server and storage | How the server and its stored data are doing. |
 
 A change reaches the public page within a few seconds.

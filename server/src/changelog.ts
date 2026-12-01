@@ -12,9 +12,16 @@ export interface ChangelogEntry {
   notes: string[];
 }
 
-export const SERVER_VERSION = "1.0.18";
+export const SERVER_VERSION = "1.0.19";
 
 export const SERVER_CHANGELOG: ChangelogEntry[] = [
+  {
+    version: "1.0.19",
+    date: "2026-12-01",
+    notes: [
+      "The operator page makes the QR code and the link that set up OwnTracks or Traccar Client on a phone, Android or iPhone.",
+    ],
+  },
   {
     version: "1.0.18",
     date: "2026-11-30",

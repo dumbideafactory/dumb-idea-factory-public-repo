@@ -13,7 +13,7 @@ Read them in this order.
 | [quick-start.md](quick-start.md) | From a fresh copy of the code to the demo on your own computer. What to look at. Running the server and the app while you work on them. |
 | [hosting.md](hosting.md) | Your own server on Render, with a persistent disk: the keys, the health check, an address of the page's own, deploys, and what it costs. What any other host must give. |
 | [settings.md](settings.md) | Every setting of your run: the keys, the departure, route, plan time and stops, what the page shows, hosts and proxies. What happens when one is wrong. |
-| [phones.md](phones.md) | The three ways to put a phone on the map: OwnTracks, Traccar Client and the project's own app. Building the app. Approving a phone. What a phone keeps when it cannot reach the server. |
+| [phones.md](phones.md) | The three ways to put a phone on the map: OwnTracks, Traccar Client and the project's own app. Setting up a phone from the operator page, Android phones included. Building the app. Approving a phone. What a phone keeps when it cannot reach the server. |
 | [embedding.md](embedding.md) | Putting the page on your website in a frame: the addresses, the sizes that work, the "Full screen" link, the CORS header, and what a host page must not do. |
 | [runbook.md](runbook.md) | Run day: the weeks and days before, the day itself, and after. What can go wrong, each as symptom, cause and fix. |
 

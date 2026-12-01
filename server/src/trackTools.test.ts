@@ -2285,6 +2285,13 @@ describe("preflight: phones without the app (OwnTracks, Traccar Client)", () => 
 
   test("the manual list has a line for such a phone", () => {
     assert.ok(rules.MANUAL_LIST.includes("A phone with OwnTracks or Traccar Client: on a charger, the app's tracking on, battery saving off for the app"));
+    // Each kind of phone with its own settings: iPhone terms only for an iPhone.
+    for (const line of [
+      "Every phone: location Always (on Android, Allow all the time) and precise, date and time automatic, mobile data allowed for the app",
+      "Every iPhone: Low Power Mode off, Background App Refresh on for the app",
+      "Every Android phone: the app's battery use Unrestricted, the app on no list of sleeping apps, Data Saver off",
+    ]) assert.ok(rules.MANUAL_LIST.includes(line), line);
+    for (const line of rules.MANUAL_LIST) if (/Low Power Mode|Background App Refresh/i.test(line)) assert.match(line, /^Every iPhone:/, line);
   });
 });
 

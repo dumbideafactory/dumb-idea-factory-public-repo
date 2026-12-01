@@ -23,7 +23,7 @@
  * OwnTracks (iPhone and Android), its connection settings:
  *   Mode             HTTP
  *   URL              https://YOUR-SERVER/api/track/owntracks
- *   Authentication   on
+ *   Authentication   on, on an iPhone (Android signs in whenever a user name and password are set)
  *   User name        a name of your own, different on every phone (van-front). Required: without
  *                    one the server answers 401.
  *   Password         THE-UPLOAD-KEY
@@ -35,12 +35,16 @@
  *                    OwnTracks): a position every 10 seconds. Android in Move mode asks for a fix
  *                    every 10 seconds by itself.
  * Put the user name and the password in the app's own fields, not in the URL. Or set all of it
- * with one link: save this as phone.otrc, with your values,
+ * with one link, which the operator page's "Set up a phone" makes (public/track/phone-setup.js):
+ * the configuration below in Base64, its "+", "/" and "=" percent-encoded, since OwnTracks for
+ * Android reads a "+" in the link as a space:
  *   {"_type":"configuration","mode":3,"url":"https://YOUR-SERVER/api/track/owntracks","auth":true,
  *    "username":"van-front","password":"THE-UPLOAD-KEY","deviceId":"phone","tid":"VF",
- *    "monitoring":2,"locatorInterval":10,"locatorDisplacement":500}
- * and run: echo "owntracks:///config?inline=$(openssl enc -a -A -in phone.otrc)"
- * The link holds the key: send it to the crew only.
+ *    "monitoring":2,"moveModeLocatorInterval":10,"locatorInterval":10,"locatorDisplacement":500,
+ *    "pegLocatorFastestIntervalToInterval":true}
+ *   owntracks:///config?inline=<that Base64, percent-encoded>
+ * OwnTracks for Android 2.6.0 and later loads such a link only once "Settings, Advanced" allows
+ * it. The link holds the key: send it to the crew only.
  *
  * Traccar Client (iPhone and Android), its settings:
  *   Server URL                           https://YOUR-SERVER/api/track/traccar/THE-UPLOAD-KEY
@@ -53,8 +57,10 @@
  *   Advanced settings: Stop detection    off. With it on, the app goes quiet while the car stands.
  *   Advanced settings: Offline buffering on (as it comes)
  *   Continuous tracking                  on (on the main screen)
- * Or scan one QR code made of this address with the app's own scanner (Settings, the QR symbol):
- *   https://YOUR-SERVER/api/track/traccar/THE-UPLOAD-KEY?id=van-rear&accuracy=highest&interval=10&distance=0&stop_detection=false&buffer=true
+ * Or scan one QR code made of this address with the app's own scanner (Settings, the QR symbol);
+ * the operator page draws it. The scanner keeps the address up to the key as the server URL and
+ * takes the query as settings, so the name in it becomes the device identifier:
+ *   https://YOUR-SERVER/api/track/traccar/THE-UPLOAD-KEY?id=van-rear&accuracy=highest&interval=10&distance=0&angle=0&heartbeat=0&stop_detection=false&buffer=true&wakelock=true
  * This app can carry the key only in its address. So the key is in the hosting company's request
  * log and on the app's main screen. It opens uploads and nothing else; change it if it gets out
  * (every such phone is then a new phone, to be approved again).
