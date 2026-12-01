@@ -104,7 +104,19 @@ Files: `server/public/track/vendor/maplibre-gl.js` and `maplibre-gl.css`.
   - `tinyqueue` 3.0.0: ISC. Copyright (c) 2017, Vladimir Agafonkin.
   - `tslib` 2.8.1: 0BSD. Copyright (c) Microsoft Corporation.
 
-## 4. Icons on the tracker page
+## 4. QR Code generator library
+
+Files: `server/public/track/vendor/qrcodegen-v1.8.0.js` and `qrcodegen.LICENSE.txt`.
+
+- The QR Code generator library 1.8.0 by Project Nayuki, compiled from its TypeScript source at
+  tag v1.8.0 with nothing changed. `server/public/track/vendor/README.txt` says how, with the
+  checksums of the source and of the file.
+- Licence: MIT, Copyright (c) Project Nayuki. The text is in `qrcodegen.LICENSE.txt`. Keep that
+  file next to the library.
+- Only the operator page loads it, to draw the setup codes of the "Set up a phone" maker. The
+  public page does not.
+
+## 5. Icons on the tracker page
 
 Two icons on the public page, `server/public/track/index.html`, come from icon sets under the
 MIT licence:
@@ -164,7 +176,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## 5. The base map on the tracker page
+## 6. The base map on the tracker page
 
 The street map under the tracker page is not part of this repository. The viewer's browser
 loads it when the page opens:
@@ -183,7 +195,7 @@ loads it when the page opens:
 - When the tiles do not load, the page draws the routes on black and shows the route credit
   only.
 
-## 6. Expo's project template
+## 7. Expo's project template
 
 Some files in `app/` began as Expo's project template (for example `app/index.ts`,
 `app/tsconfig.json` and parts of `app/.gitignore`). The template's own LICENSE file was taken
@@ -213,13 +225,13 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## 7. Names of products and services
+## 8. Names of products and services
 
 Product and service names in this repository, such as those of data providers, map services,
 phone makers and app stores, belong to their owners. They are used only to say what this
 project works with. That implies no endorsement by them and no link with them.
 
-## 8. Data providers
+## 9. Data providers
 
 The server can be set up to use these providers. `server/src/credits.ts` lists them, and the
 app shows the ones a server has switched on:

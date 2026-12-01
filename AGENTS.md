@@ -31,7 +31,7 @@ the project is `CannonballTracker` (`cannonballtracker`, `cannonball-tracker`).
   the numbers, `livePublic.ts` decides what the public sees, `liveHttp.ts` holds the
   endpoints and `livePlan.ts` reads the plan from the settings.
 - `server/public/track/`: the public page and the operator's page. Plain JavaScript, no build
-  step. `vendor/` holds MapLibre GL JS.
+  step. `vendor/` holds MapLibre GL JS, and the QR code library of the operator page.
 - `server/scripts/`: the operator's tools (`track-admin.mjs`, `track-preflight.mjs`,
   `track-watch.mjs`), `replay-track.mjs` (sends a sample drive to a tracker on your own
   computer) and `route-geometry.mjs` (draws the route lines from OpenStreetMap data).

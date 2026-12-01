@@ -681,7 +681,9 @@
       head.appendChild(acts);
       card.appendChild(head);
 
-      card.appendChild(line('Heard', [agoSpan(d.lastSeen), 'first seen ' + et(d.firstSeen), plain || (d.app ? 'app ' + d.app : '')]));
+      var setName = plain ? bridgeName(id) : '';
+      card.appendChild(line('Heard', [agoSpan(d.lastSeen), 'first seen ' + et(d.firstSeen),
+        plain ? plain + (setName ? ' "' + setName + '"' : '') : (d.app ? 'app ' + d.app : '')]));
       card.appendChild(line('Run', [
         plain ? 'started and finished from this page (this app has no Start button)' :
           d.run ? (d.run.active ? 'active' : 'stopped') + ', started ' + et(d.run.id, true) : 'none',
@@ -714,6 +716,12 @@
         el.driverNames.appendChild(opt);
       }
     });
+  }
+
+  /** The name a phone with OwnTracks or Traccar Client was set up with, from its id; '' if none. */
+  function bridgeName(id) {
+    var m = /^(?:ot|tc)-([a-z0-9-]+)-[0-9a-f]{32}$/.exec(id);
+    return m ? m[1] : '';
   }
 
   /** Who may upload, as the server is configured; '' from a server that does not say. */
@@ -1097,6 +1105,7 @@
     el.startConfirm.disabled = true;
     el.pvOut.hidden = true;
     el.pvUrl.value = '';
+    clearSetup(false);
     el.reply.textContent = 'Nothing sent yet.';
     say('Key forgotten on this device.', 'ok');
     el.key.focus();
@@ -1162,21 +1171,142 @@
   el.driver.addEventListener('input', function () { S.dirty.driver = true; });
   el.delay.addEventListener('input', function () { S.dirty.delay = true; });
 
-  el.pvCopy.addEventListener('click', function () {
-    var done = function () { say('Preview link copied.', 'ok'); };
+  /** Copy a link field, or select it for the operator to copy where the clipboard is shut. */
+  function copyField(field, copied, tell) {
+    var done = function () { tell(copied, 'ok'); };
     var manual = function () {
-      el.pvUrl.focus();
-      el.pvUrl.select();
-      say('Press Ctrl+C or Cmd+C to copy the selected link.', 'ok');
+      field.focus();
+      field.select();
+      tell('Press Ctrl+C or Cmd+C to copy the selected link.', 'ok');
     };
     try {
       if (win.navigator.clipboard && win.navigator.clipboard.writeText) {
-        win.navigator.clipboard.writeText(el.pvUrl.value).then(done, manual);
+        win.navigator.clipboard.writeText(field.value).then(done, manual);
         return;
       }
     } catch (e) { /* fall through */ }
     manual();
+  }
+
+  el.pvCopy.addEventListener('click', function () { copyField(el.pvUrl, 'Preview link copied.', say); });
+
+  // ----------------------------- set up a phone -----------------------------
+
+  // The maker is phone-setup.js and its QR code library vendor/qrcodegen-v1.8.0.js. If either did
+  // not load, only this section says so: Hide and the rest work as before. Nothing here runs
+  // until a button is pressed, and the upload key is never sent or stored.
+  var ps = {
+    name: $('ps-name'), key: $('ps-key'), make: $('ps-make'), clear: $('ps-clear'), msg: $('ps-msg'),
+    out: $('ps-out'), note: $('ps-note'), qr: $('ps-qr'), link: $('ps-link'), copy: $('ps-copy'),
+    open: $('ps-open'), steps: $('ps-steps'), hand: $('ps-hand'),
+    appTraccar: $('ps-app-traccar'), appOwntracks: $('ps-app-owntracks'),
+    osAndroid: $('ps-os-android'), osIphone: $('ps-os-iphone')
+  };
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+
+  function psSay(text, kind) {
+    ps.msg.textContent = text;
+    ps.msg.className = 'msg' + (kind ? ' ' + kind : '');
+  }
+
+  /** Take the code and the link off the screen, and the key too unless told to keep it. */
+  function clearSetup(keepKey) {
+    if (!keepKey) ps.key.value = '';
+    ps.link.value = '';
+    ps.open.setAttribute('href', '#');
+    clear(ps.qr);
+    clear(ps.steps);
+    clear(ps.hand);
+    ps.note.textContent = '';
+    ps.out.hidden = true;
+  }
+
+  /** Draw a QR code: black on white, as many scanners cannot read it the other way round. */
+  function drawQr(drawing) {
+    var svg = doc.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 ' + drawing.view + ' ' + drawing.view);
+    svg.setAttribute('shape-rendering', 'crispEdges');
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', 'QR code of the setup link');
+    var back = doc.createElementNS(SVG_NS, 'rect');
+    back.setAttribute('width', String(drawing.view));
+    back.setAttribute('height', String(drawing.view));
+    back.setAttribute('fill', '#fff');
+    var path = doc.createElementNS(SVG_NS, 'path');
+    path.setAttribute('d', drawing.d);
+    path.setAttribute('fill', '#000');
+    svg.appendChild(back);
+    svg.appendChild(path);
+    ps.qr.appendChild(svg);
+  }
+
+  function makeSetup() {
+    try {
+      clearSetup(true);
+      var lib = win.PhoneSetup;
+      if (!lib) {
+        psSay('The setup maker did not load. Reload the page.', 'err');
+        return;
+      }
+      var app = ps.appOwntracks.checked ? 'owntracks' : 'traccar';
+      var st = S.status;
+      var made = lib.make({
+        app: app,
+        os: ps.osIphone.checked ? 'iphone' : 'android',
+        name: ps.name.value,
+        key: ps.key.value,
+        origin: win.location.origin,
+        adminKey: el.key.value,
+        bridge: st ? st.bridge : null,
+        seen: st && Array.isArray(st.devices) ? st.devices.map(function (d) { return String((d && d.id) || ''); }) : []
+      });
+      if (!made.ok) {
+        psSay(made.problems.join(' '), 'err');
+        return;
+      }
+      ps.name.value = made.name;
+      var drawing = lib.qrDrawing(made.link, win.qrcodegen);
+      if (drawing) drawQr(drawing);
+      ps.link.value = made.link;
+      ps.open.setAttribute('href', made.openLink);
+      ps.open.textContent = 'Open in ' + lib.APPS[app];
+      made.steps.forEach(function (text) { ps.steps.appendChild(h('li', '', text)); });
+      made.byHand.forEach(function (row) { kv(ps.hand, row[0], row[1]); });
+      ps.note.textContent = made.notes.concat([
+        'These links have not been tried on a real phone yet. If a step does not match what the phone shows, type the settings by hand.',
+        'The link and the code hold the upload key: show them only to the crew, then press Clear.'
+      ]).join(' ');
+      ps.out.hidden = false;
+      if (drawing) psSay('Made. Set the phone up as the steps say.', 'ok');
+      else psSay('Made, but the QR code could not be drawn (its library did not load). Use the link, or type the settings.', 'warn');
+    } catch (e) {
+      psSay('The setup could not be made. Reload the page.', 'err');
+    }
+  }
+
+  function setupChanged() {
+    clearSetup(true);
+    psSay('');
+  }
+
+  ps.make.addEventListener('click', makeSetup);
+  [ps.name, ps.key].forEach(function (field) {
+    field.addEventListener('input', setupChanged);
+    field.addEventListener('keydown', function (ev) {
+      if (ev.key !== 'Enter') return;
+      ev.preventDefault();
+      makeSetup();
+    });
   });
+  [ps.appTraccar, ps.appOwntracks, ps.osAndroid, ps.osIphone].forEach(function (radio) {
+    radio.addEventListener('change', setupChanged);
+  });
+  ps.clear.addEventListener('click', function () {
+    clearSetup(false);
+    ps.name.value = '';
+    psSay('Cleared.', 'ok');
+  });
+  ps.copy.addEventListener('click', function () { copyField(ps.link, 'Setup link copied.', psSay); });
 
   setInterval(tickAges, 1000);
   countNote();

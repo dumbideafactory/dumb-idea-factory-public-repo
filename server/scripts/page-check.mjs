@@ -215,6 +215,49 @@ async function lookAt(browser, url, size, { ready, act } = {}) {
   return found;
 }
 
+/** Type the admin mock's key in and wait for the status. */
+async function signIn(page) {
+  await page.fill("#key", MOCK_ADMIN_KEY);
+  await page.press("#key", "Enter");
+  // The status is shown once it has come back.
+  await page.waitForSelector("#summary:not([hidden])", { timeout: READY_MS });
+}
+
+/** A made-up upload key for the maker; no request may carry it. */
+const SETUP_KEY = "page-check-upload-key-0123456789abcdef";
+
+/**
+ * Make one phone's setup code on the operator page. Throws (a problem for lookAt) when the code
+ * is not drawn, the link is not the app's, the page scrolls sideways, or the key leaves the page.
+ */
+async function setUpPhone(page, app, os) {
+  const leaks = [];
+  page.on("request", (r) => {
+    if (r.url().includes(SETUP_KEY) || (r.postData() ?? "").includes(SETUP_KEY)) leaks.push(`${r.method()} ${r.url()}`);
+  });
+  await signIn(page);
+  await page.click("#ps-summary");
+  await page.check(`#ps-app-${app}`);
+  await page.check(`#ps-os-${os}`);
+  await page.fill("#ps-name", "van-rear");
+  await page.fill("#ps-key", SETUP_KEY);
+  await page.click("#ps-make");
+  await page.waitForSelector("#ps-qr svg path", { timeout: READY_MS });
+  const got = await page.evaluate(() => ({
+    link: document.getElementById("ps-link").value,
+    open: document.getElementById("ps-open").getAttribute("href"),
+    steps: document.querySelectorAll("#ps-steps li").length,
+    wide: document.documentElement.scrollWidth - window.innerWidth,
+    origin: location.origin,
+  }));
+  const want = app === "traccar" ? `${got.origin}/api/track/traccar/${SETUP_KEY}?id=van-rear&` : "owntracks:///config?inline=";
+  if (!got.link.startsWith(want)) throw new Error(`the setup link begins ${JSON.stringify(got.link.slice(0, 60))}, not ${JSON.stringify(want)}`);
+  if (app === "traccar" && !got.open.startsWith("org.traccar.client://config?url=")) throw new Error(`the Open link is ${JSON.stringify(got.open.slice(0, 40))}`);
+  if (got.steps < 4) throw new Error(`only ${got.steps} steps are shown`);
+  if (got.wide > 0) throw new Error(`the page scrolls sideways by ${got.wide} px`);
+  if (leaks.length > 0) throw new Error(`a request carried the upload key: ${leaks[0]}`);
+}
+
 /** Every page of one pass: [{ name, problems }]. */
 async function checkPass(browser, pass, only, say) {
   const dev = await startDev(pass.env);
@@ -233,19 +276,15 @@ async function checkPass(browser, pass, only, say) {
     if (!only) {
       // Framed by a host page, as a team's website shows it.
       pages.push({ name: "live, framed", url: `${dev.base}/embed?scenario=live`, size: "desktop" });
-      // The operator page, with its key typed in: the mock's status, phones and buttons.
-      pages.push({
-        name: "operator page",
-        url: `${dev.base}/track/admin.html`,
-        size: "desktop",
-        ready: "#key",
-        act: async (page) => {
-          await page.fill("#key", MOCK_ADMIN_KEY);
-          await page.press("#key", "Enter");
-          // The status is shown once it has come back.
-          await page.waitForSelector("#summary:not([hidden])", { timeout: READY_MS });
-        },
-      });
+      // The operator page, with its key typed in: the mock's status, phones and buttons; at both
+      // sizes, as it is used from a phone in the car too.
+      for (const size of ["desktop", "phone"]) {
+        pages.push({ name: `operator page, ${size}`, url: `${dev.base}/track/admin.html`, size, ready: "#key", act: signIn });
+      }
+      // Its "Set up a phone" maker, for each app and phone, at both sizes.
+      for (const [app, os, size] of [["traccar", "android", "phone"], ["owntracks", "android", "phone"], ["owntracks", "iphone", "desktop"], ["traccar", "iphone", "desktop"]]) {
+        pages.push({ name: `operator page, set up a phone: ${app} on ${os}, ${size}`, url: `${dev.base}/track/admin.html`, size, ready: "#key", act: (page) => setUpPhone(page, app, os) });
+      }
     }
     for (const p of pages) {
       const problems = await lookAt(browser, p.url, p.size, p);
