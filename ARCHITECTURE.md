@@ -40,6 +40,8 @@ Other pages:
 - **The app's build path for a new team has not been tested end to end** since the code was split
   from its first, private setup.
 - **Android has not been built.** The code has Android settings, but no Android build has been made.
+  Android phones can report through OwnTracks or Traccar Client, which have not yet been tried on
+  a real Android phone.
 
 ## The parts
 
@@ -57,7 +59,7 @@ Other pages:
 | What the public sees | `server/src/livePublic.ts` | Builds the public answers, field by field |
 | The plan | `server/src/livePlan.ts`, `server/data/track-plan.json` | The routes, the stops and the plan time, re-timed by the settings |
 | The public page | `server/public/track/index.html`, `track.js` | Plain JavaScript, no build step; the map is MapLibre GL JS in `vendor/` |
-| The operator page | `server/public/track/admin.html`, `admin.js` | Approves phones, sets the start and the finish, hides the car |
+| The operator page | `server/public/track/admin.html`, `admin.js`, `phone-setup.js` | Approves phones, sets the start and the finish, hides the car, and makes the setup codes for OwnTracks and Traccar Client (the QR code library is in `vendor/`) |
 | The tools | `server/scripts/` | The operator's command-line tools, and the script that draws the route lines |
 | The settings | `server/.env.example` | Every main setting of the server, explained |
 

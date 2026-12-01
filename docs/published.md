@@ -45,7 +45,8 @@ In the tables below, **run** means "only while a run is on the public page": the
 
 A hide by the operator covers only the time it is on. The phones go on sending. After `show`, the
 road driven during the hide is on the map again. To keep a stretch off the map for good, switch
-Share live off on every phone in the car: a phone records nothing while its own switch is off. The
+Share live off on every phone with the app, and stop tracking on every phone with OwnTracks or
+Traccar Client: a phone records nothing while its own switch is off, or its tracking stopped. The
 map then joins the two ends with a line along the planned road.
 
 ## The four settings

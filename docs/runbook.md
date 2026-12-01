@@ -110,10 +110,16 @@ door instead, and the demo then sets the start and the drivers as you would for 
 
 ### Days before: approve the phones
 
-1. On each phone, install the app built for your server, or OwnTracks or Traccar Client.
-   [phones.md](phones.md) says how to set up each of them.
-2. On each phone: location **Always** and **Precise**, low-power mode off, date and time set
-   automatically, mobile data allowed for the app, background refresh on.
+1. On each phone, install the app built for your server, or OwnTracks or Traccar Client. On an
+   Android phone, use Traccar Client or OwnTracks: the project's app has no Android build.
+   [phones.md](phones.md) says how to set up each of them. The operator page's **Set up a
+   phone** section makes a QR code that sets up either app in one go.
+2. On each phone: location **Always** (on Android, **Allow all the time**) and **precise**, date
+   and time set automatically, and mobile data allowed for the app. On an iPhone, Low Power Mode
+   off and Background App Refresh on. On Android, the app's battery use **Unrestricted**, the app
+   on none of the phone maker's sleep lists, and Data Saver off
+   ([phones.md](phones.md#on-every-phone-with-owntracks-or-traccar-client)). An Android phone has
+   not yet been tried on a real run: rehearse with it from start to finish.
 3. In the app, switch **Share live** on. The trip panel says "Waiting for approval", with a
    six-character code. OwnTracks and Traccar Client report as soon as they are set up.
 4. Find the phone by its code:
@@ -379,8 +385,9 @@ node server/scripts/track-admin.mjs set driver=Scott
 | Hide the car, then show it again | `hide`, then `show` |
 
 `hide` covers only the time it is on. The phones go on sending, and after `show` the road driven
-meanwhile appears. To keep a stretch off the map for good, switch Share live off on every phone in
-the car. A phone records nothing while its own switch is off.
+meanwhile appears. To keep a stretch off the map for good, switch Share live off on every phone
+with the app, and stop tracking on every phone with OwnTracks or Traccar Client. A phone records
+nothing while its own switch is off, or its tracking stopped.
 
 ### The finish
 
@@ -565,7 +572,9 @@ is silent.
 
 - No signal. The app keeps about eight hours of positions and sends them when it can. The page then
   fills in the path.
-- The app was closed, or its location permission is not "Always", or low-power mode stopped it.
+- The app was closed, or its location permission is not "Always" (on Android, "Allow all the
+  time"), or low-power mode stopped it. On Android, the phone maker's battery saving can stop an
+  app that is not on its list of apps never to put to sleep.
 - The phone is off, or its battery is flat.
 - No run is going on that phone. A phone records nothing without a run of its own.
 - The app was deleted and installed again. It has a new device id, so it is a new phone, waiting for

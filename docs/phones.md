@@ -33,6 +33,23 @@ other. Without it they answer 503, and the phones keep what they have.
 Below, `YOUR-SERVER` stands for your server's address, such as `tracker.example.org`.
 `THE-UPLOAD-KEY` stands for the value of `TRACK_INGEST_KEY`.
 
+## Set up a phone from the operator page
+
+The operator page (`/track/admin.html`) has a **Set up a phone** section. Pick the app and the
+kind of phone, type the phone's name, paste the upload key, and press **Make the code**. It
+shows:
+
+- a QR code and a link that set the app up in one go;
+- an **Open in the app** button, for when the operator page is open on that same phone;
+- the steps to take on the phone, and the settings to type by hand if the code cannot be used.
+
+The key stays on the page: it is not sent to the server, and not stored. The code and the link
+hold it, so show them to the crew only, and press **Clear** after. Open the operator page at the
+address the phones will use: a phone cannot reach `127.0.0.1` or `localhost`.
+
+These links have not been tried on a real phone yet. If a step does not match what the phone
+shows, type the settings by hand, as the sections below give them.
+
 ## OwnTracks
 
 ### Its settings
@@ -43,14 +60,15 @@ These are the app's connection settings, as `server/src/liveBridge.ts` gives the
 | --- | --- |
 | Mode | HTTP |
 | URL | `https://YOUR-SERVER/api/track/owntracks` |
-| Authentication | On |
+| Authentication | On, on an iPhone. Android has no such switch: it signs in whenever a user name and a password are set. |
 | User name | A name of your own, different on every phone, such as `van-front`. Required: without one the server answers 401. |
 | Password | `THE-UPLOAD-KEY` |
 | Device ID | Anything, such as `phone`. Keep it once the phone is approved: a new name is a new phone. |
 | Tracker ID | Any two letters |
 | Encryption key | Empty. The server cannot read an encrypted message. |
 | Monitoring | Move. The other modes go quiet while the car stands. |
-| On an iPhone only | `locatorInterval` 10 and `locatorDisplacement` 500, in the iPhone's Settings, under OwnTracks: a position every 10 seconds. Android in Move mode asks for a fix every 10 seconds by itself. |
+| On an iPhone | `locatorInterval` 10 and `locatorDisplacement` 500, in the iPhone's Settings, under OwnTracks: a position every 10 seconds. |
+| On Android | Nothing more: Move mode asks for a fix every 10 seconds (`moveModeLocatorInterval` 10, its default). |
 
 Put the user name and the password in the app's own fields, not in the URL.
 
@@ -67,21 +85,27 @@ name tells the phones apart, so each phone needs its own.
 
 ### All the settings in one link
 
-Save this as `phone.otrc`, with your own values:
+The operator page makes this link for you. To make it by hand, save this as `phone.otrc`, with
+your own values:
 
 ```
 {"_type":"configuration","mode":3,"url":"https://YOUR-SERVER/api/track/owntracks","auth":true,
  "username":"van-front","password":"THE-UPLOAD-KEY","deviceId":"phone","tid":"VF",
- "monitoring":2,"locatorInterval":10,"locatorDisplacement":500}
+ "monitoring":2,"moveModeLocatorInterval":10,"locatorInterval":10,"locatorDisplacement":500,
+ "pegLocatorFastestIntervalToInterval":true}
 ```
 
-Then make the link:
+Then make the link. The `sed` writes `+`, `/` and `=` as their `%` codes: OwnTracks for Android
+reads a `+` in the link as a space, and a key with a `~` in it can put a `+` in the Base64.
 
 ```
-echo "owntracks:///config?inline=$(openssl enc -a -A -in phone.otrc)"
+echo "owntracks:///config?inline=$(openssl enc -a -A -in phone.otrc | sed -e 's/+/%2B/g' -e 's|/|%2F|g' -e 's/=/%3D/g')"
 ```
 
 Open the link on the phone. The link holds the key: send it to the crew only.
+
+On Android, OwnTracks 2.6.0 and later loads no settings from a link or a file until you switch
+that on, in OwnTracks, Settings, Advanced. The link cannot switch it on.
 
 ### Try it without a phone
 
@@ -115,17 +139,21 @@ These are the app's settings, as `server/src/liveBridge.ts` gives them:
 | Distance (meters) | 0 |
 | Advanced settings: Stop detection | Off. With it on, the app goes quiet while the car stands. |
 | Advanced settings: Offline buffering | On, as it comes |
+| Advanced settings: Wake lock | On, on Android: positions keep coming with the screen off |
 | Continuous tracking | On, on the main screen |
 
 Or set it all with one QR code, which the app's own scanner reads (Settings, the QR symbol).
-Make the code from this address:
+The operator page draws it ([Set up a phone from the operator page](#set-up-a-phone-from-the-operator-page)).
+To make it yourself, make the code from this address:
 
 ```
-https://YOUR-SERVER/api/track/traccar/THE-UPLOAD-KEY?id=van-rear&accuracy=highest&interval=10&distance=0&stop_detection=false&buffer=true
+https://YOUR-SERVER/api/track/traccar/THE-UPLOAD-KEY?id=van-rear&accuracy=highest&interval=10&distance=0&angle=0&heartbeat=0&stop_detection=false&buffer=true&wakelock=true
 ```
 
-The address holds the key. Make the QR code with a tool on your own computer, not on a website,
-and show it to the crew only.
+Scan it with the app's own scanner, never the phone's camera: the camera would open the address,
+key and all, in a browser. The scanner makes the name in it, `van-rear`, the phone's device
+identifier. The address holds the key: make the code on the operator page or with a tool on your
+own computer, never on a website, and show it to the crew only.
 
 ### Why the key is in the address
 
@@ -150,9 +178,52 @@ The `X-Track-Result` header says what became of it, as for OwnTracks.
 
 ## On every phone with OwnTracks or Traccar Client
 
-- Location: "Always" (or "Allow all the time"), and precise.
-- Battery saving: off for the app.
+On an iPhone:
+
+- Location: "Always", with Precise Location on.
+- Background App Refresh on for the app, and Low Power Mode off.
 - The phone on a charger.
+
+On an Android phone:
+
+- Location: "Allow all the time", with "Use precise location" on. Android offers "Allow all the
+  time" only on the app's own settings page: Settings, Apps, the app, Permissions, Location.
+- Notifications allowed: the app shows one while it tracks. Traccar Client may also ask for
+  physical activity: allow it.
+- Battery use "Unrestricted" for the app: Settings, Apps, the app, Battery.
+- The app on none of the phone maker's sleep lists. On a Samsung, add it to "Never sleeping
+  apps". On a Xiaomi, turn Autostart on and set its battery saver to "No restrictions". On a
+  OnePlus, set it to "Don't optimize". A system update can set these back: check them again
+  before the run.
+- Data Saver off, or the app allowed to use data while it is on.
+- The phone on a charger.
+
+## Android phones
+
+Not yet tried on a real Android phone. The two apps' Android versions send what the server's
+doors expect, as their source code shows and the tests check (`server/src/liveBridge.test.ts`),
+but nobody has yet put a car on the map with one. Try it in a rehearsal before the day
+([runbook.md](runbook.md)).
+
+Which app: Traccar Client. It reads its setup from a QR code with its own scanner, has no switch
+to find first, runs a location service made for tracking, can keep the phone awake, and keeps
+positions while there is no network. OwnTracks works too, after the step at the end of
+[All the settings in one link](#all-the-settings-in-one-link). The project's own app has no
+Android build ([The project's own app](#the-projects-own-app)).
+
+Pausing from the car: these apps have no Share live switch. Ask the operator to press **Hide**, or
+stop tracking on the phone: in Traccar Client, tracking off on its main screen; in OwnTracks,
+Quiet or Manual mode. A phone that stops tracking sends nothing: the page shows where the car was
+last seen, and after a while that the signal is lost.
+
+A phone approved late: inside the public window the server tells a phone that is not approved to
+keep its positions (503), and both apps send them again by themselves. Traccar Client tries again
+after 5 seconds and then less often, up to every 5 minutes; OwnTracks for Android doubles its wait,
+up to every 2 minutes. So positions can take that long to appear after the approval. Outside the
+window they are let go.
+
+On Android, changing OwnTracks' URL or user name later throws away the positions not yet sent,
+and makes a new phone for the server. Set them once.
 
 ## What the operator does for these two apps
 
@@ -415,7 +486,9 @@ server answers the app with 200 but acknowledges nothing, so the app keeps its f
 ### OwnTracks and Traccar Client
 
 These apps keep what they could not send by themselves. In Traccar Client, that is Offline
-buffering. How much each app holds is up to that app.
+buffering. How much each app holds is up to that app. Neither reads the `Retry-After` header:
+Traccar Client waits 5 seconds and then longer, up to 5 minutes, between tries, and OwnTracks for
+Android doubles its wait up to 2 minutes.
 
 The doors answer in a way these apps understand (`server/src/liveHttp.ts`):
 

@@ -1,6 +1,6 @@
 {
   "name": "cannonballtracker-server",
-  "version": "1.0.18",
+  "version": "1.0.19",
   "private": true,
   "type": "module",
   "description": "Local proxy that holds flight-API keys and serves normalized aircraft data to the CannonballTracker app.",
