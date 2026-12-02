@@ -4,8 +4,11 @@ The tracker ships with one drive: New York to Los Angeles, on three routes. If y
 or finishes somewhere else, or drives other roads, this page shows how to give the tracker your
 own drive. You write a short file, run one command, and set one setting on your server.
 
-You need the repository on your computer and Node.js, as in [quick-start.md](quick-start.md).
-The command asks a public map server for the roads, so your computer must be online.
+**What it takes.** Someone on the team with a computer, Node.js, the command line and a copy of
+the code, as in [quick-start.md](quick-start.md). An AI assistant can talk them through it. The
+command asks a public map server for the roads, so the computer must be online. Your server is
+then made from your own copy of the code on GitHub, which needs a free GitHub account
+([step 5](#5-put-it-on-your-server)). Do this before you make your server, if you can.
 
 ## 1. Find the positions of your places
 
@@ -108,7 +111,7 @@ The answers of the map server are kept in `server/.route-cache`, so the command 
 again as often as you like; it only asks for what changed. `--dry-run` checks without writing.
 `--help` lists the rest.
 
-## 4. Try it, then use it
+## 4. Try it
 
 See the plan in words, with your departure, plan time and stops (all three are the usual
 settings, [settings.md](settings.md#the-run)):
@@ -120,17 +123,49 @@ node server/scripts/track-plan.mjs TRACK_PLAN_FILE=data/team-plan.json TRACK_DEP
 `TRACK_STOPS` places your stops by mile on your own route: the miles are the ones the command
 printed.
 
-To use it on your server:
+## 5. Put it on your server
 
-1. Commit `server/data/team-plan.json` (and your `team-route.json`, to make it again later),
-   and push it to the copy of the repository your server is built from.
-2. Add the setting `TRACK_PLAN_FILE` with the value `data/team-plan.json`
-   ([hosting.md](hosting.md) says where settings go on Render).
-3. After the deploy, `node server/scripts/track-admin.mjs plan` shows the plan the server runs.
+Your server is built from a copy of the code on GitHub, and the plan file has to be in that copy.
+A server made with the Deploy to Render button is built from the project's own copy, which you
+cannot change. So make your server from a copy of your own, a fork. This path has not been tried
+from start to finish yet: rehearse it.
+
+**If you have not made your server yet:**
+
+1. Sign in to GitHub (a free account), open
+   <https://github.com/dumbideafactory/dumb-idea-factory-public-repo>, press **Fork**, then
+   **Create fork**. Your copy is now at
+   `https://github.com/YOUR-NAME/dumb-idea-factory-public-repo`, with your GitHub name in place
+   of `YOUR-NAME`.
+2. On your copy's page, open the folder `server`, then `data`. Press **Add file**, then
+   **Upload files**, drop in `team-plan.json` and `team-route.json` from your computer's
+   `server/data` folder, and press **Commit changes**.
+3. Follow [start-here.md](start-here.md) as written, except in step 2: in place of the button,
+   open this address, with your GitHub name in place of `YOUR-NAME`:
+
+   ```
+   https://render.com/deploy?repo=https://github.com/YOUR-NAME/dumb-idea-factory-public-repo
+   ```
+
+4. In start-here step 6, also add the setting `TRACK_PLAN_FILE` with the value
+   `data/team-plan.json`. `TRACK_PLAN_ROUTE` takes your own route's short name, or leave it out
+   for the first route in your file. Place `TRACK_STOPS` by the miles the command printed.
+
+**If your server already runs from the project's copy,** it cannot see your file. Make a new
+server from your fork as above, then delete the old one in Render (**Settings**, at the bottom).
+The new server has a new address, so set the phones up again on it. Do it before the phones are
+set up if you can.
+
+**To change the plan later,** make it again, upload the new `team-plan.json` to the same folder
+of your copy, then press **Manual Deploy**, then **Deploy latest commit**, in Render. Never in the
+week of the run.
+
+With the command line, `node server/scripts/track-admin.mjs plan` shows the plan the server
+runs. Someone who uses Git can commit and push the two files instead of uploading them.
 
 **What is public.** The page shows both ends and every route line to anyone, at all times, as
-it does for the plan that ships ([published.md](published.md)). So does the plan file in a public
-repository. Put the start at a corner or a landmark near you rather than your front door if you
+it does for the plan that ships ([published.md](published.md)). So does the plan file in your
+fork: a fork of this repository is public too. Put the start at a corner or a landmark near you rather than your front door if you
 would rather not show it.
 
 ## Times, and what is still New York to Los Angeles
@@ -142,9 +177,10 @@ would rather not show it.
   zone line, and outside the lower 48 it is wrong.
 - **The operator's tools** (`track-admin.mjs`, the operator page, the preflight and the watcher)
   still tell times on Eastern and Pacific clocks.
-- **The project's own phone app** still measures the distance left to its own finish, in
-  Redondo Beach. The GPS apps (OwnTracks, Traccar Client) know nothing of the route, so they work
-  for any drive.
+- **Route Manager**, the project's own phone app, still works on three routes from New York to
+  Los Angeles and measures the distance left to its own finish, in Redondo Beach
+  ([route-manager.md](route-manager.md)). Its Share live still puts the car on your page. The GPS
+  apps (OwnTracks, Traccar Client) know nothing of the route, so they work for any drive.
 
 ## Where the roads come from
 

@@ -38,6 +38,34 @@ up to use. The server works that list out from its settings on every call to `GE
 Your provider's terms may ask for more than that line: a logo, a link, or a credit on a map. Add
 what they ask for.
 
+## The route ranking
+
+Route Manager's Routes panel ranks its three New York to Los Angeles routes
+(`GET /api/route-recommendation`, `server/src/routeRisk.ts`). It scores each route on five
+things, for the time the car will pass each stretch, and the user picks how they weigh:
+**Fastest time** (traffic and weather weigh most), **Balanced** (all five the same) or
+**Police-weighted** (police reports weigh most). `ROUTE_WEIGHT_PROFILE` sets the one the server
+uses when the app names none.
+
+| What it scores | Where it comes from | Settings |
+| --- | --- | --- |
+| The routes themselves | Apple Maps, when the user builds the three routes in the app | `APPLE_MAPS_KEY_ID`, `APPLE_MAPS_TEAM_ID`, `APPLE_MAPS_PRIVATE_KEY` |
+| Police | Police aircraft near the route (ADS-B Exchange), and police reports from drivers (Waze reports) | `RAPIDAPI_KEY`; `WAZE_ENABLED=true` and `WAZE_API_KEY` |
+| Accidents and road work | TomTom and HERE incidents | `TOMTOM_KEY`, `HERE_API_KEY` |
+| Traffic | TomTom Traffic Flow (switch the product on in the TomTom account) | `TOMTOM_KEY` |
+| Weather | Visual Crossing: the usual weather for the time of year, and the forecast up to 15 days ahead | `VISUAL_CROSSING_KEY` |
+
+All but the weather come from the **route monitor**, which samples a stretch of the routes every
+minute: set `ROUTE_MONITOR_ENABLED=true`. It keeps half of each provider's hourly cap for the
+app. The ranking grows surer as samples build up: each route shows Low, Med or High, and it
+takes days of sampling to reach High. So switch the monitor on well before the run. A part
+whose provider is not set up gets no samples and stays at its starting guess; without Visual
+Crossing, the weather is left out. The tunable settings are in `server/.env.example`,
+under the route monitor.
+
+The ranking is a help to plan with, not advice to break any law. Drivers obey every traffic law,
+all the way ([DISCLAIMER.md](../DISCLAIMER.md)).
+
 ## How to delete what a provider left
 
 The server keeps these counts in memory as well. It writes them back to disk at most once a minute,

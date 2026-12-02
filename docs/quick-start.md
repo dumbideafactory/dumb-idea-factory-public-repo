@@ -1,7 +1,9 @@
 # Quick start
 
 This page takes you from a fresh copy of the code to a tracker running on your own computer.
-Getting the demo running takes about ten minutes. You need no keys and no accounts.
+Getting the demo running takes about ten minutes. You need no keys and no accounts, but you do
+need a command line. Not a programmer? [start-here.md](start-here.md) sets up your team's
+tracker without one, and https://track.dumbideafactory.com/ shows a finished run.
 
 ## What you need
 
@@ -68,7 +70,7 @@ Options go after `--`, so that npm passes them on:
 | `--port <n>` | Serves on another port. The default is 8787, so use this when `npm run dev` or another server already listens there. |
 | `--leave-in <s>` | The car leaves this many seconds after the start, instead of 120. |
 | `--speedup <n>` | The drive runs n times faster than real time. The default makes it last about 20 minutes. A computer that cannot keep up says so. |
-| `--bridge` | Sends the drive through the door for OwnTracks (`POST /api/track/owntracks`) instead of the app's route. The demo then sets the start and each driver through the operator's endpoint, as the operator does for such a phone. [phones.md](phones.md) explains the doors. |
+| `--bridge` | Sends the drive through the door for OwnTracks (`POST /api/track/owntracks`) instead of the app's route. The demo then sets the start and each driver through the operator's endpoint, as the operator does for such a phone. [phones-reference.md](phones-reference.md) explains the doors. |
 | `--ci` | A fast drive, then a check: the public feed must say the run finished after the whole route, with the drivers in order. Exit code 0 when it does, 1 when not. CI runs it. |
 
 For example:
@@ -313,7 +315,7 @@ server by itself. For another server, copy `app/.env.example` to `app/.env.local
 Two limits of Expo Go:
 
 - It cannot track in the background. The app sends its position only while it is open on the
-  screen. A real run needs an installed build of the app ([phones.md](phones.md)).
+  screen. A real run needs an installed build of the app ([route-manager.md](route-manager.md)).
 - It runs one SDK at a time. If it says "Project is incompatible with this version of Expo Go",
   read "The app" in [AGENTS.md](../AGENTS.md).
 

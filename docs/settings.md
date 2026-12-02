@@ -99,7 +99,7 @@ and set `TRACK_PLAN_FILE`; these settings then work on it the same way.
 | `TRACK_DEPART` | When you leave: the clock time, then the zone's offset from UTC. New York is `-04:00` from March to early November, and `-05:00` in winter. You may end it with `Z` for UTC instead. | None. The page shows the plan that ships, marked "Sample plan", and shows no run. | `2030-05-01T01:30:00-04:00` |
 | `TRACK_PLAN_ROUTE` | The route you plan to drive, by its short name: `central`, `northern` or `southern` in the plan that ships, your own in a plan of your own. In any case. | The plan file's own plan route: central in the plan that ships. | `northern` |
 | `TRACK_PLAN_HOURS` | Your plan time, door to door, stops included: hours (`36.5`) or hours and minutes (`36:30`). | The plan file's own. | `36:30` |
-| `TRACK_STOPS` | Your planned stops on the plan route, as `mile:minutes`, separated by commas. `none` means no stops. | The plan file's own stops. | `466:12, 942:12, 1418:12` |
+| `TRACK_STOPS` | Your planned stops on the plan route, as `mile:minutes`, separated by commas. `none` means no stops. The towns of the three routes that ship, with their miles, are in [start-here.md](start-here.md#the-three-routes-mile-by-mile). | The plan file's own stops. | `466:12, 942:12, 1418:12` |
 | `TRACK_PLAN_FILE` | A whole plan file of your own, instead of the one that ships: your own start, finish and routes ([your-route.md](your-route.md)). A path, or one relative to the `server/` folder. | `server/data/track-plan.json` | `data/team-plan.json` |
 
 | Setting | When it is wrong |
@@ -242,5 +242,5 @@ monitor are in [providers.md](providers.md). The tracker needs none of them.
 ## The app's settings
 
 The app is built with the server's address and key: `EXPO_PUBLIC_API_BASE_URL` and
-`EXPO_PUBLIC_API_KEY`. [phones.md](phones.md) explains them, with the settings that give the app
+`EXPO_PUBLIC_API_KEY`. [route-manager.md](route-manager.md) explains them, with the settings that give the app
 its identity.

@@ -2,7 +2,7 @@
 
 A phone sends the car's position to the tracker in one of two ways:
 
-- **The project's app** sends uploads to `POST /api/track/ingest`, in a format that is frozen.
+- **Route Manager**, the project's app, sends uploads to `POST /api/track/ingest`, in a format that is frozen.
 - **OwnTracks** or **Traccar Client**, two free GPS apps, send to doors made for them. The server
   turns what they send into the same uploads.
 
@@ -205,7 +205,7 @@ These are part of the frozen contract:
   `h = Math.imul(h, 0x01000193) >>> 0`. The code is the first 6 hex digits of `h`, padded to 8, in
   capitals. The id `abcdefghijklmnop` gives `068BB1`. Tests on both sides pin that example.
 
-The project's app also keeps these habits (`app/src/cannonballUplink.ts`). They are not part of
+Route Manager also keeps these habits (`app/src/cannonballUplink.ts`). They are not part of
 the contract:
 
 - It takes a fix every `sampleS` seconds (5) and sends every `flushS` seconds (10). With nothing to
@@ -216,7 +216,7 @@ the contract:
 
 ## The doors for OwnTracks and Traccar Client
 
-Two free GPS apps can report instead of the project's app:
+Two free GPS apps can report instead of Route Manager:
 
 - **OwnTracks**, in its HTTP mode, on iPhone and Android.
 - **Traccar Client**, on iPhone and Android.
@@ -364,8 +364,9 @@ Start button.
 
 ### Setting up a phone
 
-[phones.md](phones.md) gives each app's settings, a link or a QR code that sets them all at once
-(the operator page makes both), and a `curl` command that tries a door without a phone. `X-Track-Result` in the answer says what
+[phones.md](phones.md) gives each app's settings and the QR code of the operator page.
+[phones-reference.md](phones-reference.md) makes the link by hand, and has a `curl` command that
+tries a door without a phone. `X-Track-Result` in the answer says what
 became of the message.
 
 A phone that is not approved gets `503 not approved` while the public window is open, and `200`

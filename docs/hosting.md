@@ -41,7 +41,7 @@ On Render, a disk needs a paid instance type.
 | --- | --- | --- |
 | `TRACK_ADMIN_KEY` | The operator page and tools, preview links, and the check of the provider keys. Nothing else. | The operator. Never a phone. |
 | `TRACK_INGEST_KEY` | Uploads, and nothing else. | Phones on OwnTracks or Traccar Client. Optionally, builds of the app that only send positions. |
-| `API_ACCESS_KEY` | The API, with its paid look-ups, and uploads. | The project's app, which has it built in. Anyone who has the app can read it out. |
+| `API_ACCESS_KEY` | The API, with its paid look-ups, and uploads. | Route Manager, which has it built in. Anyone who has the app can read it out. |
 
 Make each key with this command, once per key:
 
@@ -70,7 +70,7 @@ Which keys you need:
 | --- | --- |
 | Any tracker | `TRACK_ADMIN_KEY` |
 | Phones on OwnTracks or Traccar Client | `TRACK_INGEST_KEY` |
-| The project's app | `API_ACCESS_KEY`, the same value the app is built with ([phones.md](phones.md)) |
+| Route Manager | `API_ACCESS_KEY`, the same value the app is built with ([route-manager.md](route-manager.md)) |
 
 A deployed server with neither `API_ACCESS_KEY` nor `TRACK_INGEST_KEY` refuses every upload
 with 503. The phones then keep their positions until it has a key.
@@ -237,11 +237,14 @@ You pay the host for two things:
   disk needs a paid instance type.
 - **The persistent disk.** The example asks for 1 GB.
 
-Prices change, so this page quotes none. See Render's current price list at
-<https://render.com/pricing>.
+In 2026 Render listed the `starter` plan at $7 a month and disks at $0.25 per GB a month, so
+this setup came to about $7.25 a month, billed by the second while the service exists. Prices
+change: see Render's current price list at <https://render.com/pricing>. Deleting the service
+stops the bill, and takes the public page, with its results, down with it.
 
 The paid data services cost extra, each under its own terms ([providers.md](providers.md)). The
-tracker needs none of them.
+tracker needs none of them. Route Manager also needs the Apple Developer Program, $99 a year
+([route-manager.md](route-manager.md)).
 
 ## Other hosts
 

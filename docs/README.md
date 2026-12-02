@@ -16,11 +16,12 @@ Read them in this order.
 | --- | --- |
 | [start-here.md](start-here.md) | The setup for a team, with no coding: the Deploy to Render button, the keys, the phones, the run's settings, run day. |
 | [setup-with-ai.md](setup-with-ai.md) | A message to paste into an AI assistant, so it walks you through the setup. Keeping the keys out of the chat. |
-| [quick-start.md](quick-start.md) | From a fresh copy of the code to the demo on your own computer. What to look at. Running the server and the app while you work on them. |
+| [quick-start.md](quick-start.md) | Needs a command line. From a fresh copy of the code to the demo on your own computer. What to look at. Running the server and the app while you work on them. |
 | [hosting.md](hosting.md) | Your own server on Render, with a persistent disk: the keys, the health check, an address of the page's own, deploys, and what it costs. What any other host must give. |
-| [your-route.md](your-route.md) | Only if you do not drive New York to Los Angeles: your own start, finish and routes, in a short file and one command. |
+| [your-route.md](your-route.md) | Only if you do not drive New York to Los Angeles: your own start, finish and routes, in a short file and one command, and a server made from your own fork. |
 | [settings.md](settings.md) | Every setting of your run: the keys, the departure, route, plan time and stops, what the page shows, hosts and proxies. What happens when one is wrong. |
-| [phones.md](phones.md) | The three ways to put a phone on the map: OwnTracks, Traccar Client and the project's own app. Setting up a phone from the operator page, Android phones included. Building the app. Approving a phone. What a phone keeps when it cannot reach the server. |
+| [phones.md](phones.md) | Setting up the phones: OwnTracks, Traccar Client or Route Manager. A QR code from the operator page, or the settings by hand, Android phones included. What the operator does for the GPS apps. Approving a phone. |
+| [route-manager.md](route-manager.md) | Route Manager, the crew app: what it does, why it is not in the App Store, what building it takes, and the build itself. |
 | [embedding.md](embedding.md) | Putting the page on your website in a frame: the addresses, the sizes that work, the "Full screen" link, the CORS header, and what a host page must not do. |
 | [runbook.md](runbook.md) | Run day: the weeks and days before, the day itself, and after. What can go wrong, each as symptom, cause and fix. |
 
@@ -31,6 +32,7 @@ Read them in this order.
 | [providers.md](providers.md) | The data services the server can use: their accounts, keys and terms, and how to delete what they left. |
 | [published.md](published.md) | What the tracker publishes: every field of `feed.json`, `plan.json`, `path.json` and `/track/health`, and what keeps each one back. |
 | [privacy.md](privacy.md) | What the code collects, where it goes and how long it stays. A privacy notice to adapt, how to delete the data, and answers for Apple's App Store privacy questions. A template, not legal advice. |
+| [phones-reference.md](phones-reference.md) | The phones in detail: where each app sends and with which key, tests from a command line, and what a phone keeps when it cannot reach the server. |
 | [protocol.md](protocol.md) | How a phone reports: the frozen upload format, the server's answers, and the doors for OwnTracks and Traccar Client. |
 | [ARCHITECTURE.md](../ARCHITECTURE.md) | How the app, the proxy and the tracker are built, and why. |
 
