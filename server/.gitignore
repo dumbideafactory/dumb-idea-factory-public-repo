@@ -3,3 +3,5 @@ node_modules/
 dist/
 *.log
 .data/
+# The map server's answers kept by scripts/team-route.mjs
+.route-cache/

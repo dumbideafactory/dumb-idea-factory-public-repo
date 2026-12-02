@@ -283,6 +283,7 @@ Each tool explains itself: `node server/scripts/<tool> --help`.
 | `track-log.mjs` | Turns a stored log into GPX, CSV and a timeline. |
 | `track-page-dev.mjs` | The page with made-up data, as `npm run demo:page` runs it. |
 | `route-geometry.mjs` | Draws the plan's route lines from OpenStreetMap data. |
+| `team-route.mjs` | Makes a plan of your own start, finish and routes ([your-route.md](your-route.md)). |
 
 ## Work on the app
 

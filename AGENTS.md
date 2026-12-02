@@ -34,7 +34,8 @@ the project is `CannonballTracker` (`cannonballtracker`, `cannonball-tracker`).
   step. `vendor/` holds MapLibre GL JS, and the QR code library of the operator page.
 - `server/scripts/`: the operator's tools (`track-admin.mjs`, `track-preflight.mjs`,
   `track-watch.mjs`), `replay-track.mjs` (sends a sample drive to a tracker on your own
-  computer) and `route-geometry.mjs` (draws the route lines from OpenStreetMap data).
+  computer), `route-geometry.mjs` (draws the route lines from OpenStreetMap data) and
+  `team-route.mjs` (a whole plan from a team's own start, finish and towns).
 - `server/data/`: the aircraft lists, the plan file and the route via points. See
   [NOTICE.md](NOTICE.md) for their licences.
 - `server/.env.example`: the server's main settings, explained. `app/.env.example`: the
@@ -79,7 +80,8 @@ node tools/repo-check/check.mjs commits --range origin/main..HEAD
    `liveGuard.test.ts`, `liveSanitize.test.ts`, `liveResult.test.ts` and
    `api.integration.test.ts`. A change to a rule is a pull request of its own.
 4. **The plan's lines come only from OpenStreetMap data**, drawn with
-   `server/scripts/route-geometry.mjs`. Never from a commercial directions service.
+   `server/scripts/route-geometry.mjs` or `server/scripts/team-route.mjs`. Never from a
+   commercial directions service.
 
 ## Data
 

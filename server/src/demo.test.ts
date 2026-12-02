@@ -157,7 +157,8 @@ describe("the demo's pieces (scripts/demo.mjs)", () => {
   const DEPART = Date.UTC(2026, 11, 1, 3, 15);
 
   test("options: the defaults, and each one checked", () => {
-    assert.deepEqual(demo.parseArgs([]), { port: 8787, speedup: null, leaveInS: null, bridge: false, ci: false, help: false });
+    assert.deepEqual(demo.parseArgs([]), { port: 8787, speedup: null, leaveInS: null, bridge: false, ci: false, help: false, plan: null });
+    assert.equal(demo.parseArgs(["--plan", "data/team-plan.json"]).plan, "data/team-plan.json");
     assert.deepEqual(demo.parseArgs(["--port", "9000", "--speedup", "300", "--leave-in", "5", "--bridge", "--ci"]), {
       port: 9000,
       speedup: 300,
@@ -165,6 +166,7 @@ describe("the demo's pieces (scripts/demo.mjs)", () => {
       bridge: true,
       ci: true,
       help: false,
+      plan: null,
     });
     const bad: [string[], RegExp][] = [
       [["--port", "0"], /--port must be a whole number from 1 to 65535/],

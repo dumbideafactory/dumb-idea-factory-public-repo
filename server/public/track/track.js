@@ -160,6 +160,9 @@
   /** Wall-clock parts of an instant in zone 'et', 'pt' or 'local'. */
   function parts(ms, zone) { return Lib.clockParts(ms, zone, FMT[zone]); }
 
+  /** ' ET' after a clock of zone 'et' (the start's), ' PT' after one of 'pt' (the finish's): the plan's own zones' names. */
+  function zl(zone, ms) { var l = Lib.zoneLabel(zone, ms); return l ? ' ' + l : ''; }
+
   function clock(ms, zone) { var p = parts(ms, zone); return p.h + ':' + p.min + ' ' + p.ap; }
   function dayClock(ms, zone) { var p = parts(ms, zone); return p.wd + ' ' + p.h + ':' + p.min + ' ' + p.ap; }
   function dateClock(ms, zone) {
@@ -548,7 +551,7 @@
         word = 'STARTS IN';
         tick = countdown((dep - now) / 1000);
         var place = S.plan && S.plan.start && S.plan.start.name ? DOT + S.plan.start.name : '';
-        where = dateClock(dep, 'et') + ' ET' + place;
+        where = dateClock(dep, 'et') + zl('et', dep) + place;
       }
     } else if (st === 'overdue') {
       word = 'ANY MINUTE NOW';
@@ -593,7 +596,7 @@
       where = placeLine(f);
       if (!where) {
         var done = [];
-        if (isNum(f.finish)) done.push('Arrived ' + dayClock(f.finish, 'pt') + ' PT');
+        if (isNum(f.finish)) done.push('Arrived ' + dayClock(f.finish, 'pt') + zl('pt', f.finish));
         if (f.speed && isNum(f.speed.avg)) done.push((done.length ? 'average ' : 'Average ') + f.speed.avg.toFixed(1) + ' mph');
         where = done.join(DOT);
       }
@@ -1040,9 +1043,9 @@
         }
         r.appendChild(doc.createTextNode(text));
       };
-      place(from, dayClock(f.start, 'et') + ' ET');
+      place(from, dayClock(f.start, 'et') + zl('et', f.start));
       r.appendChild(doc.createTextNode(' → '));
-      place(to, dayClock(f.finish, 'pt') + ' PT');
+      place(to, dayClock(f.finish, 'pt') + zl('pt', f.finish));
     }
     var nums = [];
     var miles = f.mi && isNum(f.mi.done) ? f.mi.done : f.route && isNum(f.route.totalMi) ? f.route.totalMi : null;
@@ -1079,7 +1082,8 @@
     }
     setText(el.etaLabel, label);
     setText(el.eta, eta === null ? DASH : dayClock(eta, 'pt'));
-    show(el.etaZone, eta !== null);
+    if (eta !== null) setText(el.etaZone, Lib.zoneLabel('pt', eta));
+    show(el.etaZone, eta !== null && Lib.zoneLabel('pt', eta) !== '');
 
     var sub = [];
     if (label === 'Finished') {
@@ -1098,7 +1102,7 @@
       var from = isNum(f.start) ? f.start : planDepart();
       if (from !== null) {
         var planEnd = toMinute(from + planTotalS() * 1000);
-        sub.push('plan ' + (parts(planEnd, 'pt').wd !== parts(eta, 'pt').wd ? dayClock(planEnd, 'pt') : clock(planEnd, 'pt')) + ' PT');
+        sub.push('plan ' + (parts(planEnd, 'pt').wd !== parts(eta, 'pt').wd ? dayClock(planEnd, 'pt') : clock(planEnd, 'pt')) + zl('pt', planEnd));
       }
     }
     setText(el.etaSub, sub.join(DOT));
@@ -1148,7 +1152,7 @@
     // At the wheel
     var dr = who.current;
     setText(el.driver, dr ? dr.name : DASH);
-    setText(el.driverSince, dr && f.driver && isNum(f.driver.since) ? 'since ' + clock(f.driver.since, 'et') + ' ET' : '');
+    setText(el.driverSince, dr && f.driver && isNum(f.driver.since) ? 'since ' + clock(f.driver.since, 'et') + zl('et', f.driver.since) : '');
     setText(el.avatar, dr && dr.initial ? dr.initial : DASH);
     if (el.avatar) {
       var tint = dr ? dr.color : '';
@@ -1188,9 +1192,9 @@
     // Foot: when and where it started
     var began = '';
     if (isNum(f.start)) {
-      began = 'Started ' + dayClock(f.start, 'et') + ' ET';
+      began = 'Started ' + dayClock(f.start, 'et') + zl('et', f.start);
     } else if (planDepart() !== null) {
-      began = (now < planDepart() ? 'Starts ' : 'Planned start ') + dayClock(planDepart(), 'et') + ' ET';
+      began = (now < planDepart() ? 'Starts ' : 'Planned start ') + dayClock(planDepart(), 'et') + zl('et', planDepart());
     }
     var garage = S.plan && S.plan.start ? shortName(S.plan.start.name) : '';
     setText(el.start, began && garage ? began + DOT + garage : began);
@@ -1350,8 +1354,8 @@
     var dotsAt = [];
     var past = function (mi) { return done !== null && mi <= done; };
     var endY = Y + 19;
-    var nyc = text('NYC', { x: X0, y: endY, 'text-anchor': 'start', 'font-size': 10.5, fill: done !== null ? '#e9dcc0' : '#9a9a9a' });
-    var la = text('LA', { x: X1, y: endY, 'text-anchor': 'end', 'font-size': 10.5, fill: total !== null && past(total) ? '#e9dcc0' : '#9a9a9a' });
+    var nyc = text(endLabel('start'), { x: X0, y: endY, 'text-anchor': 'start', 'font-size': 10.5, fill: done !== null ? '#e9dcc0' : '#9a9a9a' });
+    var la = text(endLabel('finish'), { x: X1, y: endY, 'text-anchor': 'end', 'font-size': 10.5, fill: total !== null && past(total) ? '#e9dcc0' : '#9a9a9a' });
     dotsAt.push({ x: X0, on: done !== null }, { x: X1, on: total !== null && past(total) });
     if (total !== null) {
       var free = X0 + nyc.w + 7;        // the next label may not start left of this
@@ -1741,6 +1745,9 @@
       S.planBusy = false;
       S.planFails = 0;
       S.plan = normalizePlan(raw);
+      // The clocks of the start and the finish follow the plan's own zones, if it names them.
+      Lib.setZones(S.plan.start && S.plan.start.zone, S.plan.finish && S.plan.finish.zone);
+      FMT = Lib.clockFormats();
       noteCredit();
       try { render(); } catch (e) { warn('render failed', e); }
       if (S.view) {
@@ -1787,6 +1794,20 @@
   }
 
   function shortName(name) { return String(name || '').split(',')[0].trim(); }
+
+  /**
+   * The short name at one end of the route bar: the plan's own (start.label, finish.label),
+   * else NYC and LA for a plan in the two zones of the plan that ships, else the end's name
+   * up to its first comma, cut to 12 letters.
+   */
+  function endLabel(which) {
+    var p = S.plan ? S.plan[which] : null;
+    if (p && typeof p.label === 'string' && p.label) return p.label.slice(0, 12);
+    var own = S.plan && S.plan.start && S.plan.finish && (typeof S.plan.start.zone === 'string' || typeof S.plan.finish.zone === 'string');
+    if (!own || !p) return which === 'start' ? 'NYC' : 'LA';
+    var n = shortName(p.name);
+    return n.length > 12 ? n.slice(0, 11) + '…' : n;
+  }
 
   /** Line weight and opacity for one route. */
   function routeLook(id) {

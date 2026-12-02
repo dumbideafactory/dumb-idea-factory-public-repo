@@ -19,7 +19,8 @@ import { fileURLToPath } from "node:url";
 import type { Reveal } from "./livePublic.js";
 import type { PlanPlace, PlanRoute, PlanStop, RouteId, TrackPlan } from "./liveTypes.js";
 
-const ROUTE_IDS = ["central", "northern", "southern"];
+/** A route id: lower-case letters, digits and dashes, starting with a letter, 1 to 24 characters. */
+export const ROUTE_ID = /^[a-z][a-z0-9-]{0,23}$/;
 /** Rounding slack, in miles, wherever a mile is compared with the route's length. */
 const MILE_SLACK = 0.5;
 
@@ -50,6 +51,10 @@ export function validateTrackPlan(p: unknown): string[] {
     const pt = p[k];
     if (!isRec(pt) || !isLat(pt.lat) || !isLon(pt.lon)) errs.push(`${k} needs lat/lon`);
     else if (!isText(pt.name)) errs.push(`${k} needs a name`);
+    else {
+      if (pt.label !== undefined && !(isText(pt.label) && pt.label.length >= 1 && pt.label.length <= 12)) errs.push(`${k}.label must be 1 to 12 characters`);
+      if (pt.zone !== undefined && !(isText(pt.zone) && knownZone(pt.zone))) errs.push(`${k}.zone must be a time zone such as America/Chicago`);
+    }
   }
   if (!Array.isArray(p.routes) || p.routes.length === 0) {
     errs.push("routes must be a non-empty array");
@@ -69,10 +74,20 @@ export function validateTrackPlan(p: unknown): string[] {
   return errs;
 }
 
+/** A time zone name that this platform's Intl knows. */
+function knownZone(name: string): boolean {
+  try {
+    new Intl.DateTimeFormat("en-US", { timeZone: name });
+    return name.length > 0;
+  } catch {
+    return false;
+  }
+}
+
 function validateRoute(r: unknown): string[] {
   if (!isRec(r)) return ["route is not an object"];
   const errs: string[] = [];
-  if (!isText(r.id) || !ROUTE_IDS.includes(r.id)) errs.push("id must be central, northern or southern");
+  if (!isText(r.id) || !ROUTE_ID.test(r.id)) errs.push("id must be 1 to 24 lower-case letters, digits or dashes, starting with a letter");
   if (!isText(r.name)) errs.push("name must be a string");
   if (!isText(r.color)) errs.push("color must be a string");
   if (!isNum(r.miles) || r.miles <= 0) return [...errs, "miles must be positive"];
@@ -607,14 +622,21 @@ function shippedPlan(): { plan: TrackPlan } | { problem: string } {
   return shipped;
 }
 
-/** "-04:00": New York's offset from UTC at an instant, by the platform's time zones. */
-function newYorkOffset(t: number): string {
-  const name = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", timeZoneName: "longOffset" }).formatToParts(t).find((p) => p.type === "timeZoneName")?.value ?? "";
+/** The zones the run is told in: the plan's own for the start and the finish, else New York and Los Angeles. */
+const START_ZONE = "America/New_York";
+const FINISH_ZONE = "America/Los_Angeles";
+const zonesOf = (plan: TrackPlan): { start: string; finish: string } => ({ start: plan.start.zone ?? START_ZONE, finish: plan.finish.zone ?? FINISH_ZONE });
+/** "New York" for the plan that ships, else the start's name up to its first comma. */
+const startPlace = (plan: TrackPlan): string => (plan.start.zone === undefined || plan.start.zone === START_ZONE ? "New York" : plan.start.name.split(",")[0].trim());
+
+/** "-04:00": a zone's offset from UTC at an instant, by the platform's time zones. */
+function zoneOffset(t: number, zone: string): string {
+  const name = new Intl.DateTimeFormat("en-US", { timeZone: zone, timeZoneName: "longOffset" }).formatToParts(t).find((p) => p.type === "timeZoneName")?.value ?? "";
   return /^GMT[+-]\d\d:\d\d$/.test(name) ? name.slice(3) : "";
 }
 
 /** "Sat, May 1, 2027, 1:30 AM EDT": a moment in one of the two zones the run is told in. */
-function clockText(t: number, zone: "America/New_York" | "America/Los_Angeles", o: { year?: boolean; date?: boolean } = {}): string {
+function clockText(t: number, zone: string, o: { year?: boolean; date?: boolean } = {}): string {
   const date: Intl.DateTimeFormatOptions = o.date === false ? { weekday: "short" } : { weekday: "short", month: "short", day: "numeric" };
   const text = new Date(t).toLocaleString("en-US", {
     timeZone: zone,
@@ -712,12 +734,13 @@ function fromEnv(env: NodeJS.ProcessEnv, opts: { serverDir?: string; now?: numbe
 
   const notes: string[] = [];
   if (changes.depart !== undefined) {
-    const at = clockText(plan.depart, "America/New_York", { year: true });
+    const zone = zonesOf(plan).start;
+    const at = clockText(plan.depart, zone, { year: true });
     if (now - plan.depart > WINDOW_AFTER_MS) notes.push(`The departure, ${at}, was more than 72 hours ago: the public page shows no new run.`);
     if (plan.depart - now > 365 * 24 * HOUR_MS) notes.push(`The departure, ${at}, is more than a year away: check the year.`);
-    const ny = newYorkOffset(plan.depart);
+    const ny = zoneOffset(plan.depart, zone);
     if (offset !== null && offset !== "Z" && ny !== "" && offset !== ny) {
-      notes.push(`You wrote ${offset}; New York is on ${ny} that day, so the departure is ${clockText(plan.depart, "America/New_York", { date: false }).replace(/^\w+ /, "")} there.`);
+      notes.push(`You wrote ${offset}; ${startPlace(plan)} is on ${ny} that day, so the departure is ${clockText(plan.depart, zone, { date: false }).replace(/^\w+ /, "")} there.`);
     }
   }
   planRoute.stops.forEach((s, i) => {
@@ -776,11 +799,11 @@ function limitProblems(plan: TrackPlan, read: Record<(typeof PLAN_SETTINGS)[numb
 export function describePlan(p: Extract<PlanFromEnv, { ok: true }>, reveal?: Reveal): string[] {
   const { plan } = p;
   const r = plan.routes[0];
-  const et = (t: number, o?: { year?: boolean; date?: boolean }): string => clockText(t, "America/New_York", o);
-  const pt = (t: number, o?: { date?: boolean }): string => clockText(t, "America/Los_Angeles", o);
-  const name = (id: string): string => id.charAt(0).toUpperCase() + id.slice(1);
+  const zones = zonesOf(plan);
+  const et = (t: number, o?: { year?: boolean; date?: boolean }): string => clockText(t, zones.start, o);
+  const pt = (t: number, o?: { date?: boolean }): string => clockText(t, zones.finish, o);
   const lines: string[] = [];
-  lines.push(`Plan       ${name(r.id)} route, ${grouped(r.miles)} miles   (rev ${plan.rev})`);
+  lines.push(`Plan       ${r.name} route, ${grouped(r.miles)} miles   (rev ${plan.rev})`);
   if (p.sample) lines.push(`SAMPLE PLAN  no departure is set (TRACK_DEPART). The page says "Sample plan" and shows no run.`);
   lines.push(`Departure  ${p.sample ? "(the sample's) " : ""}${et(plan.depart, { year: true })}   (${pt(plan.depart)})`);
   const dwell = dwellOf(r.stops);
@@ -799,7 +822,7 @@ export function describePlan(p: Extract<PlanFromEnv, { ok: true }>, reveal?: Rev
   const finish = plan.depart + plan.totalS * 1000;
   lines.push(`Finish     ${et(finish, { year: true })}   (${pt(finish, { date: false }).replace(/^\w+ /, "")})`);
   const count = (n: number): string => (n === 0 ? "no stops" : n === 1 ? "1 stop" : `${n} stops`);
-  const others = plan.routes.slice(1).map((o) => `${name(o.id)} ${grouped(o.miles)} miles, ${duration(o.totalS)}, ${count(o.stops.length)}`);
+  const others = plan.routes.slice(1).map((o) => `${o.name} ${grouped(o.miles)} miles, ${duration(o.totalS)}, ${count(o.stops.length)}`);
   if (others.length > 0) lines.push(`Other routes  ${others.join("; ")}`);
   lines.push(`The page follows a run from ${et(plan.depart - WINDOW_BEFORE_MS, { year: false })} to ${et(plan.depart + WINDOW_AFTER_MS)}`);
   if (reveal) {

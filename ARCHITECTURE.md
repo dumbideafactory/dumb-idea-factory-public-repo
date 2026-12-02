@@ -29,9 +29,12 @@ Other pages:
 
 ## What this release does, and what it does not
 
-- **New York to Los Angeles only.** The plan file has three routes: central, northern and
-  southern. The time zones at the car are placed where those three routes cross them. The tools
-  tell times on Eastern and Pacific clocks.
+- **New York to Los Angeles by default.** The plan that ships has three routes: central,
+  northern and southern. A team's own plan (`server/scripts/team-route.mjs`,
+  [docs/your-route.md](docs/your-route.md)) has its own start, finish, routes and the time zones
+  of its two ends, which the public page follows. The time zones at the car are placed where the
+  three shipped routes cross them, and are rough elsewhere. The operator's tools tell times on
+  Eastern and Pacific clocks.
 - **One car per server.** All approved phones are taken to be in the same car.
 - **Self-hosted.** Each team runs its own server on a host of its choice. There is no shared
   service.
@@ -541,7 +544,7 @@ they are saved, and prints the plan in words.
 | Setting | What it changes |
 | --- | --- |
 | `TRACK_DEPART` | The planned departure, as a clock time with its zone: `2030-05-01T01:30:00-04:00` |
-| `TRACK_PLAN_ROUTE` | The plan route: `central`, `northern` or `southern` |
+| `TRACK_PLAN_ROUTE` | The plan route, by its id: `central`, `northern` or `southern` in the plan that ships |
 | `TRACK_PLAN_HOURS` | The plan time, door to door, stops included: `36.5` or `36:30` |
 | `TRACK_STOPS` | The planned stops as `mile:minutes`, such as `466:12, 942:12`; `none` for none |
 | `TRACK_PLAN_FILE` | A whole plan file of the team's own instead of the one that ships |
@@ -605,6 +608,7 @@ own files only. Each prints its own help with `--help`.
 | `server/scripts/replay-track.mjs` | Sends a made-up drive, or a stored log, through the real upload route |
 | `server/scripts/track-log.mjs` | Turns a stored log into GPX, CSV and a timeline |
 | `server/scripts/route-geometry.mjs` | Draws the route lines from OpenStreetMap data |
+| `server/scripts/team-route.mjs` | Makes a whole plan file from a team's own start, finish and towns (`server/data/team-route.json`), with route-geometry's code |
 | `server/scripts/track-page-dev.mjs` | Shows every page state with no server (`npm run demo:page` in `server/`) |
 
 The other tools differ in what they need, or in how they explain themselves:

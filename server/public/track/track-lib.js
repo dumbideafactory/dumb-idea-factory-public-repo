@@ -12,8 +12,14 @@
   var HOUR_MS = 3600000;
   var WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  /** The two zones the page writes clocks in: the name Intl knows, and standard time in hours from UTC. */
-  var ZONES = { et: { name: 'America/New_York', standardH: -5 }, pt: { name: 'America/Los_Angeles', standardH: -8 } };
+  /**
+   * The two zones the page writes clocks in: 'et' at the start and 'pt' at the finish. The name
+   * Intl knows, standard time in hours from UTC (for a browser without time zones), and the
+   * short name the page writes after a clock. New York and Los Angeles unless the plan names
+   * its own: the zone of the start and of the finish in plan.json (setZones).
+   */
+  var DEFAULT_ZONES = { et: { name: 'America/New_York', standardH: -5, label: 'ET' }, pt: { name: 'America/Los_Angeles', standardH: -8, label: 'PT' } };
+  var ZONES = { et: DEFAULT_ZONES.et, pt: DEFAULT_ZONES.pt };
 
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
 
@@ -51,6 +57,34 @@
     }
   }
 
+  /**
+   * The plan's own zones for the start ('et') and the finish ('pt'): names Intl knows, such as
+   * 'America/Chicago'. One that is missing, or that this browser does not know, stays as it
+   * was by default. A zone of the plan's own has no summer-time rule here: without Intl its
+   * clock is UTC's, and its short name is Intl's ('CST', 'GMT+1'), or none.
+   */
+  function setZones(start, finish) {
+    var pick = function (key, name) {
+      if (typeof name !== 'string' || !name || name === DEFAULT_ZONES[key].name || !makeFmt(name)) return DEFAULT_ZONES[key];
+      return { name: name, standardH: null, label: null };
+    };
+    ZONES = { et: pick('et', start), pt: pick('pt', finish) };
+  }
+
+  /** The short name written after a clock of zone 'et' or 'pt' at an instant: 'ET', 'CST', or ''. */
+  function zoneLabel(zone, ms) {
+    var z = Object.prototype.hasOwnProperty.call(ZONES, zone) ? ZONES[zone] : null;
+    if (!z) return '';
+    if (z.label) return z.label;
+    try {
+      var ps = new Intl.DateTimeFormat('en-US', { timeZone: z.name, timeZoneName: 'short' }).formatToParts(new Date(ms));
+      for (var i = 0; i < ps.length; i++) if (ps[i].type === 'timeZoneName') return ps[i].value;
+    } catch (e) {
+      // No short name: none is written.
+    }
+    return '';
+  }
+
   /** The page's formatters for 'et', 'pt' and 'local'; each is null where Intl cannot make it. */
   function clockFormats() {
     return { et: makeFmt(ZONES.et.name), pt: makeFmt(ZONES.pt.name), local: makeFmt(null) };
@@ -69,7 +103,9 @@
       return { wd: o.weekday, mon: o.month, day: o.day, h: o.hour, min: o.minute, ap: String(o.dayPeriod || '').toUpperCase() };
     }
     var z = Object.prototype.hasOwnProperty.call(ZONES, zone) ? ZONES[zone] : null;
-    var d = z
+    var d = z && z.standardH === null
+      ? new Date(ms)
+      : z
       ? new Date(ms + usOffsetH(ms, z.standardH) * HOUR_MS)
       : new Date(ms - new Date(ms).getTimezoneOffset() * 60000);
     var H = d.getUTCHours();
@@ -136,6 +172,8 @@
     usOffsetH: usOffsetH,
     makeFmt: makeFmt,
     clockFormats: clockFormats,
+    setZones: setZones,
+    zoneLabel: zoneLabel,
     clockParts: clockParts,
     pointAtMile: pointAtMile
   };

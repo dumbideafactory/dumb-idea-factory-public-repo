@@ -84,7 +84,8 @@ function planRange(v) {
   return one === null ? null : [one, one];
 }
 
-const ROUTE_IDS = ["central", "northern", "southern"];
+/** As ROUTE_ID in src/livePlan.ts: the plan that ships has central, northern and southern; a team's own plan names its own. */
+const ROUTE_ID = /^[a-z][a-z0-9-]{0,23}$/;
 const positive = (v) => typeof v === "number" && Number.isFinite(v) && v > 0;
 
 /** The keys an --expect file may have. Every one is optional. */
@@ -96,7 +97,7 @@ const EXPECT_KEYS = {
   planRev: (v) => typeof v === "string",
   /** As TRACK_DEPART is written. */
   depart: (v) => typeof v === "string" && departFrom(v) !== null,
-  planRoute: (v) => ROUTE_IDS.includes(v),
+  planRoute: (v) => typeof v === "string" && ROUTE_ID.test(v),
   /** 36.5, "36:30", or [34, 40]: from and to. */
   planHours: (v) => planRange(v) !== null,
   /** The plan route's stops. */

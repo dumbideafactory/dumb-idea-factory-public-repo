@@ -1,0 +1,43 @@
+{
+ "about": "Your drive, for the tracker. Copy this file to team-route.json in the same folder, change it, then run: node server/scripts/team-route.mjs. Each \"at\" is a position, latitude first, as a map app copies it. The first route is the one you plan to drive. docs/your-route.md explains every line.",
+ "start": {
+  "name": "Example garage, New York, NY",
+  "label": "NYC",
+  "zone": "Eastern",
+  "at": "40.744127, -73.980208"
+ },
+ "finish": {
+  "name": "Example hotel, Redondo Beach, CA",
+  "label": "LA",
+  "zone": "Pacific",
+  "at": "33.844882, -118.395369"
+ },
+ "routes": [
+  {
+   "name": "Central",
+   "through": [
+    { "name": "Harrisburg, PA", "at": "40.2732, -76.8867" },
+    { "name": "Columbus, OH", "at": "39.9612, -82.9988" },
+    { "name": "Indianapolis, IN", "at": "39.7684, -86.1581" },
+    { "name": "St. Louis, MO", "at": "38.627, -90.1994" },
+    { "name": "Tulsa, OK", "at": "36.154, -95.9928" },
+    { "name": "Oklahoma City, OK", "at": "35.4676, -97.5164" },
+    { "name": "Amarillo, TX", "at": "35.222, -101.8313" },
+    { "name": "Albuquerque, NM", "at": "35.0844, -106.6504" },
+    { "name": "Flagstaff, AZ", "at": "35.1983, -111.6513" },
+    { "name": "Barstow, CA", "at": "34.8958, -117.0173" }
+   ]
+  },
+  {
+   "name": "Northern",
+   "through": [
+    { "name": "Cleveland, OH", "at": "41.4993, -81.6944" },
+    { "name": "Joliet, IL", "at": "41.525, -88.0817" },
+    { "name": "Des Moines, IA", "at": "41.5868, -93.625" },
+    { "name": "Omaha, NE", "at": "41.2565, -95.9345" },
+    { "name": "Denver, CO", "at": "39.7392, -104.9903" },
+    { "name": "Las Vegas, NV", "at": "36.1699, -115.1398" }
+   ]
+  }
+ ]
+}

@@ -173,7 +173,14 @@ export function publicPlan(plan: TrackPlan, view: PlanView, reveal: Reveal, meta
   const depart = view === "full" || (reveal.departure && !meta.sample) ? plan.depart : null;
   const base = { v: 1 as const, rev: meta.fileRev, sample: meta.sample, depart, totalS: plan.totalS, planRoute: plan.planRoute };
   if (view === "hidden") return { ...base, hidden: true, start: null, finish: null, routes: [], places: [] };
-  const end = (p: unknown): TrackPlan["start"] | null => (isRec(p) ? { name: p.name as string, lat: p.lat as number, lon: p.lon as number } : null);
+  const end = (p: unknown): TrackPlan["start"] | null => {
+    if (!isRec(p)) return null;
+    const out: TrackPlan["start"] = { name: p.name as string, lat: p.lat as number, lon: p.lon as number };
+    // A team's own plan may name the end's short label and time zone (scripts/team-route.mjs).
+    if (typeof p.label === "string") out.label = p.label;
+    if (typeof p.zone === "string") out.zone = p.zone;
+    return out;
+  };
   const shown = stopsShown(view, reveal);
   const out: Omit<PublicPlan, "tag"> = {
     ...base,
@@ -423,6 +430,9 @@ export const PUBLIC_FIELDS: readonly PublicField[] = [
   ...["totalS", "planRoute"].map((k) => ({ path: `plan.${k}`, reveals: "the planned time and the route planned", withheldBy: "-" })),
   ...["start", "finish"].flatMap((end) =>
     ["name", "lat", "lon"].map((k) => ({ path: `plan.${end}.${k}`, reveals: "the two ends of the drive, at all times", withheldBy: "a hide; switched off" }))
+  ),
+  ...["start", "finish"].flatMap((end) =>
+    ["label", "zone"].map((k) => ({ path: `plan.${end}.${k}`, reveals: "a team's own plan: the short name and the time zone of each end (nothing more than the ends themselves)", withheldBy: "a hide; switched off; absent from the plan that ships" }))
   ),
   ...["id", "name", "color", "miles", "line[][]"].map((k) => ({ path: `plan.routes[].${k}`, reveals: "the routes' lines", withheldBy: "a hide; switched off" })),
   ...["mi", "name"].map((k) => ({

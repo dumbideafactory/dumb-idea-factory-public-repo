@@ -404,7 +404,7 @@ describe("preflight rules", () => {
     assert.deepEqual(rules.expectProblems(good), []);
     for (const planHours of [36.5, "36:30"]) assert.deepEqual(rules.expectProblems({ planHours }), [], String(planHours));
     const bad = {
-      depart: "2030-05-01 01:30", planRoute: "western", planHours: [40, 34], stops: 2.5, app: "", cadence: { everyS: 5 },
+      depart: "2030-05-01 01:30", planRoute: "Western Route", planHours: [40, 34], stops: 2.5, app: "", cadence: { everyS: 5 },
       showDeparture: "yes", showStops: "sometimes", stopDetail: "all", shiftH: 0, longestStopMin: -1,
     };
     assert.deepEqual(rules.expectProblems(bad), Object.keys(bad).map((k) => `"${k}" has the wrong kind of value`));

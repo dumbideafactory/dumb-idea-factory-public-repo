@@ -410,10 +410,22 @@ const client = { lastEndAt: 0, failsRunning: 0, asked: 0 };
  * that is not a route stops the run: asking again would not change it.
  */
 async function fetchLeg(router, cacheDir, leg) {
-  const url = legUrl(router, leg.key);
-  const what = `${leg.from.name} -> ${leg.to.name}`;
+  return askRouter(router, cacheDir, legUrl(router, leg.key), `${leg.from.name} -> ${leg.to.name}`);
+}
+
+/**
+ * One request to the router, politely (see the header): one at a time, a pause between two,
+ * a wait and a second try when it is busy. The answer is kept in memory, and with a cache
+ * folder on disk. `what` names the request in messages. Also used by scripts/team-route.mjs
+ * for the router's nearest service.
+ */
+async function askRouter(router, cacheDir, url, what) {
+  const kept = fromCache(cacheDir, url);
+  if (kept) return kept;
   for (;;) {
-    const wait = client.lastEndAt + REQUEST_GAP_MS - Date.now();
+    // A router on this computer is no one else's: it is asked without the pause.
+    const gap = /^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(router) ? 0 : REQUEST_GAP_MS;
+    const wait = client.lastEndAt + gap - Date.now();
     if (wait > 0) await sleep(wait);
     let status = 0;
     let text = "";
@@ -495,7 +507,7 @@ function readLeg(leg, body) {
 /** Fetch what is missing, one leg after another, and read every leg. */
 async function loadLegs(legs, opts) {
   const need = legs.filter((leg) => !fromCache(opts.cache, legUrl(opts.router, leg.key)));
-  if (need.length) {
+  if (need.length && !opts.quiet) {
     console.log(`asking ${opts.router} for ${need.length} of ${legs.length} legs, one at a time${opts.cache ? ` (the rest are in ${shown(opts.cache)})` : ""}`);
     if (!opts.cache) console.log("  no --cache: the answers are not kept. Give --cache <dir> so that a second run asks for nothing");
   }
@@ -718,6 +730,24 @@ function layMiles(route) {
   return stretches;
 }
 
+/**
+ * A route's miles from its road as drawn (loops and spurs left out): whole miles, at least 1.
+ * Only for a plan made from scratch, before layMiles; the finish is pinned at that mile.
+ */
+function setMilesFromRoad(route) {
+  let roadM = 0;
+  route.legs.forEach((leg, k) => {
+    if (k > 0) {
+      const before = route.legs[k - 1].cand;
+      const n = before.lon.length - 1;
+      roadM += metresBetween(before.lon[n], before.lat[n], leg.cand.lon[0], leg.cand.lat[0]);
+    }
+    roadM += last(leg.cand.m);
+  });
+  route.miles = Math.max(1, Math.round(roadM / M_PER_MI));
+  last(route.points).mi = route.miles;
+}
+
 // ───────────────────────────── thinning ─────────────────────────────
 
 /**
@@ -920,7 +950,7 @@ function nearestPoint(line, lon, lat, only = () => true, from = 0) {
 }
 
 /** Spacing of a line, as the plan-file test measures it. */
-function measure(r) {
+function measure(r, rules = TEST) {
   let own = 0;
   let longest = 0;
   let worst = -Infinity;
@@ -933,7 +963,7 @@ function measure(r) {
     own += straight;
     gaps.push(straight);
     longest = Math.max(longest, straight);
-    const over = Math.abs(step - straight) - (TEST.segRel * straight + TEST.segAbs);
+    const over = Math.abs(step - straight) - (rules.segRel * straight + rules.segAbs);
     if (over > worst) [worst, worstAt] = [over, i];
     if (step < 0 && problems.length < 5) problems.push(`miles go back at point ${i}`);
     if (straight === 0 && problems.length < 5) problems.push(`point ${i} is the point before it again`);
@@ -961,7 +991,7 @@ function locateVias(r, w) {
  * Check one plan file against the waypoints and the rules of the tests. Returns the problems
  * found (none = good) and a few numbers for the report. Reads nothing but its arguments.
  */
-function checkPlan(plan, way, barred) {
+function checkPlan(plan, way, barred, rules = TEST) {
   const bad = [];
   const info = [];
   if (!isRec(plan) || !Array.isArray(plan.routes)) return { bad: ["not a plan: no routes"], info };
@@ -1010,11 +1040,11 @@ function checkPlan(plan, way, barred) {
     }
 
     // The spacing rules of src/livePlan.test.ts.
-    const s = measure(r);
+    const s = measure(r, rules);
     bad.push(...s.problems.map((p) => `${tag} ${p}`));
     if (s.worst > 0) bad.push(`${tag} at point ${s.worstAt} (mile ${r.mi[s.worstAt]}) road miles and straight length differ by ${fmt(s.worst, 4)} mile more than 4% + 0.011`);
-    if (s.longest >= TEST.maxGapMi) bad.push(`${tag} a segment of ${fmt(s.longest)} miles; under ${TEST.maxGapMi} is wanted`);
-    if (!(s.ratio > TEST.ratioMin && s.ratio < TEST.ratioMax)) bad.push(`${tag} miles over the line's own length is ${fmt(s.ratio, 4)}; ${TEST.ratioMin} to ${TEST.ratioMax} is wanted`);
+    if (s.longest >= rules.maxGapMi) bad.push(`${tag} a segment of ${fmt(s.longest)} miles; under ${rules.maxGapMi} is wanted`);
+    if (!(s.ratio > rules.ratioMin && s.ratio < rules.ratioMax)) bad.push(`${tag} miles over the line's own length is ${fmt(s.ratio, 4)}; ${rules.ratioMin} to ${rules.ratioMax} is wanted`);
 
     // Every via is on the line, and a pinned one is at its mile.
     let pins = 0;
@@ -1206,45 +1236,49 @@ function againstOld(routes, files) {
 
 /** Fetch, cut, lay the miles, thin and join: the line and miles of every route. Prints the report as it goes. */
 async function build(way, opts, barred) {
+  const say = opts.quiet ? () => {} : (...a) => say(...a);
   const legs = planLegs(way);
   const fetched = await loadLegs(legs, opts);
-  console.log(`legs: ${way.routes.reduce((s, r) => s + r.legs.length, 0)} in ${way.routes.length} routes, ${legs.length} distinct; ${fetched.cached} already here, ${fetched.asked} requests sent`);
+  say(`legs: ${way.routes.reduce((s, r) => s + r.legs.length, 0)} in ${way.routes.length} routes, ${legs.length} distinct; ${fetched.cached} already here, ${fetched.asked} requests sent`);
   for (const leg of legs) {
     const back = passesEndTwice(leg);
-    if (back > 0) console.log(`  look at "${leg.from.name}" -> "${leg.to.name}": the line passes one of its ends twice, ${fmt(back, 0)} m of road apart. A via may be on the wrong carriageway`);
+    if (back > 0) say(`  look at "${leg.from.name}" -> "${leg.to.name}": the line passes one of its ends twice, ${fmt(back, 0)} m of road apart. A via may be on the wrong carriageway`);
   }
   const notes = findSpurs(way);
   const moved = { stepped: 0, dropped: 0 };
   for (const leg of legs) leg.cand = candidates(leg, barred, moved);
+  // A team's own plan (scripts/team-route.mjs) has no miles yet: each route gets the miles of
+  // the road as drawn, so that the line holds its miles exactly.
+  if (opts.milesFromRoad) for (const r of way.routes) setMilesFromRoad(r);
   const stretches = new Map(way.routes.map((r) => [r.id, layMiles(r)]));
   for (const leg of legs) thinLeg(leg);
   const built = new Map(way.routes.map((r) => [r.id, assemble(r)]));
 
-  console.log("\nleft out (not drawn, not counted in the miles):");
+  say("\nleft out (not drawn, not counted in the miles):");
   for (const r of way.routes) {
     const spurs = r.points.map((p, k) => (r.cutAt[k] ? `${p.name.split(",")[0]} ${fmt(r.cutAt[k], 0)} m` : null)).filter(Boolean);
-    console.log(`  ${r.id}: spurs at ${spurs.length ? spurs.join(", ") : "none"}`);
+    say(`  ${r.id}: spurs at ${spurs.length ? spurs.join(", ") : "none"}`);
   }
-  for (const n of notes) console.log(n);
+  for (const n of notes) say(n);
   for (const leg of legs) {
-    for (const l of leg.loops ?? []) console.log(`  a loop of ${fmt(l.roadM, 0)} m of road on "${leg.from.name}" -> "${leg.to.name}", ${fmt(l.atM / M_PER_MI)} mi along it`);
+    for (const l of leg.loops ?? []) say(`  a loop of ${fmt(l.roadM, 0)} m of road on "${leg.from.name}" -> "${leg.to.name}", ${fmt(l.atM / M_PER_MI)} mi along it`);
   }
 
-  console.log("\nthe lines as built:");
+  say("\nthe lines as built:");
   for (const r of way.routes) {
     const b = built.get(r.id);
     const s = measure({ ...b, miles: r.miles });
-    console.log(`  ${r.id}: ${b.line.length} points, ${r.miles} miles, own length ${fmt(s.own, 1)} (miles / own length ${fmt(s.ratio, 4)}), largest gap ${fmt(s.longest)} mi, nearest to the segment bound by ${fmt(-s.worst, 4)} mi`);
-    for (const row of spacingRows({ ...b, miles: r.miles }, r, s.gaps)) console.log(row);
+    say(`  ${r.id}: ${b.line.length} points, ${r.miles} miles, own length ${fmt(s.own, 1)} (miles / own length ${fmt(s.ratio, 4)}), largest gap ${fmt(s.longest)} mi, nearest to the segment bound by ${fmt(-s.worst, 4)} mi`);
+    for (const row of spacingRows({ ...b, miles: r.miles }, r, s.gaps)) say(row);
     const routerMi = r.legs.reduce((sum, leg) => sum + leg.routerMi, 0);
-    console.log(`    the router: ${fmt(routerMi)} miles of road. Pins (plan miles over road miles drawn):`);
+    say(`    the router: ${fmt(routerMi)} miles of road. Pins (plan miles over road miles drawn):`);
     for (const st of stretches.get(r.id)) {
-      console.log(`      ${fmt(st.planMi).padStart(8)} over ${fmt(st.roadMi).padStart(8)} (x${fmt(st.perMi, 4)})  ${st.from} -> ${st.to}`);
+      say(`      ${fmt(st.planMi).padStart(8)} over ${fmt(st.roadMi).padStart(8)} (x${fmt(st.perMi, 4)})  ${st.from} -> ${st.to}`);
     }
   }
   const offBand = legs.filter((leg) => leg.offBand > 0);
-  for (const leg of offBand) console.log(`  "${leg.from.name}" -> "${leg.to.name}": ${leg.offBand} pieces of road are more than ${fmt(BAND * 100, 2)}% off their miles even with every point kept`);
-  if (barred) console.log(`  --not-from: ${moved.stepped} router points fell on a pair of an old file and were taken a few metres earlier; ${moved.dropped} were left out`);
+  for (const leg of offBand) say(`  "${leg.from.name}" -> "${leg.to.name}": ${leg.offBand} pieces of road are more than ${fmt(BAND * 100, 2)}% off their miles even with every point kept`);
+  if (barred) say(`  --not-from: ${moved.stepped} router points fell on a pair of an old file and were taken a few metres earlier; ${moved.dropped} were left out`);
   return built;
 }
 
@@ -1309,7 +1343,18 @@ async function main(argv) {
   return failed ? 1 : 0;
 }
 
-main(process.argv.slice(2)).then(
+// ───────────────────────────── for scripts/team-route.mjs ─────────────────────────────
+
+/**
+ * The parts scripts/team-route.mjs uses to draw a team's own plan: the same client, the same
+ * cache, the same thinning and the same checks. TEAM_RULES are the segment rules of TEST
+ * without the band of the whole line's length, which only the plan that ships is held to.
+ */
+export const TEAM_RULES = { ...TEST, ratioMin: 0, ratioMax: Infinity };
+export { DEFAULT_ROUTER, SOURCE, Stop, askRouter, build, checkPlan, cacheFile, milesBetween, pointAtMile, round2, round5, serialise, validatorProblems };
+
+const runDirectly = process.argv[1] !== undefined && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (runDirectly) main(process.argv.slice(2)).then(
   (code) => {
     process.exitCode = code;
   },

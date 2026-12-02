@@ -60,7 +60,7 @@ A drive along the plan route of this computer's settings (default)
   --minutes <n>             how long it lasts (default 30); it ends now and is sent at once
   --realtime                send it as it happens instead, from now on
   --from-mile <mi>          where on the route it begins (default 0, the garage)
-  --route <id>              central, northern or southern (default: the plan route)
+  --route <id>              a route of the plan, such as central (default: the plan route)
   --dev <id>                device id, 16 to 64 of A-Z a-z 0-9 _ - (default ${DEFAULT_DEV})
   --driver <name>           the first driver (default Joe)
   --change <name>@<minute>  a change of driver that many minutes in (repeatable)

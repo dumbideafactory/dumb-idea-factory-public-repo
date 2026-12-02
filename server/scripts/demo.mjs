@@ -94,6 +94,8 @@ Options
   --speedup <n>    the drive runs n times faster than real time (default: about 20 minutes in all)
   --leave-in <s>   the car leaves this many seconds after the start (default ${LEAVE_IN_S}; ${CI.leaveInS} with --ci)
   --bridge         send the drive through the OwnTracks door instead of the app's upload route
+  --plan <file>    drive a plan of your own instead (docs/your-route.md), such as
+                   data/team-plan.json; a path, or one relative to the server folder
   --ci             a fast drive, then check that the public feed says "finished" (exit code 0)
                    after about the whole route; exit code 1, with what went wrong, if not
   --help           this text
@@ -106,7 +108,7 @@ export class UsageError extends Error {}
 // ───────────────────────────── arguments ─────────────────────────────
 
 export function parseArgs(argv) {
-  const o = { port: DEFAULT_PORT, speedup: null, leaveInS: null, bridge: false, ci: false, help: false };
+  const o = { port: DEFAULT_PORT, speedup: null, leaveInS: null, bridge: false, ci: false, help: false, plan: null };
   const value = (i, flag) => {
     if (argv[i + 1] === undefined) throw new UsageError(`${flag} needs a value`);
     return argv[i + 1];
@@ -129,7 +131,8 @@ export function parseArgs(argv) {
       const n = Number(value(i++, a));
       if (!Number.isFinite(n) || n < 0 || n > 3600) throw new UsageError("--leave-in must be a number of seconds from 0 to 3600");
       o.leaveInS = n;
-    } else throw new UsageError(`unknown option ${a}`);
+    } else if (a === "--plan") o.plan = value(i++, a);
+    else throw new UsageError(`unknown option ${a}`);
   }
   return o;
 }
@@ -153,7 +156,7 @@ const PASSED_ON = ["PATH", "HOME", "USERPROFILE", "SystemRoot", "TEMP", "TMP", "
  * The server's whole environment. `envFile` is an empty file for dotenv to read in place of
  * server/.env, so that nothing of a real run's settings comes in.
  */
-export function serverEnv({ port, dataDir, envFile, depart, keys, clock }, from = process.env) {
+export function serverEnv({ port, dataDir, envFile, depart, keys, clock, plan = null }, from = process.env) {
   const env = {};
   for (const name of PASSED_ON) if (typeof from[name] === "string") env[name] = from[name];
   return {
@@ -171,6 +174,8 @@ export function serverEnv({ port, dataDir, envFile, depart, keys, clock }, from 
     TRACK_STOP_DETAIL: "exact",
     TRACK_SHOW_SPEED: "true",
     DEMO_CLOCK: clockSetting(clock),
+    // --plan: a team's own plan file, as TRACK_PLAN_FILE takes it.
+    ...(plan ? { TRACK_PLAN_FILE: plan } : {}),
   };
 }
 
@@ -428,7 +433,7 @@ async function run(ctx, code) {
   const base = `http://127.0.0.1:${o.port}`;
 
   // The plan as the server makes it from the same settings, and the drive along it.
-  const settings = { port: o.port, dataDir, envFile, depart, keys, clock: { at: depart, rate: 1, span: 0 } };
+  const settings = { port: o.port, dataDir, envFile, depart, keys, clock: { at: depart, rate: 1, span: 0 }, plan: o.plan };
   const made = code.planFromEnv(serverEnv(settings), { serverDir: SERVER_DIR });
   if (!made.ok) return fail(`The sample plan could not be made:\n${made.problems.map((p) => `  ${p}`).join("\n")}`);
   const plan = made.plan;
@@ -440,7 +445,11 @@ async function run(ctx, code) {
   const now = () => clock.now(Date.now());
   const items = schedule(drive, { bridge: o.bridge });
 
-  say("Live tracker demo: a made-up drive from New York to Los Angeles, on this computer only.");
+  say(
+    o.plan
+      ? `Live tracker demo: a made-up drive along ${plan.routes[0].name} (${plan.start.name} to ${plan.finish.name}), on this computer only.`
+      : "Live tracker demo: a made-up drive from New York to Los Angeles, on this computer only."
+  );
   say("Starting the server...");
   ctx.child = spawn(process.execPath, ["--import", "tsx", "--import", PRELOAD, "src/index.ts"], {
     cwd: SERVER_DIR,

@@ -155,7 +155,12 @@ export interface IngestError {
 
 // ───────────────────────────── 2. Plan file ─────────────────────────────
 
-export type RouteId = "central" | "northern" | "southern";
+/**
+ * A route's short name: lower-case letters, digits and dashes, starting with a letter, 1 to 24
+ * characters (ROUTE_ID in livePlan.ts). The plan that ships has central, northern and southern;
+ * a team's own plan (scripts/team-route.mjs) names its routes as it likes.
+ */
+export type RouteId = string;
 
 /** A planned stop on a route (driver change + fuel). */
 export interface PlanStop {
@@ -225,6 +230,20 @@ export interface PlanSource {
   generated?: string;
 }
 
+/** One end of the drive: the garage, the hotel. */
+export interface PlanEnd {
+  name: string;
+  lat: number;
+  lon: number;
+  /** The short name at this end of the page's route bar, 12 letters at most ("NYC"). Optional. */
+  label?: string;
+  /**
+   * The time zone the page tells this end's clocks in (a name Intl knows, "America/Chicago").
+   * Optional: New York for the start and Los Angeles for the finish, as in the plan that ships.
+   */
+  zone?: string;
+}
+
 export interface TrackPlan {
   /** Format version of this file. */
   v: 1;
@@ -239,9 +258,9 @@ export interface TrackPlan {
   planRoute: RouteId;
   /** Plan total for the route of record in seconds, driver changes included, as the plan file gives it. */
   totalS: number;
-  start: { name: string; lat: number; lon: number };
-  finish: { name: string; lat: number; lon: number };
-  /** All three routes; the plan route first. */
+  start: PlanEnd;
+  finish: PlanEnd;
+  /** Every route of the plan; the plan route first. */
   routes: PlanRoute[];
   /** Named places along the plan route, ascending by mile. */
   places: PlanPlace[];
