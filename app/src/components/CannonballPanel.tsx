@@ -663,7 +663,7 @@ export default function CannonballPanel({
             Device code {live.code || "—"}
           </Text>
 
-          {/* Per-route ETAs to the Portofino. */}
+          {/* Per-route ETAs to the finish. */}
           <Text style={styles.section}>Route ETAs</Text>
           {stats.routes.length === 0 ? (
             <Text style={styles.hint}>

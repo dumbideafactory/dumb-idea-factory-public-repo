@@ -247,7 +247,7 @@ function aggregateSegments(segs: DriverSegment[], now: number): DriverStat {
 /**
  * Cannonball trip tracker. Owns a high-accuracy foreground GPS watch while a trip is
  * active, accumulating an odometer (statute miles), overall average speed, a rolling
- * "current pace", elapsed time, and a per-route ETA to the Portofino across the saved
+ * "current pace", elapsed time, and a per-route ETA to the finish across the saved
  * NYC→LA routes. As the driver diverges from a route past the corridor, that route is
  * frozen + grayed. A 1 Hz tick decouples render rate from GPS callback rate. State is
  * persisted (shared with the background task) so a trip survives backgrounding + restart.
@@ -284,7 +284,7 @@ export function useCannonballTracker(
   const tickRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const tickCountRef = useRef(0);
 
-  // Augmented polylines (each saved route + the Portofino as a final vertex), kept in a
+  // Augmented polylines (each saved route + the finish as a final vertex), kept in a
   // ref so the tick reads the latest without being a dependency. Routes are matched to
   // ROUTE_PRESETS so unbuilt routes still show as rows.
   const augRoutesRef = useRef<

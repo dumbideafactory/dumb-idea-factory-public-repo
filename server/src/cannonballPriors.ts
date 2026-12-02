@@ -1,7 +1,7 @@
 /**
  * Reference figures from public records of past New York to Los Angeles runs, filtered to
- * the MODERN era (2010+) on the SAME route as this app's target — Red Ball Garage → Portofino
- * Inn (n = 12). The trip planner shows them beside its estimate, and they give a plausibility
+ * the MODERN era (2010+) on the SAME route as this app's target — a garage in Manhattan →
+ * a hotel in Redondo Beach (n = 12). The trip planner shows them beside its estimate, and they give a plausibility
  * band to check any prediction against. They are reference only: the planner asks the user
  * for a pace and assumes none.
  *
@@ -50,7 +50,7 @@ export function cannonballPriors(): CannonballPriors {
     fuelStopsMedian: num("CB_FUEL_STOPS", 5),
     fuelStopsRange: [num("CB_FUEL_STOPS_MIN", 3), num("CB_FUEL_STOPS_MAX", 6)],
     sampleSize: 12,
-    source: "Cannonball records (modern 2010+, Red Ball Garage → Portofino Inn)",
+    source: "Cannonball records (modern 2010+, Manhattan → Redondo Beach)",
   };
 }
 

@@ -421,6 +421,8 @@ describe("preflight rules", () => {
       i.servedPlan = body;
       i.feed.plan.tag = body.tag;
       i.status.plan = { rev: plan.rev, depart: plan.depart, route: plan.planRoute, totalS: plan.totalS, file: plan.rev, sample: false, stops: 5 };
+      // The default window, around the departure the file has.
+      Object.assign(i.status, { liveFrom: plan.depart - 3 * H, liveUntil: plan.depart + 72 * H });
     });
     assert.deepEqual(noGo(f), []);
     assert.ok(f.some((x) => x.level === "OK" && /^3 routes from the start to the finish, the plan route \(central\) among them$/.test(x.text)));
@@ -440,6 +442,7 @@ describe("preflight rules", () => {
         i.feed.plan.tag = i.servedPlan.tag;
         i.servedPlanSame = [here.bodies.quiet.text, here.bodies.open.text].includes(server.bodies.quiet.text);
         i.status.plan = { rev: server.plan.rev, depart: server.plan.depart, route: server.plan.planRoute, totalS: server.plan.totalS, file: server.fileRev, sample: server.sample, stops: 5 };
+        Object.assign(i.status, { liveFrom: server.plan.depart - 3 * H, liveUntil: server.plan.depart + 72 * H });
         if (expected) i.expect.planRev = server.plan.rev;
         else delete i.expect.planRev;
       });

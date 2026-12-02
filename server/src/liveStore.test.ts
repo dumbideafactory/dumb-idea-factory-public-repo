@@ -2188,17 +2188,19 @@ describe("the HTTP layer with a clock and an engine the test controls", () => {
       assert.match(s.banner, / · plan [^ ]+ \(SAMPLE PLAN: no departure is set\)$/);
       const plan = (await s.get("/track/plan.json")).json;
       assert.deepEqual([plan.sample, plan.depart], [true, null]);
-      // T0 is hours after the sample's departure, and a year after it.
+      // At T0, a year after it and a day before it: the page is pre whatever the sample's departure.
       for (const at of [T0, T0 + 365 * 24 * 60 * MIN, T0 - 24 * 60 * MIN]) {
         s.clock.advance(at - s.clock.now());
         const feed = (await s.get("/track/feed.json")).json;
         assert.deepEqual([feed.state, feed.plan.depart], ["pre", null], new Date(at).toISOString());
       }
-      // A preview link sees the sample's departure, as it sees everything.
+      // A preview link sees the sample's departure, as it sees everything. The sample's departure is
+      // years after T0, so the preview is before it.
       s.clock.advance(T0 - s.clock.now());
       const pv = encodeURIComponent((await s.admin({ action: "previewToken", hours: 1 })).json.token);
       const preview = (await s.get(`/track/feed.json?pv=${pv}`)).json;
-      assert.deepEqual([preview.state, typeof preview.plan.depart], ["overdue", "number"]);
+      assert.deepEqual([preview.state, typeof preview.plan.depart], ["pre", "number"]);
+      assert.ok(preview.plan.depart > T0);
       assert.deepEqual([(await s.get(`/track/plan.json?pv=${pv}`)).json.sample, typeof (await s.get(`/track/plan.json?pv=${pv}`)).json.depart], [true, "number"]);
     });
 

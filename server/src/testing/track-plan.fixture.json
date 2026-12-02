@@ -6,9 +6,9 @@
  "depart": 1795676400000,
  "planRoute": "central",
  "totalS": 128081,
- "start": {"name":"Red Ball Garage","lat":40.74413,"lon":-73.98021},
- "finish": {"name":"Portofino Hotel & Marina","lat":33.84488,"lon":-118.39537},
- "places": [{"name":"Red Ball Garage, Manhattan","mi":0},{"name":"Harrisburg, PA","mi":168.55},{"name":"Wheeling, WV","mi":400.11},{"name":"Columbus, OH","mi":528.04},{"name":"Indianapolis, IN","mi":704.2},{"name":"Marshall, IL","mi":794.33},{"name":"St. Louis, MO","mi":947.96},{"name":"Springfield, MO","mi":1163.58},{"name":"Joplin, MO","mi":1233.53},{"name":"Tulsa, OK","mi":1344.46},{"name":"Oklahoma City, OK","mi":1452.89},{"name":"Shamrock, TX","mi":1618.27},{"name":"Amarillo, TX","mi":1713.03},{"name":"Santa Rosa, NM","mi":1884.08},{"name":"Clines Corners, NM","mi":1942.04},{"name":"Albuquerque, NM","mi":2002.88},{"name":"Gallup, NM","mi":2141.14},{"name":"Winslow, AZ","mi":2270.82},{"name":"Flagstaff, AZ","mi":2329.59},{"name":"Williams, AZ","mi":2362.75},{"name":"Kingman, AZ","mi":2475.67},{"name":"Needles, CA","mi":2538.63},{"name":"Barstow, CA","mi":2682.94},{"name":"Portofino Hotel, Redondo Beach","mi":2817}],
+ "start": {"name":"Example garage","lat":40.74413,"lon":-73.98021},
+ "finish": {"name":"Example hotel","lat":33.84488,"lon":-118.39537},
+ "places": [{"name":"Example garage, New York","mi":0},{"name":"Harrisburg, PA","mi":168.55},{"name":"Wheeling, WV","mi":400.11},{"name":"Columbus, OH","mi":528.04},{"name":"Indianapolis, IN","mi":704.2},{"name":"Marshall, IL","mi":794.33},{"name":"St. Louis, MO","mi":947.96},{"name":"Springfield, MO","mi":1163.58},{"name":"Joplin, MO","mi":1233.53},{"name":"Tulsa, OK","mi":1344.46},{"name":"Oklahoma City, OK","mi":1452.89},{"name":"Shamrock, TX","mi":1618.27},{"name":"Amarillo, TX","mi":1713.03},{"name":"Santa Rosa, NM","mi":1884.08},{"name":"Clines Corners, NM","mi":1942.04},{"name":"Albuquerque, NM","mi":2002.88},{"name":"Gallup, NM","mi":2141.14},{"name":"Winslow, AZ","mi":2270.82},{"name":"Flagstaff, AZ","mi":2329.59},{"name":"Williams, AZ","mi":2362.75},{"name":"Kingman, AZ","mi":2475.67},{"name":"Needles, CA","mi":2538.63},{"name":"Barstow, CA","mi":2682.94},{"name":"Example hotel, Redondo Beach","mi":2817}],
  "routes": [
   {
    "id": "central",

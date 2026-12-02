@@ -1,7 +1,7 @@
 {
  "about": "Via points of the three planned routes, read by server/scripts/route-geometry.mjs (its header says how the lines are drawn and how to redraw a variant). A route line is drawn by asking an OSRM server (OpenStreetMap data, Open Database License) for the road from each point to the next and joining the answers. start and finish belong to every route and are not repeated in the lists. A via with shape: true only holds the line to a road; the others are the city centres of app/src/routePresets.ts. A via with mi is a pin: its place on the road keeps that plan mile, and between two pins the road distance is scaled evenly. Where the router reaches a city by a road and leaves it by the same road, the line turns where the two meet, and the pin stands there. detail names the two vias between which the line is thinned; before untilVia and after fromVia the streets are kept. Every shape point, and start and finish, is an answer of the router's nearest service, so it lies on an OpenStreetMap road.",
- "start": {"name":"East 31st Street, New York, NY","lat":40.744127,"lon":-73.980208},
- "finish": {"name":"Portofino Way, Redondo Beach, CA","lat":33.844882,"lon":-118.395369},
+ "start": {"name":"Example garage, New York, NY","lat":40.744127,"lon":-73.980208},
+ "finish": {"name":"Example hotel, Redondo Beach, CA","lat":33.844882,"lon":-118.395369},
  "routes": [
   {
    "id": "central",

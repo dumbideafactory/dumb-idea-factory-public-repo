@@ -44,10 +44,10 @@ test("plan file: validateTrackPlan finds nothing wrong, and it loads", () => {
   assert.equal(loadTrackPlan(), loaded, "the second load is served from the cache");
 });
 
-test("plan file: the plan of record is Central, leaving Thu 26 Nov 2026 at 1:30 AM Eastern", () => {
+test("plan file: the plan of record is Central, with an example departure of Wed 1 May 2030 at 1:30 AM Eastern", () => {
   assert.equal(plan.v, 1);
   assert.equal(plan.planRoute, "central");
-  assert.equal(plan.depart, Date.UTC(2026, 10, 26, 6, 30, 0));
+  assert.equal(plan.depart, Date.UTC(2030, 4, 1, 5, 30, 0));
   assert.deepEqual(
     plan.routes.map((r) => [r.id, r.name, r.color]),
     [
@@ -56,8 +56,8 @@ test("plan file: the plan of record is Central, leaving Thu 26 Nov 2026 at 1:30 
       ["southern", "Southern", "#cf6f28"],
     ]
   );
-  assert.deepEqual(plan.start, { name: "Red Ball Garage", lat: 40.74413, lon: -73.98021 });
-  assert.deepEqual(plan.finish, { name: "Portofino Hotel & Marina", lat: 33.84488, lon: -118.39537 });
+  assert.deepEqual(plan.start, { name: "Example garage", lat: 40.74413, lon: -73.98021 });
+  assert.deepEqual(plan.finish, { name: "Example hotel", lat: 33.84488, lon: -118.39537 });
   // Provenance: when the plan was made, and when this file was built.
   assert.ok(Number.isFinite(Date.parse(plan.rev)), `rev ${plan.rev}`);
   assert.ok(Number.isFinite(Date.parse(plan.builtAt)), `builtAt ${plan.builtAt}`);

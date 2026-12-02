@@ -4,12 +4,12 @@
  "depart": 1795676400000,
  "totalS": 128081,
  "start": {
-  "name": "Red Ball Garage, Manhattan",
+  "name": "Example garage, New York",
   "lat": 40.7447,
   "lon": -73.9819
  },
  "finish": {
-  "name": "Portofino Hotel, Redondo Beach",
+  "name": "Example hotel, Redondo Beach",
   "lat": 33.8455,
   "lon": -118.3967
  },
