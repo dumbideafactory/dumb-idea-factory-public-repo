@@ -1,0 +1,50 @@
+# THE BLUEPRINT OF THE "DEPLOY TO RENDER" BUTTON.
+#
+# The button in README.md and docs/start-here.md sends a team to Render with this file. Render
+# reads it and makes one tracker server on the team's own Render account. Render looks for a
+# file of this name at the root of a repository, which is why it is here and not in deploy/.
+#
+# It is kept short on purpose. It asks the team for one value only, the upload key, and makes
+# the operator key itself. Everything else is set later in Render's dashboard
+# (docs/start-here.md says how). The full list of settings, to copy for a setup of your own,
+# is deploy/render.example.yaml.
+#
+# Every service made with the button follows this file. Change it rarely, and never in a way
+# that would hurt a server in the middle of a run. tools/deploy-button.test.mjs holds it to
+# the rules below.
+
+services:
+  - type: web
+    name: cannonball-tracker
+    runtime: node
+    # A paid instance type, because a disk needs one.
+    plan: starter
+    rootDir: server
+    buildCommand: npm ci
+    startCommand: npm start
+    # Nothing deploys by itself. A team takes a new version only when it presses Manual Deploy,
+    # so a change to this repository can never restart a team's server during its run.
+    autoDeployTrigger: "off"
+    # The plain health route: it answers 200 while the server runs. Never a tracker path: the
+    # tracker's own health route answers 503 when a run goes quiet, and Render would then
+    # restart the only server in the middle of the run.
+    healthCheckPath: /api/health
+    disk:
+      name: data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      # A hosted server: with no key set, the API and the uploads stay shut (503).
+      - key: NODE_ENV
+        value: production
+      # Where the server keeps its files: the disk above. The two paths must be the same.
+      - key: DATA_DIR
+        value: /var/data
+      # The operator key. Render makes a random one. The team copies it from the dashboard.
+      - key: TRACK_ADMIN_KEY
+        generateValue: true
+      # The upload key for the phones. Render asks for it. It must be 32 or more letters and
+      # digits, because Traccar Client carries it in an address, so Render's own random value
+      # (which can hold + / and =) cannot be used here. docs/start-here.md says how to make one.
+      - key: TRACK_INGEST_KEY
+        sync: false

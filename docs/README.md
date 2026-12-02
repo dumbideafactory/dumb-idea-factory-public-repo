@@ -1,8 +1,12 @@
 # Documentation
 
-These pages explain how to run a tracker of your own, and how it works. Start with the
-[quick start](quick-start.md): it runs a demo on your own computer in about ten minutes. The demo
-needs no keys of yours: it makes its own for the session.
+**Not a programmer?** Start with [start-here.md](start-here.md): the whole setup, step by step,
+with a button that makes your server. [setup-with-ai.md](setup-with-ai.md) has a message to paste
+into an AI assistant, so that it can guide you.
+
+These pages explain how to run a tracker of your own, and how it works. To work on the code,
+start with the [quick start](quick-start.md): it runs a demo on your own computer in about ten
+minutes. The demo needs no keys of yours: it makes its own for the session.
 
 ## Setting up a tracker
 
@@ -10,6 +14,8 @@ Read them in this order.
 
 | Page | What it covers |
 | --- | --- |
+| [start-here.md](start-here.md) | The setup for a team, with no coding: the Deploy to Render button, the keys, the phones, the run's settings, run day. |
+| [setup-with-ai.md](setup-with-ai.md) | A message to paste into an AI assistant, so it walks you through the setup. Keeping the keys out of the chat. |
 | [quick-start.md](quick-start.md) | From a fresh copy of the code to the demo on your own computer. What to look at. Running the server and the app while you work on them. |
 | [hosting.md](hosting.md) | Your own server on Render, with a persistent disk: the keys, the health check, an address of the page's own, deploys, and what it costs. What any other host must give. |
 | [settings.md](settings.md) | Every setting of your run: the keys, the departure, route, plan time and stops, what the page shows, hosts and proxies. What happens when one is wrong. |

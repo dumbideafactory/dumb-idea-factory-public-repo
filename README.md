@@ -10,6 +10,18 @@ See it in use: https://track.dumbideafactory.com/
 
 The project's phone app is called Route Manager.
 
+## Set up your team's tracker (no coding)
+
+Not a programmer? [docs/start-here.md](docs/start-here.md) takes you through it step by step:
+one button makes your server on Render, then a few copy-and-paste steps put your phones on the
+map. An AI assistant can guide you through it: [docs/setup-with-ai.md](docs/setup-with-ai.md)
+has a message to paste into one.
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/dumbideafactory/dumb-idea-factory-public-repo)
+
+Read step 1 of [docs/start-here.md](docs/start-here.md) before you press the button: Render
+asks for a key you make first.
+
 ## What it is not
 
 - **Not for any route.** This release knows one drive: New York to Los Angeles. Its plan has
@@ -71,6 +83,7 @@ The [documentation index](docs/README.md) lists everything. The usual order for 
 
 | Step | Read |
 | --- | --- |
+| Set it all up without coding | [docs/start-here.md](docs/start-here.md) |
 | Try it on your own computer | [docs/quick-start.md](docs/quick-start.md) |
 | Put your server on the internet | [docs/hosting.md](docs/hosting.md) |
 | Set your run: departure, route, plan time, stops, what the page shows | [docs/settings.md](docs/settings.md) |
