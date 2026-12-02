@@ -122,6 +122,8 @@ main > .sec:first-child{margin-top:0}
 .copy:hover{background:var(--gold);color:#000}
 .copy:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .prompt pre{margin:0;padding:18px 20px;max-height:320px;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:13px;line-height:21px;color:#e6e6e6;white-space:pre-wrap;overflow-wrap:break-word}
+/* A link to a section lands with room above its heading. */
+.sec h2[id]{scroll-margin-top:40px}
 /* Footer */
 .foot{margin-top:96px;padding-top:40px;border-top:1px solid var(--line)}
 /* A frame a little lower than the page: less space between the sections (about 350 px less). */
@@ -223,6 +225,14 @@ html.tight .foot{margin-top:72px}
     // The page stays still: back to the top, in case a frame that grew had been scrolled.
     if (root.scrollTop) root.scrollTop = 0;
   }
+  // A link to a section of this page cannot scroll the website that frames it, so in a frame
+  // it opens the full page at that section, in a new tab.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || a.getAttribute('href').length < 2) return;
+    e.preventDefault();
+    window.open('https://dumbideafactory.github.io/dumb-idea-factory-public-repo/' + a.getAttribute('href'), '_blank', 'noopener');
+  });
   document.addEventListener('DOMContentLoaded', check);
   window.addEventListener('load', check);
   window.addEventListener('resize', check);
