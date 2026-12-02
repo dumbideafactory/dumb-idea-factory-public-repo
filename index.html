@@ -114,13 +114,21 @@ main > .sec:first-child{margin-top:0}
 .svc td:first-child{font-weight:700;color:#fff}
 .svc .key a{font-size:14px}
 
+
+/* Get started with AI: the message to paste, with a copy button */
+.prompt{margin-top:40px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.prompt-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px 12px 20px;border-bottom:1px solid var(--line);font-size:14px;line-height:20px;color:var(--muted)}
+.copy{font:inherit;font-size:14px;line-height:20px;padding:7px 14px;border:1px solid var(--gold);border-radius:2px;background:transparent;color:var(--gold);cursor:pointer}
+.copy:hover{background:var(--gold);color:#000}
+.copy:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.prompt pre{margin:0;padding:18px 20px;max-height:320px;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:13px;line-height:21px;color:#e6e6e6;white-space:pre-wrap;overflow-wrap:break-word}
 /* Footer */
 .foot{margin-top:96px;padding-top:40px;border-top:1px solid var(--line)}
 /* A frame a little lower than the page: less space between the sections (about 350 px less). */
 html.tight .sec{margin-top:72px}
 html.tight .sec::before{margin-bottom:44px}
 html.tight .foot{margin-top:72px}
-.links{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,auto);grid-auto-flow:column;gap:10px 24px;font-size:15px;line-height:22px}
+.links{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,auto);grid-auto-flow:column;gap:10px 24px;font-size:15px;line-height:22px}
 .links a{color:#fff;text-decoration:none}
 .links a:hover{color:var(--gold);text-decoration:underline}
 .disclaimer{margin-top:32px;font-size:14px;line-height:22px;color:var(--muted);max-width:780px}
@@ -161,6 +169,9 @@ html.tight .foot{margin-top:72px}
   .steps li{padding-left:42px}
   .steps li::before{top:16px;font-size:24px;line-height:24px}
   .doc{line-height:21px}
+  .prompt{margin-top:28px}
+  .prompt-head{padding:10px 12px 10px 14px}
+  .prompt pre{padding:14px;font-size:12px;line-height:19px;max-height:280px}
   .svc,.svc tbody,.svc tr,.svc td{display:block;width:auto}
   .svc{margin-top:24px;font-size:14px;line-height:21px}
   .svc thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -172,7 +183,7 @@ html.tight .foot{margin-top:72px}
   .svc td.plan,.svc td.key{display:inline-block;vertical-align:top}
   .svc td.plan{margin-right:12px}
   .foot{margin-top:60px;padding-top:32px}
-  .links{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(6,auto);gap:8px 16px;font-size:14px;line-height:21px}
+  .links{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(7,auto);gap:8px 16px;font-size:14px;line-height:21px}
   .disclaimer{margin-top:26px;font-size:13px;line-height:20px}
   /* A frame a little lower than the page, on a phone: about 230 px less. */
   html.tight .sec{margin-top:44px}
@@ -230,6 +241,7 @@ html.tight .foot{margin-top:72px}
   <p class="lead">Phones in the car send their position to a server your team runs, and a public page shows the car on a map with its progress, its next stop and its projected finish. Route&nbsp;Manager, the project&rsquo;s phone app, gives the crew a flight map, driving aids and a trip panel.</p>
   <div class="ctas">
     <a class="btn primary" href="https://track.dumbideafactory.com/" target="_blank" rel="noopener">See our tracker</a>
+    <a class="btn" href="#ai">Get started with AI</a>
     <a class="btn" href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/quick-start.md" target="_blank" rel="noopener">Try the demo</a>
     <a class="btn" href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo" target="_blank" rel="noopener">Get the code on GitHub</a>
   </div>
@@ -462,9 +474,81 @@ html.tight .foot{margin-top:72px}
   <p class="note">Both apps use the server&rsquo;s upload key, which opens uploads and nothing else.</p>
 </section>
 
+<section class="sec" aria-labelledby="ai">
+  <h2 id="ai">Get started with AI</h2>
+  <p class="intro">You do not need to be a programmer. An AI assistant, such as Claude or ChatGPT, can read our setup guide and walk your team through it one step at a time, in plain words. You click, paste and tell it what you see. Most of the setup is a single button on Render, a hosting company.</p>
+  <ol class="steps" role="list">
+    <li>
+      <h3>Open an AI assistant</h3>
+      <p>Any assistant that can read a web page will do, in a browser or its app. Use your own account.</p>
+    </li>
+    <li>
+      <h3>Paste our setup message</h3>
+      <p>Copy the message below and send it. It points the assistant to the guide, and tells it how to help: one step at a time, in plain words, and never with your keys.</p>
+    </li>
+    <li>
+      <h3>Answer its questions</h3>
+      <p>It asks which computer you use, which phones ride in the car, and when you leave. Then it gives you one step, and waits until you say it worked.</p>
+    </li>
+    <li>
+      <h3>Show it what you see</h3>
+      <p>Stuck on a screen or an error? Describe it, or send a screenshot with the keys blacked out, and it tells you what it means and what to do next.</p>
+    </li>
+  </ol>
+  <div class="prompt">
+    <div class="prompt-head"><span>The setup message</span><button class="copy" type="button" data-copy="setup-prompt">Copy</button></div>
+    <pre id="setup-prompt">I am setting up the Cannonball Real Time Tracker for my team. It is an open-source live tracker
+that shows our car on a map during a drive from New York to Los Angeles. I am not a programmer.
+Please guide me through the setup one step at a time.
+
+The setup guide is the file docs/start-here.md in this repository:
+https://github.com/dumbideafactory/dumb-idea-factory-public-repo
+Please read it first, and follow it in its order. If you cannot open links, tell me, and I will
+paste the page in.
+
+Other pages you may need, in the same folder (docs/): phones.md (setting up the phones),
+settings.md (the run's settings), runbook.md (rehearsal and run day), embedding.md (putting the
+page on our website), hosting.md (the same server set up by hand).
+
+How I would like you to help:
+- Give me one step at a time, and wait until I say it worked before the next one.
+- Use plain words. When a step uses a technical word, say what it means.
+- When I tell you what I see, or send a screenshot, tell me what it means and what to do next.
+- Never ask me for my operator key or my upload key, and never write a key for me: a key must be
+  made on my own computer, as step 1 of the guide says. If I paste a key by mistake, tell me to
+  make a new one.
+- Do not invent buttons, settings or commands. If the guide does not cover something, say so,
+  and point me to the project's issues on GitHub.
+- When a step needs the command line (Terminal on a Mac, PowerShell on Windows), give me the
+  exact line to paste, and tell me what I should see after it.
+
+First, ask me: which computer I use (Mac or Windows), which phones ride in the car (iPhone or
+Android), whether I already have a Render account, and when we leave.</pre>
+  </div>
+  <div class="grid three after">
+    <div class="item">
+      <h3>What it walks you through</h3>
+      <p>Making the upload key, pressing <strong>Deploy to Render</strong>, finding your operator key, setting up the phones with a QR code, entering your departure and stops, a private rehearsal, and run day.</p>
+    </div>
+    <div class="item">
+      <h3>What it cannot do</h3>
+      <p>Press the buttons for you, or make your keys. A key must be made on your own computer, with the one line the guide gives. Never paste a key into a chat.</p>
+    </div>
+    <div class="item">
+      <h3>Rather read it yourself?</h3>
+      <p>The same steps are in the <a href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/start-here.md" target="_blank" rel="noopener">step-by-step guide</a>. A coding assistant, such as Claude Code, reads the repository&rsquo;s own instructions and can run the rehearsal&rsquo;s command-line steps with you.</p>
+    </div>
+  </div>
+  <div class="ctas">
+    <a class="btn primary" href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/start-here.md" target="_blank" rel="noopener">Read the step-by-step guide</a>
+    <a class="btn" href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/setup-with-ai.md" target="_blank" rel="noopener">Setup with AI, in the docs</a>
+  </div>
+  <p class="note">The assistant can be wrong. If what it says does not match the guide or your screen, the guide wins. <strong>Rehearse every step before the day.</strong></p>
+</section>
+
 <section class="sec" aria-labelledby="how-to">
   <h2 id="how-to">How a team uses it</h2>
-  <p class="intro">The usual order for a team, from a first look on your own computer to the finish. Each step names the page of the docs to read.</p>
+  <p class="intro">The usual order for a team, from a first look on your own computer to the finish. Each step names the page of the docs to read. Not a programmer? <a href="#ai">Get started with AI</a>, or follow the <a href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/start-here.md" target="_blank" rel="noopener">step-by-step guide</a>.</p>
   <ol class="steps" role="list">
     <li>
       <h3>Try the demo</h3>
@@ -473,8 +557,8 @@ html.tight .foot{margin-top:72px}
     </li>
     <li>
       <h3>Put your server online</h3>
-      <p>Create one Render web service with a persistent disk from the example in the repository. The disk keeps the run through restarts and deploys, and it needs a paid instance type.</p>
-      <a class="doc" href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/hosting.md" target="_blank" rel="noopener">Docs: Hosting</a>
+      <p>Press <strong>Deploy to Render</strong> and paste one key: Render makes one web service with a persistent disk, which keeps the run through restarts. A disk needs a paid instance type. Your server never updates by itself.</p>
+      <a class="doc" href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/start-here.md" target="_blank" rel="noopener">Docs: Start here</a>
     </li>
     <li>
       <h3>Set your run</h3>
@@ -598,6 +682,8 @@ html.tight .foot{margin-top:72px}
       <li><a href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo" target="_blank" rel="noopener">GitHub repository</a></li>
       <li><a href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/releases" target="_blank" rel="noopener">Releases</a></li>
       <li><a href="https://track.dumbideafactory.com/" target="_blank" rel="noopener">Our tracker</a></li>
+      <li><a href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/start-here.md" target="_blank" rel="noopener">Start here</a></li>
+      <li><a href="#ai">Get started with AI</a></li>
       <li><a href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/quick-start.md" target="_blank" rel="noopener">Quick start</a></li>
       <li><a href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/hosting.md" target="_blank" rel="noopener">Hosting</a></li>
       <li><a href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/phones.md" target="_blank" rel="noopener">Phones</a></li>
@@ -612,5 +698,24 @@ html.tight .foot{margin-top:72px}
   <p class="disclaimer">An independent, open-source project, not affiliated with, endorsed by or sponsored by any event, film or data provider. Drivers obey every traffic law, all the way. Whoever runs a server is responsible for what its page shows and for the consent of everyone it shows. The software comes with no warranty.</p>
 </footer>
 </div>
+<script>
+// The copy button of "Get started with AI". Without the clipboard (an old browser, or a frame
+// that does not allow it), it selects the message instead, so it can be copied by hand.
+document.addEventListener('click', function (e) {
+  var btn = e.target.closest && e.target.closest('button.copy');
+  if (!btn) return;
+  var pre = document.getElementById(btn.getAttribute('data-copy'));
+  if (!pre) return;
+  function done(text) { btn.textContent = text; setTimeout(function () { btn.textContent = 'Copy'; }, 2000); }
+  function select() {
+    var r = document.createRange(); r.selectNodeContents(pre);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    done('Selected: press Ctrl+C or ⌘C');
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(pre.textContent).then(function () { done('Copied'); }, select);
+  } else select();
+});
+</script>
 </body>
 </html>
