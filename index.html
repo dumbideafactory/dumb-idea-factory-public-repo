@@ -105,6 +105,15 @@ main > .sec:first-child{margin-top:0}
 .steps li::before{content:counter(step);position:absolute;left:0;top:15px;font-size:30px;line-height:30px;font-weight:700;color:var(--gold)}
 .doc{display:inline-block;margin-top:10px;font-size:14px;line-height:22px}
 
+/* Services: a table on a wide screen; on a narrow one, a block for each service. */
+.svc{width:100%;margin-top:40px;border-collapse:collapse;table-layout:fixed;font-size:15px;line-height:22px}
+.svc .w-name{width:27%}.svc .w-use{width:37%}.svc .w-plan{width:18%}.svc .w-key{width:18%}
+.svc th{padding:0 16px 10px 0;border-bottom:1px solid var(--line);text-align:left;font-size:12px;line-height:16px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.svc td{padding:12px 16px 12px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--muted)}
+.svc th:last-child,.svc td:last-child{padding-right:0}
+.svc td:first-child{font-weight:700;color:#fff}
+.svc .key a{font-size:14px}
+
 /* Footer */
 .foot{margin-top:96px;padding-top:40px;border-top:1px solid var(--line)}
 /* A frame a little lower than the page: less space between the sections (about 350 px less). */
@@ -152,6 +161,16 @@ html.tight .foot{margin-top:72px}
   .steps li{padding-left:42px}
   .steps li::before{top:16px;font-size:24px;line-height:24px}
   .doc{line-height:21px}
+  .svc,.svc tbody,.svc tr,.svc td{display:block;width:auto}
+  .svc{margin-top:24px;font-size:14px;line-height:21px}
+  .svc thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .svc colgroup{display:none}
+  .svc tr{padding:14px 0;border-bottom:1px solid var(--line)}
+  .svc tr:first-child{border-top:1px solid var(--line)}
+  .svc td{padding:0;border:0}
+  .svc td + td{margin-top:4px}
+  .svc td.plan,.svc td.key{display:inline-block;vertical-align:top}
+  .svc td.plan{margin-right:12px}
   .foot{margin-top:60px;padding-top:32px}
   .links{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(6,auto);gap:8px 16px;font-size:14px;line-height:21px}
   .disclaimer{margin-top:26px;font-size:13px;line-height:20px}
@@ -489,6 +508,30 @@ html.tight .foot{margin-top:72px}
     </li>
   </ol>
   <p class="note"><strong>Nobody stands by for your run.</strong> Rehearse every step before the day, with the people who will do it.</p>
+</section>
+
+<section class="sec" aria-labelledby="services">
+  <h2 id="services">The services we used</h2>
+  <p class="intro">For our own run we opened the accounts below. To wire up the same features, open your own and put each key in your server&rsquo;s settings. Every data service is optional: without its key, the app leaves out the feature that needs it. The live tracker page needs none of the data services.</p>
+  <table class="svc" role="table">
+    <colgroup><col class="w-name"><col class="w-use"><col class="w-plan"><col class="w-key"></colgroup>
+    <thead role="rowgroup">
+      <tr role="row"><th scope="col" role="columnheader">Service</th><th scope="col" role="columnheader">What it does</th><th scope="col" role="columnheader">Plan</th><th scope="col" role="columnheader">Setting</th></tr>
+    </thead>
+    <tbody role="rowgroup">
+      <tr role="row"><td role="cell"><a href="https://openwebninja.com/" target="_blank" rel="noopener">Waze reports, through OpenWeb&nbsp;Ninja</a></td><td role="cell">Police and hazard reports from drivers</td><td class="plan" role="cell">Paid, 10,000 requests a month</td><td class="key" role="cell"><code>WAZE_API_KEY</code> and <code>WAZE_ENABLED=true</code></td></tr>
+      <tr role="row"><td role="cell"><a href="https://www.visualcrossing.com/weather-api" target="_blank" rel="noopener">Visual Crossing</a></td><td role="cell">Weather history and a 15-day forecast</td><td class="plan" role="cell">Paid plan</td><td class="key" role="cell"><code>VISUAL_CROSSING_KEY</code></td></tr>
+      <tr role="row"><td role="cell"><a href="https://rapidapi.com" target="_blank" rel="noopener">ADS-B Exchange, on RapidAPI</a></td><td role="cell">Live aircraft around the car</td><td class="plan" role="cell">Paid subscription</td><td class="key" role="cell"><code>RAPIDAPI_KEY</code></td></tr>
+      <tr role="row"><td role="cell"><a href="https://www.flightaware.com/aeroapi/" target="_blank" rel="noopener">FlightAware AeroAPI</a></td><td role="cell">A flight&rsquo;s route and airline, on a tap</td><td class="plan" role="cell">Personal tier</td><td class="key" role="cell"><code>AEROAPI_KEY</code></td></tr>
+      <tr role="row"><td role="cell"><a href="https://developer.tomtom.com" target="_blank" rel="noopener">TomTom</a></td><td role="cell">Road incidents, traffic speeds and fuel stations</td><td class="plan" role="cell">Free tier</td><td class="key" role="cell"><code>TOMTOM_KEY</code></td></tr>
+      <tr role="row"><td role="cell"><a href="https://platform.here.com" target="_blank" rel="noopener">HERE</a></td><td role="cell">Road incidents, beside TomTom&rsquo;s</td><td class="plan" role="cell">Free tier</td><td class="key" role="cell"><code>HERE_API_KEY</code></td></tr>
+      <tr role="row"><td role="cell"><a href="https://mapsplatform.google.com" target="_blank" rel="noopener">Google Maps Platform, Routes&nbsp;API</a></td><td role="cell">Usual traffic for a planned departure</td><td class="plan" role="cell">Pay as you go</td><td class="key" role="cell"><code>GOOGLE_ROUTES_KEY</code></td></tr>
+      <tr role="row"><td role="cell"><a href="https://developer.apple.com/programs/" target="_blank" rel="noopener">Apple Developer Program</a></td><td role="cell">TestFlight installs, and the Apple Maps key for search and directions</td><td class="plan" role="cell">Yearly membership</td><td class="key" role="cell"><code>APPLE_MAPS_KEY_ID</code> and two&nbsp;more</td></tr>
+      <tr role="row"><td role="cell"><a href="https://render.com/pricing" target="_blank" rel="noopener">Render</a></td><td role="cell">Hosts the server and the tracker page</td><td class="plan" role="cell">Paid instance with a disk</td><td class="key" role="cell"><a href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/hosting.md" target="_blank" rel="noopener">Docs: Hosting</a></td></tr>
+      <tr role="row"><td role="cell"><a href="https://expo.dev" target="_blank" rel="noopener">Expo</a></td><td role="cell">Builds the app and sends its updates (EAS)</td><td class="plan" role="cell">Free to start</td><td class="key" role="cell"><a href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/phones.md" target="_blank" rel="noopener">Docs: Phones</a></td></tr>
+    </tbody>
+  </table>
+  <p class="note">Free, with no account: aircraft photos from Planespotters.net and the tracker page&rsquo;s base map from OpenFreeMap. Each provider has its own terms on what you may store, show in public and credit, so read them first. Waze reports come from a reseller, not from Waze, and are not licensed or endorsed by Waze. <a href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/providers.md" target="_blank" rel="noopener">Docs: Data providers</a> has the details of each one.</p>
 </section>
 
 <section class="sec" aria-labelledby="limits">
