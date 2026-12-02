@@ -80,7 +80,19 @@ issue, a pull request or a chat ([SECURITY.md](../SECURITY.md)).
 
 The keys for the paid data services are optional. [providers.md](providers.md) explains them.
 
-## Set it up on Render
+## The quick way: the Deploy to Render button
+
+[start-here.md](start-here.md) uses a button that makes the server from `render.yaml`, at the
+root of this repository. That file is short on purpose: one service and one disk, the operator
+key made by Render (`generateValue`), the upload key asked for, and no automatic deploys
+(`autoDeployTrigger: "off"`), so a change to this repository never restarts your server. The
+service runs this repository's code as it was when you pressed the button. You take a newer
+version with **Manual Deploy**. `tools/deploy-button.test.mjs` holds the file to its rules.
+
+For anything more (the data services' keys, your own copy of the code, another name), set it up
+by hand, as below.
+
+## Set it up on Render by hand
 
 You need your own copy of the code in a git repository that Render can read, such as a fork,
 and a Render account.

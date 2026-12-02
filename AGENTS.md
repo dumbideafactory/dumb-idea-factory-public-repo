@@ -16,6 +16,22 @@ the project is `CannonballTracker` (`cannonballtracker`, `cannonball-tracker`).
   holds the keys, caches answers and keeps to hourly caps. It is also the live tracker: the
   phones' upload endpoint, the operator's endpoint and the public page.
 
+## Helping a team set up its tracker
+
+Most people who set up a tracker are not programmers. When someone asks for help with the setup,
+follow [docs/start-here.md](docs/start-here.md), in its order, one step at a time, in plain words.
+[docs/setup-with-ai.md](docs/setup-with-ai.md) is the message they may paste into a chat assistant.
+
+- Never ask for a key, and never print one. Keys go in Render's dashboard or in `server/.env`.
+  The tools read `server/.env` themselves.
+- Never make a key yourself: a key is made with `openssl rand -hex 32` (or step 1 of the guide)
+  on the person's own computer.
+- With no `--base`, `--local` or `TRACK_BASE`, the operator's tools act on no server. Check which
+  server a command acts on before you run it, and ask before anything the server would refuse
+  without `force=true`.
+- `render.yaml` at the root is the Blueprint of the Deploy to Render button. Every team that
+  pressed it runs it, so change it rarely. `tools/deploy-button.test.mjs` holds its rules.
+
 ## Where things are
 
 - `app/App.tsx`: the top level of the app. `app/src/`: the code, with each test beside its
@@ -40,7 +56,8 @@ the project is `CannonballTracker` (`cannonballtracker`, `cannonball-tracker`).
 - `server/.env.example`: the server's main settings, explained. `app/.env.example`: the
   app's settings for your own computer.
 - `tools/repo-check/`: the repository checks. `tools/app-icons/`: draws the app icons.
-- `deploy/render.example.yaml`: an example host setup, to copy.
+- `render.yaml`: the Blueprint of the Deploy to Render button. `deploy/render.example.yaml`: the
+  full example host setup, to copy.
 - `.github/`: CI, and the issue and pull request templates.
 
 ## How to test
