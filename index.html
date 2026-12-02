@@ -114,6 +114,16 @@ main > .sec:first-child{margin-top:0}
 .svc td:first-child{font-weight:700;color:#fff}
 .svc .key a{font-size:14px}
 
+/* Two ways to use it: a card for each path, with the same five lines in each */
+.path h3{font-size:20px;line-height:26px}
+.path dl{margin:14px 0 0}
+.path dt{margin-top:12px;font-size:12px;line-height:16px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.path dd{margin:4px 0 0;color:#fff}
+.path .doc{margin-top:16px}
+/* Where a step is done: in a browser, or on the command line */
+.tag{display:inline-block;margin-left:8px;padding:0 8px;border:1px solid #444;border-radius:10px;font-size:12px;line-height:18px;font-weight:500;letter-spacing:.02em;color:var(--muted);vertical-align:2px;white-space:nowrap}
+.tag.cl{border-color:var(--gold);color:var(--gold)}
+
 
 /* Get started with AI: the message to paste, with a copy button */
 .prompt{margin-top:40px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
@@ -155,6 +165,7 @@ html.tight .foot{margin-top:72px}
   .grid,.grid.three{grid-template-columns:minmax(0,1fr);gap:24px;margin-top:30px}
   .after{margin-top:24px}
   .cards .item{padding:18px}
+  .path h3{font-size:18px;line-height:24px}
   .note{margin-top:32px;padding:14px 16px;font-size:14px;line-height:22px}
   .media,.media.flip,.media.op{grid-template-columns:minmax(0,1fr);gap:0;margin-top:36px}
   .media > .shot,.media > .stack,.media.flip > .shot,.media.flip > .stack{grid-column:auto;grid-row:auto}
@@ -185,7 +196,7 @@ html.tight .foot{margin-top:72px}
   .svc td.plan,.svc td.key{display:inline-block;vertical-align:top}
   .svc td.plan{margin-right:12px}
   .foot{margin-top:60px;padding-top:32px}
-  .links{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(7,auto);gap:8px 16px;font-size:14px;line-height:21px}
+  .links{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(8,auto);gap:8px 16px;font-size:14px;line-height:21px}
   .disclaimer{margin-top:26px;font-size:13px;line-height:20px}
   /* A frame a little lower than the page, on a phone: about 230 px less. */
   html.tight .sec{margin-top:44px}
@@ -246,13 +257,13 @@ html.tight .foot{margin-top:72px}
 
 <header class="hero">
   <h1>Cannonball Real&nbsp;Time Tracker Project</h1>
-  <p class="sub">Open-source live tracking for teams that drive New&nbsp;York to Los&nbsp;Angeles.</p>
+  <p class="sub">Open-source live tracking for a long drive: New&nbsp;York to Los&nbsp;Angeles, or a route of your own.</p>
   <p class="headline">Follow the car live. Your team decides what the public sees.</p>
-  <p class="lead">Phones in the car send their position to a server your team runs, and a public page shows the car on a map with its progress, its next stop and its projected finish. Route&nbsp;Manager, the project&rsquo;s phone app, gives the crew a flight map, driving aids and a trip panel.</p>
+  <p class="lead">Phones in the car send their position to a server your team runs, and a public page shows the car on a map with its progress, its next stop and its projected finish. Route&nbsp;Manager, the project&rsquo;s crew app, adds a flight map, driving aids and a trip panel for teams that build it: it is not in the App Store.</p>
   <div class="ctas">
     <a class="btn primary" href="https://track.dumbideafactory.com/" target="_blank" rel="noopener">See our tracker</a>
     <a class="btn" href="#ai">Get started with AI</a>
-    <a class="btn" href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/quick-start.md" target="_blank" rel="noopener">Try the demo</a>
+    <a class="btn" href="#paths">Two ways to use it</a>
     <a class="btn" href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo" target="_blank" rel="noopener">Get the code on GitHub</a>
   </div>
   <figure class="shot">
@@ -267,7 +278,7 @@ html.tight .foot{margin-top:72px}
   <div class="grid three cards">
     <div class="item">
       <h3>A phone app for the crew</h3>
-      <p>Route&nbsp;Manager shows live aircraft and the road ahead, times the drive by driver, and puts the car on your team&rsquo;s live page.</p>
+      <p>Route&nbsp;Manager shows live aircraft and the road ahead, times the drive by driver, and puts the car on your team&rsquo;s live page. It is not in the App Store: a team that wants it builds it.</p>
     </div>
     <div class="item">
       <h3>A tracker your team runs</h3>
@@ -281,9 +292,38 @@ html.tight .foot{margin-top:72px}
   <p class="note">See it in use at <a href="https://track.dumbideafactory.com/" target="_blank" rel="noopener">track.dumbideafactory.com</a>, our own tracker.</p>
 </section>
 
+<section class="sec" aria-labelledby="paths">
+  <h2 id="paths">Two ways to use it</h2>
+  <p class="intro">Most teams want the first: the tracker, with a free GPS app on the phones. Route&nbsp;Manager is for a team with someone who can build an iPhone app.</p>
+  <div class="grid cards">
+    <div class="item path">
+      <h3>The tracker</h3>
+      <dl>
+        <dt>Who can set it up</dt><dd>Anyone, with the step-by-step guide or an AI assistant. No coding.</dd>
+        <dt>Phones</dt><dd>OwnTracks or Traccar Client, free, on iPhone or Android.</dd>
+        <dt>Time</dt><dd>About an hour, spread over a few days, and a rehearsal.</dd>
+        <dt>Cost</dt><dd>A Render server with a disk: about $7.25 a month in 2026, billed by the second.</dd>
+        <dt>The crew gets</dt><dd>A GPS app that reports the car. The operator starts the run and names the driver.</dd>
+      </dl>
+      <a class="doc" href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/start-here.md" target="_blank" rel="noopener">Docs: Start here</a>
+    </div>
+    <div class="item path">
+      <h3>The tracker plus Route&nbsp;Manager</h3>
+      <dl>
+        <dt>Who can set it up</dt><dd>Someone who can build an iPhone app from code, with a command line.</dd>
+        <dt>Phones</dt><dd>Route&nbsp;Manager on iPhone, built by your team. Not in the App Store, and no Android build.</dd>
+        <dt>Time</dt><dd>Days. Building it for a new team has not been tried yet.</dd>
+        <dt>Cost</dt><dd>The same server, plus the Apple Developer Program at $99 a year, and the data accounts you choose.</dd>
+        <dt>The crew gets</dt><dd>A flight map, alerts, road reports, route ranking, a trip panel and a planner.</dd>
+      </dl>
+      <a class="doc" href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/route-manager.md" target="_blank" rel="noopener">Docs: Route Manager</a>
+    </div>
+  </div>
+</section>
+
 <section class="sec" aria-labelledby="app">
   <h2 id="app">Route&nbsp;Manager, the phone app</h2>
-  <p class="intro">Route&nbsp;Manager is the project&rsquo;s own phone app, for the people in the car. It shows what is around the car, measures the trip and, with Share live on, sends the car&rsquo;s position to your server during a run.</p>
+  <p class="intro">Route&nbsp;Manager is the project&rsquo;s own phone app, for the people in the car. It shows what is around the car, measures the trip and, with Share live on, sends the car&rsquo;s position to your server during a run. <strong>It is not in the App Store:</strong> your team builds it from the code. Its crew tools know only New&nbsp;York to Los&nbsp;Angeles.</p>
   <div class="app">
     <figure class="shot phone c1">
       <img class="r-alerts" src="images/app-alerts.jpg" width="736" height="1049" loading="lazy" decoding="async" alt="Route Manager&rsquo;s alert settings: the alert distance, the alert mode, the sound, and a switch that reads out the road conditions ahead.">
@@ -291,7 +331,7 @@ html.tight .foot{margin-top:72px}
     </figure>
     <div class="item c1 r2">
       <h3>Live aircraft around you</h3>
-      <p>See live aircraft on a map and in a list, within a radius you set around the phone. Military, government and other notable aircraft are marked.</p>
+      <p>See live aircraft on a map and in a list, within a radius you set around the phone. Military, police, government and other notable aircraft are marked, so the crew knows what is overhead.</p>
     </div>
     <div class="item c1 r3">
       <h3>Details at a tap</h3>
@@ -329,8 +369,12 @@ html.tight .foot{margin-top:72px}
       <h3>Share live</h3>
       <p>With Share live on, the phone sends the car&rsquo;s position to your team&rsquo;s server during a run, screen off included. With no signal it keeps about 8&nbsp;hours of positions and sends them when it can.</p>
     </div>
+    <div class="item c2 r6">
+      <h3>Which route today</h3>
+      <p>The three routes are ranked on police reports, accidents, road work, traffic and weather, for when you pass each stretch. Pick the weighting: fastest time, balanced, or police reports first. Each ranking says how sure it is.</p>
+    </div>
   </div>
-  <p class="note">The flight map and the road information come from outside data services, most of them paid, through your server and your own accounts. The live tracker needs none of them. <strong>Let a passenger handle the phone: nobody should work the app while driving.</strong></p>
+  <p class="note">The flight map and the road information come from outside data services, most of them paid, through your server and your own accounts. The live tracker needs none of them. <strong>Let a passenger handle the phone: nobody should work the app while driving.</strong> Drivers obey every traffic law. <a href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/route-manager.md" target="_blank" rel="noopener">Docs: Route Manager</a> says what building it takes.</p>
 </section>
 
 <section class="sec" aria-labelledby="live-page">
@@ -446,7 +490,7 @@ html.tight .foot{margin-top:72px}
     </div>
     <div class="item">
       <h3>Quiet by default</h3>
-      <p>By default nothing on the page tells when the car leaves or where it plans to stop before the run begins, and the current speed stays hidden. Your team can choose to show more, one setting at a time.</p>
+      <p>By default nothing on the page tells when the car leaves or where it plans to stop before the run begins, and the current speed stays hidden. The route lines and the start and finish points show at all times. Your team can choose to show more, one setting at a time.</p>
     </div>
     <div class="item">
       <h3>First names only</h3>
@@ -462,7 +506,7 @@ html.tight .foot{margin-top:72px}
 
 <section class="sec" aria-labelledby="gps-apps">
   <h2 id="gps-apps">Phones without the app</h2>
-  <p class="intro">No app build yet, or an Android phone? Two free GPS apps can put the car on the map instead.</p>
+  <p class="intro">No one to build Route&nbsp;Manager, or an Android phone? Two free GPS apps put the car on the map instead. The step-by-step guide uses them.</p>
   <div class="grid">
     <div class="item">
       <h3>Two free apps</h3>
@@ -470,15 +514,15 @@ html.tight .foot{margin-top:72px}
     </div>
     <div class="item">
       <h3>The same rules as the app</h3>
-      <p>The server turns their reports into the same upload as the app&rsquo;s, with the same checks, storage and approval. The operator page draws a QR code that sets either app up.</p>
+      <p>The server turns their reports into the same upload as the app&rsquo;s, with the same checks, storage and approval. The operator page draws a QR code that sets either app up: OwnTracks with the camera, Traccar Client with its own scanner.</p>
     </div>
     <div class="item">
       <h3>The operator fills the gaps</h3>
-      <p>These apps have no Start button, driver choice or Share live switch. The operator sets the start and each change of driver on the operator page, and can hide the car there. The finish needs no press.</p>
+      <p>These apps have no Start button, driver choice or Share live switch. The operator sets the planned start before the public window opens, presses Start now as the car leaves, names each driver, and can hide the car. The finish needs no press.</p>
     </div>
     <div class="item">
       <h3>Mix them, and know what was tried</h3>
-      <p>You can mix them, for example the app on one phone and Traccar Client on a spare. OwnTracks on an iPhone has been tried against a server set up from the docs. Traccar Client and Android phones have so far been tried only by the tests.</p>
+      <p>You can mix them, for example the app on one phone and Traccar Client on a spare. Tried: OwnTracks on an iPhone, set up by hand, against a server set up from the docs. Not yet tried: the QR codes on a real phone, Traccar Client, any Android phone, and the Deploy to Render button on a new account.</p>
     </div>
   </div>
   <p class="note">Both apps use the server&rsquo;s upload key, which opens uploads and nothing else.</p>
@@ -498,7 +542,7 @@ html.tight .foot{margin-top:72px}
     </li>
     <li>
       <h3>Answer its questions</h3>
-      <p>It asks which computer you use, which phones ride in the car, and when you leave. Then it gives you one step, and waits until you say it worked.</p>
+      <p>It asks which computer you use, which phones ride in the car, whether you drive New&nbsp;York to Los&nbsp;Angeles or a route of your own, and when you leave. Then it gives you one step, and waits until you say it worked.</p>
     </li>
     <li>
       <h3>Show it what you see</h3>
@@ -508,8 +552,8 @@ html.tight .foot{margin-top:72px}
   <div class="prompt">
     <div class="prompt-head"><span>The setup message</span><button class="copy" type="button" data-copy="setup-prompt">Copy</button></div>
     <pre id="setup-prompt">I am setting up the Cannonball Real Time Tracker for my team. It is an open-source live tracker
-that shows our car on a map during a drive from New York to Los Angeles. I am not a programmer.
-Please guide me through the setup one step at a time.
+that shows our car on a map during a long drive, such as New York to Los Angeles.
+I am not a programmer. Please guide me through the setup one step at a time.
 
 The setup guide is the file docs/start-here.md in this repository:
 https://github.com/dumbideafactory/dumb-idea-factory-public-repo
@@ -517,8 +561,10 @@ Please read it first, and follow it in its order. If you cannot open links, tell
 paste the page in.
 
 Other pages you may need, in the same folder (docs/): phones.md (setting up the phones),
-settings.md (the run's settings), runbook.md (rehearsal and run day), embedding.md (putting the
-page on our website), hosting.md (the same server set up by hand).
+settings.md (the run's settings), your-route.md (only if we do not drive New York to Los
+Angeles), runbook.md (rehearsal and run day), embedding.md (putting the page on our website),
+hosting.md (the same server set up by hand), route-manager.md (the crew app, which needs
+someone who can build an iPhone app).
 
 How I would like you to help:
 - Give me one step at a time, and wait until I say it worked before the next one.
@@ -533,7 +579,8 @@ How I would like you to help:
   exact line to paste, and tell me what I should see after it.
 
 First, ask me: which computer I use (Mac or Windows), which phones ride in the car (iPhone or
-Android), whether I already have a Render account, and when we leave.</pre>
+Android), whether we drive New York to Los Angeles or a route of our own, whether I already have
+a Render account, and when we leave.</pre>
   </div>
   <div class="grid three after">
     <div class="item">
@@ -558,55 +605,55 @@ Android), whether I already have a Render account, and when we leave.</pre>
 
 <section class="sec" aria-labelledby="how-to">
   <h2 id="how-to">How a team uses it</h2>
-  <p class="intro">The usual order for a team, from a first look on your own computer to the finish. Each step names the page of the docs to read. Not a programmer? <a href="#ai">Get started with AI</a>, or follow the <a href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/start-here.md" target="_blank" rel="noopener">step-by-step guide</a>.</p>
+  <p class="intro">The usual order for a team, from the server to the finish. Steps marked <span class="tag">Browser</span> need only a web browser; <span class="tag cl">Command line</span> needs a copy of the code and Node.js on a computer. Not a programmer? <a href="#ai">Get started with AI</a>, or follow the <a href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/start-here.md" target="_blank" rel="noopener">step-by-step guide</a>.</p>
   <ol class="steps" role="list">
     <li>
-      <h3>Try the demo</h3>
-      <p>Clone the repository, then run <code>npm ci</code> and <code>npm run demo</code> in its server folder. The real server starts on your computer and gets a simulated drive of about 20&nbsp;minutes, with no keys or accounts.</p>
-      <a class="doc" href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/quick-start.md" target="_blank" rel="noopener">Docs: Quick start</a>
-    </li>
-    <li>
-      <h3>Put your server online</h3>
-      <p>Press <strong>Deploy to Render</strong> and paste one key: Render makes one web service with a persistent disk, which keeps the run through restarts. A disk needs a paid instance type. Your server never updates by itself.</p>
+      <h3>Put your server online <span class="tag">Browser</span></h3>
+      <p>Make the upload key with one line on your computer, press <strong>Deploy to Render</strong> and paste it: Render makes one web service with a persistent disk, which keeps the run through restarts. Your server never updates by itself.</p>
       <a class="doc" href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/start-here.md" target="_blank" rel="noopener">Docs: Start here</a>
     </li>
     <li>
-      <h3>Set your run</h3>
-      <p>Give your departure, route, plan time and stops, and choose what the page shows before the start. Try the values first: a dry run prints the plan in words, or every problem.</p>
+      <h3>Your own route, if you need one <span class="tag cl">Command line</span></h3>
+      <p>Not driving New&nbsp;York to Los&nbsp;Angeles? Write your start, finish and towns in a short file, run one command, and make your server from your own fork of the code. Best done before step&nbsp;1.</p>
+      <a class="doc" href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/your-route.md" target="_blank" rel="noopener">Docs: Your route</a>
+    </li>
+    <li>
+      <h3>Set your run <span class="tag">Browser</span></h3>
+      <p>Give your departure, route, plan time and stops in Render&rsquo;s settings, and choose what the page shows before the start. The guide lists each route&rsquo;s towns by mile, to place your stops.</p>
       <a class="doc" href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/settings.md" target="_blank" rel="noopener">Docs: Settings</a>
     </li>
     <li>
-      <h3>Put the phones on the map</h3>
-      <p>Install your build of Route&nbsp;Manager, or OwnTracks or Traccar Client, on each phone in the car; on Android, one of the two apps. The operator approves each phone once. The first one approved leads. The others stand in as spares.</p>
+      <h3>Put the phones on the map <span class="tag">Browser</span></h3>
+      <p>Install OwnTracks or Traccar Client on each phone in the car and scan the operator page&rsquo;s QR code, Traccar Client with its own scanner. Or your team&rsquo;s build of Route&nbsp;Manager. The operator approves each phone once; the first one approved leads.</p>
       <a class="doc" href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/phones.md" target="_blank" rel="noopener">Docs: Phones</a>
     </li>
     <li>
-      <h3>Put the page on your website</h3>
+      <h3>Put the page on your website <span class="tag">Browser</span></h3>
       <p>Show the public page in a frame on your team&rsquo;s site: 980&nbsp;by&nbsp;700&nbsp;pixels for the wide layout, or 320&nbsp;by&nbsp;1,160 for a narrow column.</p>
       <a class="doc" href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/embedding.md" target="_blank" rel="noopener">Docs: Embedding</a>
     </li>
     <li>
-      <h3>Rehearse</h3>
-      <p>Drive once with the real phones under a test banner, or send a made-up drive, and watch it through a private preview link. Then clean up. The preflight check tells you when nothing is left over.</p>
+      <h3>Rehearse <span class="tag">Browser</span></h3>
+      <p>Drive with the real phones and watch it on a private preview link, with one phone in airplane mode for a while. A rehearsal on the public page under a test banner, and its clean-up, take the command line.</p>
       <a class="doc" href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/runbook.md#days-before-a-rehearsal-under-a-test-banner" target="_blank" rel="noopener">Docs: Runbook, the rehearsal</a>
     </li>
     <li>
-      <h3>Run day</h3>
-      <p>Run the preflight check as the public window opens, start the watcher, and press Start as the car leaves. Driver changes take a tap and a confirmation, and the finish records itself.</p>
+      <h3>Run day <span class="tag">Browser</span></h3>
+      <p>From the operator page: set the planned start before the public window opens, press Start now as the car leaves, and name each driver. The finish records itself. On the command line, the preflight check and the watcher add alarms.</p>
       <a class="doc" href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/runbook.md" target="_blank" rel="noopener">Docs: Runbook</a>
     </li>
     <li>
-      <h3>After the finish</h3>
-      <p>The page stays on the finished run. Lock the finish, keep a copy of the log, and take the page down or delete the data when you choose.</p>
+      <h3>After the finish <span class="tag">Browser</span></h3>
+      <p>The page stays on the finished run for as long as your server runs: deleting the server takes the results page down too. Keeping a copy of the log takes the command line.</p>
       <a class="doc" href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/runbook.md#after-the-finish" target="_blank" rel="noopener">Docs: Runbook, after the finish</a>
     </li>
   </ol>
-  <p class="note"><strong>Nobody stands by for your run.</strong> Rehearse every step before the day, with the people who will do it.</p>
+  <p class="note"><strong>Nobody stands by for your run.</strong> Rehearse every step before the day, with the people who will do it. With a command line, <a href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/quick-start.md" target="_blank" rel="noopener">the demo</a> runs the real server on your computer with a simulated drive of about 20&nbsp;minutes, no keys or accounts needed.</p>
 </section>
 
 <section class="sec" aria-labelledby="services">
   <h2 id="services">The services we used</h2>
-  <p class="intro">For our own run we opened the accounts below. To wire up the same features, open your own and put each key in your server&rsquo;s settings. Every data service is optional: without its key, the app leaves out the feature that needs it. The live tracker page needs none of the data services.</p>
+  <p class="intro">For our own run we opened the accounts below. To wire up the same features, open your own and put each key in your server&rsquo;s settings. Every data service is optional: without its key, the app leaves out the feature that needs it. The live tracker page needs none of the data services: the tracker alone costs only the Render server, about $7.25 a month in 2026. Route&nbsp;Manager adds the Apple Developer Program, $99 a year, and the data accounts you choose.</p>
   <table class="svc" role="table">
     <colgroup><col class="w-name"><col class="w-use"><col class="w-plan"><col class="w-key"></colgroup>
     <thead role="rowgroup">
@@ -620,9 +667,9 @@ Android), whether I already have a Render account, and when we leave.</pre>
       <tr role="row"><td role="cell"><a href="https://developer.tomtom.com" target="_blank" rel="noopener">TomTom</a></td><td role="cell">Road incidents, traffic speeds and fuel stations</td><td class="plan" role="cell">Free tier</td><td class="key" role="cell"><code>TOMTOM_KEY</code></td></tr>
       <tr role="row"><td role="cell"><a href="https://platform.here.com" target="_blank" rel="noopener">HERE</a></td><td role="cell">Road incidents, beside TomTom&rsquo;s</td><td class="plan" role="cell">Free tier</td><td class="key" role="cell"><code>HERE_API_KEY</code></td></tr>
       <tr role="row"><td role="cell"><a href="https://mapsplatform.google.com" target="_blank" rel="noopener">Google Maps Platform, Routes&nbsp;API</a></td><td role="cell">Usual traffic for a planned departure</td><td class="plan" role="cell">Pay as you go</td><td class="key" role="cell"><code>GOOGLE_ROUTES_KEY</code></td></tr>
-      <tr role="row"><td role="cell"><a href="https://developer.apple.com/programs/" target="_blank" rel="noopener">Apple Developer Program</a></td><td role="cell">TestFlight installs, and the Apple Maps key for search and directions</td><td class="plan" role="cell">Yearly membership</td><td class="key" role="cell"><code>APPLE_MAPS_KEY_ID</code> and two&nbsp;more</td></tr>
-      <tr role="row"><td role="cell"><a href="https://render.com/pricing" target="_blank" rel="noopener">Render</a></td><td role="cell">Hosts the server and the tracker page</td><td class="plan" role="cell">Paid instance with a disk</td><td class="key" role="cell"><a href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/hosting.md" target="_blank" rel="noopener">Docs: Hosting</a></td></tr>
-      <tr role="row"><td role="cell"><a href="https://expo.dev" target="_blank" rel="noopener">Expo</a></td><td role="cell">Builds the app and sends its updates (EAS)</td><td class="plan" role="cell">Free to start</td><td class="key" role="cell"><a href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/phones.md" target="_blank" rel="noopener">Docs: Phones</a></td></tr>
+      <tr role="row"><td role="cell"><a href="https://developer.apple.com/programs/" target="_blank" rel="noopener">Apple Developer Program</a></td><td role="cell">TestFlight installs, and the Apple Maps key for search and directions</td><td class="plan" role="cell">$99 a year</td><td class="key" role="cell"><code>APPLE_MAPS_KEY_ID</code> and two&nbsp;more</td></tr>
+      <tr role="row"><td role="cell"><a href="https://render.com/pricing" target="_blank" rel="noopener">Render</a></td><td role="cell">Hosts the server and the tracker page</td><td class="plan" role="cell">Starter, $7 a month, and a disk, $0.25 per GB a month (2026)</td><td class="key" role="cell"><a href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/hosting.md" target="_blank" rel="noopener">Docs: Hosting</a></td></tr>
+      <tr role="row"><td role="cell"><a href="https://expo.dev" target="_blank" rel="noopener">Expo</a></td><td role="cell">Builds the app and sends its updates (EAS)</td><td class="plan" role="cell">Free to start</td><td class="key" role="cell"><a href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/route-manager.md" target="_blank" rel="noopener">Docs: Route Manager</a></td></tr>
     </tbody>
   </table>
   <p class="note">Free, with no account: aircraft photos from Planespotters.net and the tracker page&rsquo;s base map from OpenFreeMap. Each provider has its own terms on what you may store, show in public and credit, so read them first. Waze reports come from a reseller, not from Waze, and are not licensed or endorsed by Waze. <a href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/providers.md" target="_blank" rel="noopener">Docs: Data providers</a> has the details of each one.</p>
@@ -633,8 +680,8 @@ Android), whether I already have a Render account, and when we leave.</pre>
   <p class="intro">Read these before you plan your run around it.</p>
   <div class="grid three">
     <div class="item">
-      <h3>Not for any route</h3>
-      <p>This release knows one drive, New&nbsp;York to Los&nbsp;Angeles, on three routes: central, northern and southern.</p>
+      <h3>Not one click for your own route</h3>
+      <p>New&nbsp;York to Los&nbsp;Angeles ships ready, on three routes. <a href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/your-route.md" target="_blank" rel="noopener">Your own start, finish and routes</a> take a short file, one command on a computer, and a server made from your own fork. Route&nbsp;Manager&rsquo;s crew tools stay New&nbsp;York to Los&nbsp;Angeles.</p>
     </div>
     <div class="item">
       <h3>Not for several cars</h3>
@@ -649,8 +696,8 @@ Android), whether I already have a Render account, and when we leave.</pre>
       <p>Nobody is on call during your run. The docs and the tools are what there is, so rehearse before it.</p>
     </div>
     <div class="item">
-      <h3>Not finished on the phone side</h3>
-      <p>Building Route&nbsp;Manager for a new team has not been tested end to end, and installing it through TestFlight or an internal build needs a paid Apple Developer Program membership. The Android app has never been built.</p>
+      <h3>Not an app in the App Store</h3>
+      <p>Route&nbsp;Manager is built by each team that wants it, and installing it through TestFlight or an internal build needs a paid Apple Developer Program membership. Building it for a new team has not been tested end to end, and the Android app has never been built.</p>
     </div>
     <div class="item">
       <h3>Not affiliated</h3>
@@ -662,7 +709,7 @@ Android), whether I already have a Render account, and when we leave.</pre>
 
 <section class="sec" aria-labelledby="get-involved">
   <h2 id="get-involved">Get involved</h2>
-  <p class="intro">Every team that runs it can help build it. Issues, discussions and pull requests go to the <a href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo" target="_blank" rel="noopener">GitHub repository</a>.</p>
+  <p class="intro">Every team that runs it can help build it. Issues, discussions and pull requests go to the <a href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo" target="_blank" rel="noopener">GitHub repository</a>. Questions go to its <a href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/discussions" target="_blank" rel="noopener">Discussions</a>, with a free GitHub account.</p>
   <div class="grid three">
     <div class="item">
       <h3>Contribute</h3>
@@ -679,7 +726,7 @@ Android), whether I already have a Render account, and when we leave.</pre>
   </div>
   <div class="ctas">
     <a class="btn primary" href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo" target="_blank" rel="noopener">Get the code on GitHub</a>
-    <a class="btn" href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/quick-start.md" target="_blank" rel="noopener">Try the demo</a>
+    <a class="btn" href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/quick-start.md" target="_blank" rel="noopener">Try the demo (command line)</a>
     <a class="btn" href="https://track.dumbideafactory.com/" target="_blank" rel="noopener">See our tracker</a>
   </div>
 </section>
@@ -697,6 +744,8 @@ Android), whether I already have a Render account, and when we leave.</pre>
       <li><a href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/quick-start.md" target="_blank" rel="noopener">Quick start</a></li>
       <li><a href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/hosting.md" target="_blank" rel="noopener">Hosting</a></li>
       <li><a href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/phones.md" target="_blank" rel="noopener">Phones</a></li>
+      <li><a href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/route-manager.md" target="_blank" rel="noopener">Route Manager</a></li>
+      <li><a href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/your-route.md" target="_blank" rel="noopener">Your route</a></li>
       <li><a href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/runbook.md" target="_blank" rel="noopener">Run day</a></li>
       <li><a href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/embedding.md" target="_blank" rel="noopener">Embedding</a></li>
       <li><a href="https://github.com/dumbideafactory/dumb-idea-factory-public-repo/blob/main/docs/published.md" target="_blank" rel="noopener">What the page publishes</a></li>
