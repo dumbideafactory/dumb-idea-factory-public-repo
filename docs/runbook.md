@@ -6,6 +6,11 @@ Then it lists what can go wrong, each as symptom, cause and fix.
 Nobody stands by for your run. Rehearse everything on this page before the day, with the people
 who will do it.
 
+This page uses the command line on the operator's computer. A team without one can run the day
+from the operator page alone, as [start-here.md](start-here.md) step 8 says, and rehearse on a
+preview link. The parts that only the command line does are the rehearsal on the public page
+and its clean-up, the preflight check, the watcher, and keeping the log.
+
 How the parts fit together is in [ARCHITECTURE.md](../ARCHITECTURE.md). What the page shows, and
 which setting hides what, is in [published.md](published.md).
 
@@ -111,7 +116,7 @@ door instead, and the demo then sets the start and the drivers as you would for 
 ### Days before: approve the phones
 
 1. On each phone, install the app built for your server, or OwnTracks or Traccar Client. On an
-   Android phone, use Traccar Client or OwnTracks: the project's app has no Android build.
+   Android phone, use Traccar Client or OwnTracks: Route Manager has no Android build.
    [phones.md](phones.md) says how to set up each of them. The operator page's **Set up a
    phone** section makes a QR code that sets up either app in one go.
 2. On each phone: location **Always** (on Android, **Allow all the time**) and **precise**, date

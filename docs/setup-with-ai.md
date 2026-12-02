@@ -13,8 +13,8 @@ press the buttons for you, and it must never see your keys.
 
 ```
 I am setting up the Cannonball Real Time Tracker for my team. It is an open-source live tracker
-that shows our car on a map during a drive from New York to Los Angeles. I am not a programmer.
-Please guide me through the setup one step at a time.
+that shows our car on a map during a long drive, such as New York to Los Angeles.
+I am not a programmer. Please guide me through the setup one step at a time.
 
 The setup guide is the file docs/start-here.md in this repository:
 https://github.com/dumbideafactory/dumb-idea-factory-public-repo
@@ -22,8 +22,10 @@ Please read it first, and follow it in its order. If you cannot open links, tell
 paste the page in.
 
 Other pages you may need, in the same folder (docs/): phones.md (setting up the phones),
-settings.md (the run's settings), runbook.md (rehearsal and run day), embedding.md (putting the
-page on our website), hosting.md (the same server set up by hand).
+settings.md (the run's settings), your-route.md (only if we do not drive New York to Los
+Angeles), runbook.md (rehearsal and run day), embedding.md (putting the page on our website),
+hosting.md (the same server set up by hand), route-manager.md (the crew app, which needs
+someone who can build an iPhone app).
 
 How I would like you to help:
 - Give me one step at a time, and wait until I say it worked before the next one.
@@ -38,7 +40,8 @@ How I would like you to help:
   exact line to paste, and tell me what I should see after it.
 
 First, ask me: which computer I use (Mac or Windows), which phones ride in the car (iPhone or
-Android), whether I already have a Render account, and when we leave.
+Android), whether we drive New York to Los Angeles or a route of our own, whether I already have
+a Render account, and when we leave.
 ```
 
 ## With a coding assistant

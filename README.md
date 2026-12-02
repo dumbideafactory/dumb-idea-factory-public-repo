@@ -1,14 +1,24 @@
 # Cannonball Real Time Tracker Project
 
-The Cannonball Real Time Tracker Project is a live trip tracker for a drive from New York to Los Angeles. Phones in the car
-send their position to a server that the team runs itself, and a public web page shows the car
-on a map with its pace, its next stop and its projected finish. The same server holds the
-team's keys for paid data services, which the project's own phone app uses for a flight map and
-driving aids.
+The Cannonball Real Time Tracker Project is a live trip tracker for a long drive: New York to
+Los Angeles as it ships, or a route of your own. Phones in the car send their position to a
+server that the team runs itself, and a public web page shows the car on a map with its pace,
+its next stop and its projected finish. The same server holds the team's keys for paid data
+services, which Route Manager, the project's crew app, uses for a flight map and driving aids.
 
 See it in use: https://track.dumbideafactory.com/
 
-The project's phone app is called Route Manager.
+## Two ways to use it
+
+| | The tracker | The tracker plus Route Manager |
+| --- | --- | --- |
+| Who can set it up | Anyone, with [docs/start-here.md](docs/start-here.md) or an AI assistant | Someone who can build an iPhone app from code |
+| Phones | OwnTracks or Traccar Client, free, on iPhone or Android | Route Manager, the project's crew app, on iPhone. It is not in the App Store: your team builds it. |
+| Time | About an hour, and a rehearsal | Days, and not yet tried by another team |
+| Cost | A paid server with a disk on Render, about $7.25 a month in 2026 | The same, plus the Apple Developer Program ($99 a year) and the data accounts you choose |
+| The crew gets | A GPS app that reports the car | A flight map, alerts, road reports, route ranking, a trip panel and a planner |
+
+Route Manager, what it does and what building it takes: [docs/route-manager.md](docs/route-manager.md).
 
 ## Set up your team's tracker (no coding)
 
@@ -22,20 +32,23 @@ has a message to paste into one.
 Read step 1 of [docs/start-here.md](docs/start-here.md) before you press the button: Render
 asks for a key you make first.
 
+## Your own route
+
+The plan that ships has three routes from New York to Los Angeles: central, northern and
+southern. A team that starts or finishes elsewhere writes its start, finish and towns in a short
+file, and `server/scripts/team-route.mjs` draws its routes from OpenStreetMap
+([docs/your-route.md](docs/your-route.md)). That takes a command line, and a server made from
+your own fork of this repository. The operator's tools still tell times on Eastern and Pacific
+clocks, and Route Manager's crew tools stay New York to Los Angeles.
+
 ## What it is not
 
-- **Ready for New York to Los Angeles, and for your own drive with one command.** The plan that
-  ships has three routes from New York to Los Angeles (central, northern and southern). A team
-  that starts or finishes elsewhere writes its start, finish and towns in a short file, and
-  `server/scripts/team-route.mjs` draws its routes from OpenStreetMap
-  ([docs/your-route.md](docs/your-route.md)). The operator's tools still tell times on Eastern
-  and Pacific clocks, and the project's own app still measures to its own finish.
 - **Not for several cars.** One server follows one car. A second car needs a second server.
 - **Not a service.** You host the server yourself. Nobody runs one for you.
 - **Not supported on the day.** Nobody is on call during your run. Rehearse before it.
-- **Not finished on the phone side.** Building the project's own phone app for a new team has
-  not been tested from start to finish in this release. The Android app has never been built.
-  Two free GPS apps, OwnTracks and Traccar Client, can report instead, on iPhone and Android
+- **Not an app in the App Store.** Route Manager is built by each team that wants it, and
+  building it for a new team has not been tested from start to finish in this release. The
+  Android app has never been built. Two free GPS apps, OwnTracks and Traccar Client, can report instead, on iPhone and Android
   ([docs/phones.md](docs/phones.md)). The operator page makes a QR code that sets either one up.
   OwnTracks on an iPhone, set up by hand, has been tried against a server set up from these docs.
   Traccar Client, the setup links and QR codes, and every Android phone have been tried only by
@@ -43,6 +56,9 @@ asks for a key you make first.
 - **Not affiliated** with any event, film or data provider ([DISCLAIMER.md](DISCLAIMER.md)).
 
 ## Try it in ten minutes
+
+This needs a command line. Not a programmer? Our own finished run is at
+https://track.dumbideafactory.com/, and [docs/start-here.md](docs/start-here.md) sets up your own.
 
 You need Git and Node.js 26.13.1, the version pinned in `server/package.json`. You need no keys
 and no accounts.
@@ -90,8 +106,9 @@ The [documentation index](docs/README.md) lists everything. The usual order for 
 | Try it on your own computer | [docs/quick-start.md](docs/quick-start.md) |
 | Put your server on the internet | [docs/hosting.md](docs/hosting.md) |
 | Set your run: departure, route, plan time, stops, what the page shows | [docs/settings.md](docs/settings.md) |
+| Your own start, finish and routes | [docs/your-route.md](docs/your-route.md) |
 | Put the car's phones on the map | [docs/phones.md](docs/phones.md) |
-| Your own build of the phone app | [docs/phones.md, "The project's own app"](docs/phones.md#the-projects-own-app) |
+| Route Manager, the crew app: what it does and how to build it | [docs/route-manager.md](docs/route-manager.md) |
 | Show the page on your website | [docs/embedding.md](docs/embedding.md) |
 | Your privacy notice, and how to delete the data afterwards | [docs/privacy.md](docs/privacy.md) |
 | Run the day itself | [docs/runbook.md](docs/runbook.md) |

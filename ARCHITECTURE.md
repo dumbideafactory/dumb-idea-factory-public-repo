@@ -245,8 +245,8 @@ phone that holds only that key cannot use the paid look-ups. The key is checked 
 is read, so a refusal is never a `400` (which would make a phone throw a batch away). The route
 takes 30 checked uploads a second; more get `429` and are sent again. A body may be 128 KB.
 
-**The doors for OwnTracks and Traccar Client.** Two free GPS apps can report instead of the
-project's app (`server/src/liveBridge.ts`). They take the upload key only, never the app's key.
+**The doors for OwnTracks and Traccar Client.** Two free GPS apps can report instead of
+Route Manager, the project's app (`server/src/liveBridge.ts`). They take the upload key only, never the app's key.
 Each door reads what its app sends and turns it into an upload in the frozen format, with the
 phone's own device id. From there it takes the same steps as an upload from the app. These apps
 send positions and nothing else: no health report, no Start button, no driver, no Share live
