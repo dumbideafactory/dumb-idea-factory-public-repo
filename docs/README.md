@@ -18,6 +18,7 @@ Read them in this order.
 | [setup-with-ai.md](setup-with-ai.md) | A message to paste into an AI assistant, so it walks you through the setup. Keeping the keys out of the chat. |
 | [quick-start.md](quick-start.md) | From a fresh copy of the code to the demo on your own computer. What to look at. Running the server and the app while you work on them. |
 | [hosting.md](hosting.md) | Your own server on Render, with a persistent disk: the keys, the health check, an address of the page's own, deploys, and what it costs. What any other host must give. |
+| [your-route.md](your-route.md) | Only if you do not drive New York to Los Angeles: your own start, finish and routes, in a short file and one command. |
 | [settings.md](settings.md) | Every setting of your run: the keys, the departure, route, plan time and stops, what the page shows, hosts and proxies. What happens when one is wrong. |
 | [phones.md](phones.md) | The three ways to put a phone on the map: OwnTracks, Traccar Client and the project's own app. Setting up a phone from the operator page, Android phones included. Building the app. Approving a phone. What a phone keeps when it cannot reach the server. |
 | [embedding.md](embedding.md) | Putting the page on your website in a frame: the addresses, the sizes that work, the "Full screen" link, the CORS header, and what a host page must not do. |
@@ -58,7 +59,8 @@ node server/scripts/track-admin.mjs --help
 ```
 
 The same works for `track-plan.mjs`, `track-preflight.mjs`, `track-watch.mjs`,
-`replay-track.mjs`, `track-log.mjs`, `track-page-dev.mjs` and `route-geometry.mjs`.
+`replay-track.mjs`, `track-log.mjs`, `track-page-dev.mjs`, `route-geometry.mjs` and
+`team-route.mjs`.
 [quick-start.md](quick-start.md) says what each one is for.
 
 The one shell script there, `update-plane-alert.sh`, has no help and takes no options. As soon as

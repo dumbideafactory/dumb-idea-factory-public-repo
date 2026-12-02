@@ -432,7 +432,9 @@ test("validateTrackPlan: names what is wrong with a broken plan", () => {
     ["unknown plan route", /planRoute is not among routes/, (p) => (p.planRoute = "eastern")],
     ["plan route not first", /plan route must be the first/, (p) => p.routes.reverse()],
     ["two routes with one id", /route ids must be unique/, (p) => (p.routes[1].id = "central")],
-    ["unknown route id", /id must be central, northern or southern/, (p) => (p.routes[2].id = "eastern")],
+    ["a route id with capitals", /id must be 1 to 24 lower-case letters/, (p) => (p.routes[2].id = "Eastern")],
+    ["a route id with a space", /id must be 1 to 24 lower-case letters/, (p) => (p.routes[2].id = "the coast")],
+    ["a route id too long", /id must be 1 to 24 lower-case letters/, (p) => (p.routes[2].id = "a".repeat(25))],
     ["no miles", /central: miles must be positive/, (p) => (p.routes[0].miles = 0)],
     ["one-point line", /line needs at least 2 points/, (p) => (p.routes[0].line = [[0, 0]])],
     ["a bad latitude", /line point 7 is not a \[lon, lat\] pair/, (p) => (p.routes[0].line[7] = [-74, 95])],
@@ -495,6 +497,13 @@ test("validateTrackPlan: names what is wrong with a broken plan", () => {
   // The source block is optional: a plan file without one is valid. So are a route's places.
   assert.deepEqual(validateTrackPlan(broken((p) => delete p.source)), [], "a plan without a source block");
   assert.deepEqual(validateTrackPlan(broken((p) => Object.assign(p.routes[1], { places: [{ name: "A", mi: 0 }] }))), [], "a route with places of its own");
+  // A team's own plan names its routes as it likes (scripts/team-route.mjs).
+  const renamed = broken((p) => {
+    p.routes[0].id = "coast-1";
+    p.planRoute = "coast-1";
+    p.routes[1].id = "i80";
+  });
+  assert.deepEqual(validateTrackPlan(renamed), [], "routes with a team's own ids");
 });
 
 test("validateTrackPlan: never throws, whatever it is given", () => {

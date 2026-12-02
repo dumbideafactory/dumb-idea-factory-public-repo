@@ -45,7 +45,13 @@ const HOUR = 60 * MIN;
 
 const loaded = loadTrackPlan({ file: new URL("./testing/track-plan.fixture.json", import.meta.url) });
 if (!loaded) throw new Error("the frozen test plan does not load");
-const PLAN: TrackPlan = loaded;
+// With the two optional fields of a team's own plan (scripts/team-route.mjs), at the values the
+// page takes without them, so that every field plan.json can carry is published here.
+const PLAN: TrackPlan = {
+  ...loaded,
+  start: { ...loaded.start, label: "NYC", zone: "America/New_York" },
+  finish: { ...loaded.finish, label: "LA", zone: "America/Los_Angeles" },
+};
 const T0 = PLAN.depart;
 /** The car leaves twenty minutes late, so the planned departure passes with no run on the page. */
 const DEPART = T0 + 20 * MIN;

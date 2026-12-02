@@ -90,15 +90,17 @@ wrong. `--json` prints the answer as JSON. A running server tells the plan it ru
 ## The run
 
 These settings turn the plan that ships, `server/data/track-plan.json`, into your own run. The
-plan has three routes from New York to Los Angeles: central, northern and southern.
+plan has three routes from New York to Los Angeles: central, northern and southern. For another
+start, finish or routes, make a plan of your own with one command ([your-route.md](your-route.md))
+and set `TRACK_PLAN_FILE`; these settings then work on it the same way.
 
 | Setting | What it does | Default | Example |
 | --- | --- | --- | --- |
 | `TRACK_DEPART` | When you leave: the clock time, then the zone's offset from UTC. New York is `-04:00` from March to early November, and `-05:00` in winter. You may end it with `Z` for UTC instead. | None. The page shows the plan that ships, marked "Sample plan", and shows no run. | `2030-05-01T01:30:00-04:00` |
-| `TRACK_PLAN_ROUTE` | The route you plan to drive: `central`, `northern` or `southern`, in any case. | The plan file's own plan route: central in the plan that ships. | `northern` |
+| `TRACK_PLAN_ROUTE` | The route you plan to drive, by its short name: `central`, `northern` or `southern` in the plan that ships, your own in a plan of your own. In any case. | The plan file's own plan route: central in the plan that ships. | `northern` |
 | `TRACK_PLAN_HOURS` | Your plan time, door to door, stops included: hours (`36.5`) or hours and minutes (`36:30`). | The plan file's own. | `36:30` |
 | `TRACK_STOPS` | Your planned stops on the plan route, as `mile:minutes`, separated by commas. `none` means no stops. | The plan file's own stops. | `466:12, 942:12, 1418:12` |
-| `TRACK_PLAN_FILE` | A whole plan file of your own, instead of the one that ships. Rarely needed. A path, or one relative to the `server/` folder. | `server/data/track-plan.json` | `data/our-plan.json` |
+| `TRACK_PLAN_FILE` | A whole plan file of your own, instead of the one that ships: your own start, finish and routes ([your-route.md](your-route.md)). A path, or one relative to the `server/` folder. | `server/data/track-plan.json` | `data/team-plan.json` |
 
 | Setting | When it is wrong |
 | --- | --- |
@@ -152,10 +154,13 @@ Outside this public window it shows no car. The operator can move the window wit
 ### A plan file of your own
 
 `TRACK_PLAN_FILE` must name a file that passes the same checks as the plan that ships
-(`validateTrackPlan` in `server/src/livePlan.ts`). Its route lines must come from OpenStreetMap
-data, drawn with `server/scripts/route-geometry.mjs`, never from a commercial directions service
-([CONTRIBUTING.md](../CONTRIBUTING.md), rule 4). The routes keep their ids: `central`,
-`northern` and `southern`.
+(`validateTrackPlan` in `server/src/livePlan.ts`). `server/scripts/team-route.mjs` makes one from
+a short file of your start, finish and towns ([your-route.md](your-route.md)). Its route lines
+must come from OpenStreetMap data, drawn with that script or `server/scripts/route-geometry.mjs`,
+never from a commercial directions service ([CONTRIBUTING.md](../CONTRIBUTING.md), rule 4). A
+route's id is 1 to 24 lower-case letters, digits and dashes, starting with a letter. The start
+and the finish may each name a `label` (the short name on the route bar, 12 characters at most)
+and a `zone` (the time zone the page tells that end's times in, such as `America/Chicago`).
 
 ## What the page shows
 

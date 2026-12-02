@@ -88,7 +88,7 @@ says how when it cannot find it.
    `server/src/`) are never weakened or skipped to make a change pass. A change to a rule is a
    pull request of its own, and it says so in its title.
 4. **The plan's lines come only from OpenStreetMap data.** Draw them with
-   `server/scripts/route-geometry.mjs`. Never use a commercial directions service: its terms
+   `server/scripts/route-geometry.mjs` or `server/scripts/team-route.mjs`. Never use a commercial directions service: its terms
    do not allow the lines to be published.
 
 ## The data rule

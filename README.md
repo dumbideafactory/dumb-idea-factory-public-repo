@@ -24,9 +24,12 @@ asks for a key you make first.
 
 ## What it is not
 
-- **Not for any route.** This release knows one drive: New York to Los Angeles. Its plan has
-  three routes (central, northern and southern), and it tells the time on Eastern and Pacific
-  clocks.
+- **Ready for New York to Los Angeles, and for your own drive with one command.** The plan that
+  ships has three routes from New York to Los Angeles (central, northern and southern). A team
+  that starts or finishes elsewhere writes its start, finish and towns in a short file, and
+  `server/scripts/team-route.mjs` draws its routes from OpenStreetMap
+  ([docs/your-route.md](docs/your-route.md)). The operator's tools still tell times on Eastern
+  and Pacific clocks, and the project's own app still measures to its own finish.
 - **Not for several cars.** One server follows one car. A second car needs a second server.
 - **Not a service.** You host the server yourself. Nobody runs one for you.
 - **Not supported on the day.** Nobody is on call during your run. Rehearse before it.

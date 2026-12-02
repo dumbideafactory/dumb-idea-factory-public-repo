@@ -62,6 +62,24 @@ function bothWays(ms: number): { et: string[]; pt: string[] } {
 }
 
 describe("the page's clock (track-lib.js)", () => {
+  test("a team's own zones: the start's and the finish's clocks and short names follow the plan", () => {
+    const t = Date.UTC(2030, 4, 1, 18, 0);
+    const lib = loadLib();
+    assert.deepEqual([lib.zoneLabel("et", t), lib.zoneLabel("pt", t)], ["ET", "PT"], "the plan that ships");
+    lib.setZones("America/Denver", "America/Chicago");
+    const f = lib.clockFormats();
+    assert.equal(written(lib, t, "et", f.et), "Wed May 1, 12:00 PM");
+    assert.equal(written(lib, t, "pt", f.pt), "Wed May 1, 1:00 PM");
+    assert.deepEqual([lib.zoneLabel("et", t), lib.zoneLabel("pt", t)], ["MDT", "CDT"]);
+    // A zone this browser does not know, or none, leaves the default.
+    lib.setZones("Nowhere/Atlantis", undefined);
+    assert.deepEqual([lib.zoneLabel("et", t), lib.zoneLabel("pt", t)], ["ET", "PT"]);
+    // Without Intl a zone of the plan's own cannot be told: the default stays, and nothing throws.
+    const bare = loadLib({ intl: false });
+    bare.setZones("America/Denver", "America/Chicago");
+    assert.deepEqual([bare.zoneLabel("et", t), bare.zoneLabel("pt", t)], ["ET", "PT"]);
+  });
+
   test("a November time reads 1:30 AM ET and 10:30 PM PT, with Intl and without", () => {
     const t = Date.UTC(2026, 10, 26, 6, 30);
     assert.deepEqual(bothWays(t), {
