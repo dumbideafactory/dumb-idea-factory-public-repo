@@ -72,8 +72,8 @@ export const POLL_INTERVAL_MS = 15000;
 // short of here, so the tracker appends this as a final virtual vertex to each
 // route polyline before measuring remaining distance.
 export const CANNONBALL_DESTINATION: PlaceResult = {
-  name: "Portofino Hotel & Marina",
-  address: "260 Portofino Way, Redondo Beach, CA 90277",
+  name: "Example hotel",
+  address: "Redondo Beach, CA",
   lat: 33.84488,
   lon: -118.39537,
 };

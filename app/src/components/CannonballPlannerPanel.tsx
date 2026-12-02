@@ -66,7 +66,7 @@ interface Props {
 }
 
 // One route's full-distance basis: the Apple Maps road distance (distanceMeters) for
-// the NYC→LA legs plus a straight-line hop from the polyline's end to the Portofino
+// the NYC→LA legs plus a straight-line hop from the polyline's end to the finish
 // finish. Note this main-leg basis is road miles, NOT the chord-summed great-circle
 // distance the live tracker uses for remaining-miles — road miles are the more accurate
 // figure for planning, so the two screens can differ slightly on the same route.
@@ -233,7 +233,7 @@ export function StatCell({ value, label }: { value: string; label: string }) {
 
 /**
  * Cannonball Time & Fuel Planner — a layer under the Cannonball that turns what we know
- * about the three NYC→LA routes into a predicted elapsed time to the Portofino. The
+ * about the three NYC→LA routes into a predicted elapsed time to the finish. The
  * user dials in an average speed (or pulls the live GPS trip average), a fuel-tank size,
  * and the car's MPG; we derive how many fuel stops each route needs (10 min each, full
  * tank to start, refuelling before the reserve rather than on fumes) and add that to the
@@ -279,7 +279,7 @@ export default function CannonballPlannerPanel({
     setInputs((prev) => ({ ...prev, [key]: value }));
   }
 
-  // Per-route distance basis (NYC→LA + hop to the Portofino).
+  // Per-route distance basis (NYC→LA + hop to the finish).
   const routeMiles = useMemo<RouteMiles[]>(() => {
     const dest = { lat: CANNONBALL_DESTINATION.lat, lon: CANNONBALL_DESTINATION.lon };
     return ROUTE_PRESETS.map((p) => {
@@ -350,7 +350,7 @@ export default function CannonballPlannerPanel({
             </Pressable>
           </View>
           <Text style={styles.subtitle}>
-            Predicts elapsed time to the Portofino on each route from your average speed,
+            Predicts elapsed time to the finish on each route from your average speed,
             tank size, and MPG — adding {STOP_MINUTES} min per fuel stop.
           </Text>
 
@@ -581,7 +581,7 @@ export default function CannonballPlannerPanel({
             reserve; the last leg into the finish needs no stop. Stops land on whole
             numbers, so the total moves in {STOP_MINUTES}-minute steps — the gallons and
             the "one fewer" threshold on each route track your inputs exactly.
-            Distance is each route to the Portofino. Drive times are nudged by the traffic
+            Distance is each route to the finish. Drive times are nudged by the traffic
             and weather the app expects for your departure on each route; with little data
             yet they stay at your plain speed.
           </Text>

@@ -729,7 +729,7 @@ function CannonballGroup({ onOpenCannonball }: MenuDrawerProps) {
     <>
       <Text style={styles.section}>Cannonball run</Text>
       <Text style={styles.hint}>
-        Start a timed run to the Portofino Hotel in Redondo Beach — the classic Cannonball
+        Start a timed run to a hotel in Redondo Beach — the classic Cannonball
         finish. Logs your miles, average speed, current pace, and elapsed time, and shows a
         live ETA down each of your three NYC→LA routes, graying one out once you've
         committed past it.
@@ -758,7 +758,7 @@ function PlannerGroup({ onOpenPlanner }: MenuDrawerProps) {
     <>
       <Text style={styles.section}>Time &amp; Fuel Planner</Text>
       <Text style={styles.hint}>
-        Predict the elapsed time to the Portofino on each of your three routes. Enter the
+        Predict the elapsed time to the finish on each of your three routes. Enter the
         average speed you expect (or use your live GPS average), tank size, and MPG — it works
         out the fuel stops (10 min each) and adds them to the drive time, then flags the fastest.
       </Text>

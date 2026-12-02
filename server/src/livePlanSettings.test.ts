@@ -196,7 +196,7 @@ describe("the limits: one case just inside each, one just outside, with what it 
     assert.equal(at("2001-01-01T00:00:00Z"), Date.UTC(2001, 0, 1));
     assert.equal(at("2099-12-31T23:59:00Z"), Date.UTC(2099, 11, 31, 23, 59));
     const example = "Write it like 2030-05-01T01:30:00-04:00 (the clock time, then the zone's offset from UTC), or end it with Z for UTC.";
-    for (const text of ["2030-05-01 01:30", "2027-07-03T01:30", "2027-07-03", "1795674600000", "next Tuesday", "2027-07-03T01:30:00 -04:00"]) {
+    for (const text of ["2030-05-01 01:30", "2027-07-03T01:30", "2027-07-03", "1903843800000", "next Tuesday", "2027-07-03T01:30:00 -04:00"]) {
       assert.deepEqual(refused({ TRACK_DEPART: text }), [`TRACK_DEPART: ${JSON.stringify(text)} is not a time with its zone. ${example}`], text);
     }
     for (const text of ["2027-02-30T01:30:00-05:00", "2027-07-03T24:00:00-04:00", "2027-07-03T01:30:00-04:60"]) {
@@ -288,7 +288,7 @@ describe("planFromEnv", () => {
     assert.deepEqual(rest, shipped);
     assert.deepEqual([depart, rev.startsWith(`${SHIPPED.rev}~`)], [Date.UTC(2027, 6, 3, 5, 30), true]);
     // The departure the file has is no change at all: the same plan and revision, and no sample.
-    const same = ok({ TRACK_DEPART: "2026-11-26T01:30:00-05:00" });
+    const same = ok({ TRACK_DEPART: "2030-05-01T01:30:00-04:00" });
     assert.deepEqual([same.plan.rev, same.sample], [SHIPPED.rev, false]);
   });
 
@@ -343,7 +343,7 @@ describe("planFromEnv", () => {
   });
 
   test("the notes: a departure long past or more than a year away, an offset that is not New York's that day, a stop too short to tick off", () => {
-    assert.deepEqual(ok({ TRACK_DEPART: "2026-11-26T01:30:00-05:00" }).notes, ["The departure, Thu, Nov 26, 2026, 1:30 AM EST, was more than 72 hours ago: the public page shows no new run."]);
+    assert.deepEqual(ok({ TRACK_DEPART: "2001-01-01T01:30:00-05:00" }).notes, ["The departure, Mon, Jan 1, 2001, 1:30 AM EST, was more than 72 hours ago: the public page shows no new run."]);
     assert.deepEqual(ok({ TRACK_DEPART: "2028-01-15T01:30:00-05:00" }).notes, ["The departure, Sat, Jan 15, 2028, 1:30 AM EST, is more than a year away: check the year."]);
     assert.deepEqual(ok({ TRACK_DEPART: "2027-07-03T01:30:00-05:00" }).notes, ["You wrote -05:00; New York is on -04:00 that day, so the departure is 2:30 AM EDT there."]);
     assert.deepEqual(ok({ TRACK_DEPART: "2027-07-03T05:30:00Z" }).notes, []);

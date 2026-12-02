@@ -101,7 +101,7 @@ test("haversineMiles: a degree of latitude is 69.09 miles; garage to hotel is ab
   assert.equal(haversineMiles(40, -100, 40, -100), 0);
   near(haversineMiles(40, -100, 41, -99), haversineMiles(41, -99, 40, -100), 1e-9, "symmetry");
   const flight = haversineMiles(40.74413, -73.98021, 33.84488, -118.39537);
-  assert.ok(flight > 2400 && flight < 2500, `Red Ball Garage to the Portofino as the crow flies: ${flight}`);
+  assert.ok(flight > 2400 && flight < 2500, `The plan's start to its finish as the crow flies: ${flight}`);
 });
 
 test("project: a fix beside the middle of an 8-mile segment lands on the fractional mile", () => {
